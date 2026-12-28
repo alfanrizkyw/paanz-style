@@ -222,7 +222,7 @@ body.nav-hidden .about-nav-links {
     justify-content: center !important;
     pointer-events: none !important;   /* 👈 改為 none，箭頭穿透不吃點擊 */
     cursor: default !important;        /* 👈 改為 default，維持一般箭頭不變小手 */
-    will-change: transform, margin-top;
+    will-change: auto;
     
     /* 預設關閉靜態倒影，完全由 JS 平滑接管 */
     -webkit-box-reflect: none;

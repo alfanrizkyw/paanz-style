@@ -98,37 +98,39 @@ function applyReflectAndScale(charEl, progress) {
     const currentScale = 1 - (1 - 0.636) * progress;
     gsap.set(charEl, { scale: currentScale, transformOrigin: "center center" });
 
-    const FADE_END = 0.75; 
-    if (progress >= FADE_END) {
-        charEl.style.removeProperty('-webkit-box-reflect');
-        return;
+    const FADE_END = 0.75;
+    const img = charEl.querySelector('#shakyimg');
+    charEl.style.removeProperty('-webkit-box-reflect');
+    let mirror = charEl.querySelector('#shakyimgRefl');
+    if (img && !mirror) {
+        mirror = document.createElement('img');
+        mirror.id = 'shakyimgRefl';
+        mirror.alt = '';
+        mirror.setAttribute('aria-hidden', 'true');
+        mirror.style.cssText = 'position:absolute;pointer-events:none;user-select:none;z-index:20;transform:scaleY(-1);transform-origin:center center;opacity:0;';
+        charEl.appendChild(mirror);
     }
+    if (!img || !mirror) return;
 
-    const winW = window.innerWidth;
-    // sprite punya ruang kosong ~7% di bawah kaki (konten berakhir di 420/450); tempelkan cermin ke kaki
-    let offset = "-37px";
-    let baseAlpha = 0.24;
+    // kaki karakter berakhir di 420/450 tinggi sprite: tempelkan cermin tepat di garis kaki
+    const H = img.offsetHeight || 550;
+    mirror.style.left = img.offsetLeft + 'px';
+    mirror.style.top = (img.offsetTop + H * 0.8667) + 'px';
+    mirror.style.width = H + 'px';
+    mirror.style.height = H + 'px';
+    const src = img.currentSrc || img.src;
+    if (mirror.getAttribute('src') !== src) mirror.src = src;
 
-    if (winW <= 480) {
-        offset = "-20px";
-        baseAlpha = 0.26;
-    } else if (winW <= 768) {
-        offset = "-33px";
-        baseAlpha = 0.26;
-    }
-
+    const baseAlpha = 0.20;
     const linearRatio = Math.max(0, 1 - (progress / FADE_END));
     const smoothRatio = Math.pow(linearRatio, 1.5);
     const currentAlpha = baseAlpha * smoothRatio;
-
-    if (currentAlpha <= 0.008) {
-        charEl.style.removeProperty('-webkit-box-reflect');
+    if (progress >= FADE_END || currentAlpha <= 0.008) {
+        mirror.style.opacity = '0';
+        mirror.style.visibility = 'hidden';
     } else {
-        // memudar menjauh dari kaki (bukan sebaliknya) supaya bayangan menyatu tepat di kaki
-        const a1 = currentAlpha.toFixed(4);
-        const a2 = (currentAlpha * 0.55).toFixed(4);
-        const reflectCSS = `below ${offset} linear-gradient(rgba(255,255,255,${a1}) 0%, rgba(255,255,255,${a2}) 26%, transparent 60%)`;
-        charEl.style.setProperty('-webkit-box-reflect', reflectCSS);
+        mirror.style.visibility = 'visible';
+        mirror.style.opacity = currentAlpha.toFixed(4);
     }
 }
 
@@ -172,6 +174,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const frameNames = ['center', 'right', 'center', 'left'];
 
     setInterval(() => {
+        if (charImg) {
+            const m = charImg.parentElement && charImg.parentElement.querySelector('#shakyimgRefl');
+            if (m && charImg.src && m.src !== charImg.src) m.src = charImg.src;
+        }
         if (window.isShakyTurning || !charImg) return;
         if (window.buttPose) {
             const want = `myimg/about/base-shaky-${currentActiveId}-${window.buttPose}.png`;
