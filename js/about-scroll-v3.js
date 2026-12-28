@@ -106,6 +106,9 @@ function applyReflectAndScale(charEl, progress) {
 
     const FADE_END = 0.75;
     const img = charEl.querySelector('#shakyimg');
+    window.__paanzScrollProgress = progress;
+    const spin = Math.min(progress / 0.6, 1);
+    if (img) gsap.set(img, { rotationY: spin * 360, transformPerspective: 900, transformOrigin: "center center" });
     charEl.style.removeProperty('-webkit-box-reflect');
     let mirror = charEl.querySelector('#shakyimgRefl');
     if (img && !mirror) {
@@ -209,7 +212,10 @@ document.addEventListener('DOMContentLoaded', () => {
             if (dt >= 200) {
                 lastFrameT = now - (dt % 200);
                 if (!window.isShakyTurning) {
-                    if (window.buttPose) {
+                    if ((window.__paanzScrollProgress || 0) > 0.015) {
+                        const want = `myimg/about/base-shaky-${currentActiveId}-center.png`;
+                        if (!charImg.src.endsWith(want)) charImg.src = want;
+                    } else if (window.buttPose) {
                         const want = `myimg/about/base-shaky-${currentActiveId}-${window.buttPose}.png`;
                         if (!charImg.src.endsWith(want)) charImg.src = want;
                     } else {
@@ -305,6 +311,8 @@ document.addEventListener('DOMContentLoaded', () => {
         } else if (currentScroll < lastScrollTop || currentScroll <= 20) {
             document.body.classList.remove('nav-hidden');
         }
+        if (currentScroll > 40) document.body.classList.add('paanz-btns-hidden');
+        else document.body.classList.remove('paanz-btns-hidden');
         lastScrollTop = currentScroll <= 0 ? 0 : currentScroll;
     }, { passive: true });
 

@@ -897,3 +897,32 @@ button:active, .btn:active, .navlink:active { transform: translate(2px, 2px); bo
 .modal, .lightbox-content, .award-modal, .legal-modal, .about-modal { border-radius: 0 !important; border: 2px solid rgba(255,255,255,0.35) !important; box-shadow: 6px 6px 0 rgba(8,6,20,0.6) !important; }
 footer, .footer { border-radius: 0 !important; border: 2px solid rgba(255,255,255,0.25) !important; box-shadow: 4px 4px 0 rgba(8,6,20,0.5) !important; }
 input, textarea, select { border-radius: 0 !important; border: 2px solid rgba(255,255,255,0.3) !important; box-shadow: inset 3px 3px 0 rgba(8,6,20,0.35) !important; }
+
+/* PAANZ: tombol panah games mencolok */
+.carousel-controls button {
+  width: 62px !important; height: 62px !important;
+  border-radius: 0 !important;
+  background: #FFE600 !important;
+  color: #2b1a3a !important;
+  border: 3px solid #2b1a3a !important;
+  box-shadow: 5px 5px 0 #2b1a3a !important;
+  font-size: 22px !important;
+  pointer-events: auto !important;
+  animation: paanzGameBtnPulse 1.8s ease-in-out infinite;
+}
+@keyframes paanzGameBtnPulse {
+  0%, 100% { box-shadow: 5px 5px 0 #2b1a3a, 0 0 0 0 rgba(255, 230, 0, 0.55) !important; }
+  50% { box-shadow: 5px 5px 0 #2b1a3a, 0 0 0 12px rgba(255, 230, 0, 0) !important; }
+}
+.carousel-controls button:hover {
+  background: #ff5c9e !important;
+  color: #ffffff !important;
+  border-color: #2b1a3a !important;
+  transform: translate(-3px, -3px) scale(1.06) !important;
+  box-shadow: 8px 8px 0 #2b1a3a !important;
+}
+.carousel-controls button:active { transform: translate(2px, 2px) scale(0.96) !important; box-shadow: 2px 2px 0 #2b1a3a !important; }
+@media (max-width: 600px) {
+  .carousel-controls { padding: 0 12px !important; }
+  .carousel-controls button { width: 50px !important; height: 50px !important; }
+}
