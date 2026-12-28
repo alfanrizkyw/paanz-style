@@ -855,3 +855,24 @@ html, body { scrollbar-width: none !important; -ms-overflow-style: none !importa
 html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }
 #legalModal, .legal-modal-overlay, #legal-btn { display: none !important; }
 #about-hero-section { touch-action: pan-y; }
+
+/* PAANZ polish: teks/ikon rapi, tidak keluar batas */
+html, body { overflow-x: hidden; }
+img, svg, video, canvas { max-width: 100%; }
+.about-nav-links, nav, header, .orbit-nav-arrows, .social-links-row, .wing-list { max-width: 100%; box-sizing: border-box; }
+.about-nav-links .navlink, nav a, button, .btn, .social-pill, .meta-tag, .archive-sub-meta span, .chapter-label {
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; box-sizing: border-box;
+}
+h1, h2, h3, h4, p, li, .title-main, .manifesto-slogan, .stagger-head, .archive-main-title, .step-card p {
+  overflow-wrap: break-word; word-break: break-word; max-width: 100%;
+}
+.card, .game-card, .step-card, .archive-item, .recshaky, .trail-shaky-card, .honors-card, .award-card, footer { box-sizing: border-box; max-width: 100%; }
+@media (max-width: 600px) {
+  .about-nav-links { flex-wrap: wrap; justify-content: center; row-gap: 6px; }
+  .about-nav-links .navlink { font-size: 0.82rem; padding: 4px 8px; }
+  .about-nav-links .nav-side-tag { display: none; }
+}
+
+@media (max-width: 900px) {
+  .expand-trigger-btn { left: auto !important; right: 14px !important; margin-left: 0 !important; }
+}

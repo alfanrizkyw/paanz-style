@@ -241,6 +241,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 preloadFrames(nextId);
 
                 // 確保撞壁回彈過程維持轉頭圖
+                window.isShakyTurning = true;
                 charImg.src = `myimg/about/base-shaky-${currentActiveId}-turn.png`;
 
                 if (turnWaitTimer) clearTimeout(turnWaitTimer);
@@ -257,7 +258,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             charImg.src = `myimg/about/base-shaky-${currentActiveId}-center.png`;
                             step = 0;
                             window.isShakyTurning = false;
-                        }, 250);
+                        }, 650);
                     }
                 }, 20);
             }
