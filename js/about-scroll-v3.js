@@ -107,15 +107,15 @@ function applyReflectAndScale(charEl, progress) {
         mirror.id = 'shakyimgRefl';
         mirror.alt = '';
         mirror.setAttribute('aria-hidden', 'true');
-        mirror.style.cssText = 'position:absolute;pointer-events:none;user-select:none;z-index:20;transform:scaleY(-1);transform-origin:center center;opacity:0;';
+        mirror.style.cssText = 'position:absolute;pointer-events:none;user-select:none;z-index:20;transform-origin:0 0;opacity:0;';
         charEl.appendChild(mirror);
     }
     if (!img || !mirror) return;
 
-    // kaki karakter berakhir di 420/450 tinggi sprite: tempelkan cermin tepat di garis kaki
+    // cermin satu kotak dengan karakter; transform dicerminkan tiap frame oleh __syncShakyRefl
     const H = img.offsetHeight || 550;
     mirror.style.left = img.offsetLeft + 'px';
-    mirror.style.top = (img.offsetTop + H * 0.8667) + 'px';
+    mirror.style.top = img.offsetTop + 'px';
     mirror.style.width = H + 'px';
     mirror.style.height = H + 'px';
     const src = img.currentSrc || img.src;
@@ -173,20 +173,49 @@ document.addEventListener('DOMContentLoaded', () => {
     let step = 0;
     const frameNames = ['center', 'right', 'center', 'left'];
 
-    setInterval(() => {
+    let lastFrameT = performance.now();
+    window.__syncShakyRefl = function () {
+        const m = charImg && charImg.parentElement && charImg.parentElement.querySelector('#shakyimgRefl');
+        if (!m || !charImg) return;
+        const sAttr = charImg.getAttribute('src');
+        if (sAttr && m.getAttribute('src') !== sAttr) m.src = sAttr;
+        const H = charImg.offsetHeight || 550;
+        if (m.style.height !== H + 'px' || m.style.left !== charImg.offsetLeft + 'px' || m.style.top !== charImg.offsetTop + 'px') {
+            m.style.left = charImg.offsetLeft + 'px';
+            m.style.top = charImg.offsetTop + 'px';
+            m.style.width = H + 'px';
+            m.style.height = H + 'px';
+        }
+        const cs = getComputedStyle(charImg);
+        const ot = (cs.transformOrigin || '0 0').split(' ').map(parseFloat);
+        const ox = isNaN(ot[0]) ? 0 : ot[0], oy = isNaN(ot[1]) ? 0 : ot[1];
+        const M = cs.transform && cs.transform !== 'none' ? new DOMMatrix(cs.transform) : new DOMMatrix();
+        const A = new DOMMatrix().translateSelf(ox, oy).multiplySelf(M).translateSelf(-ox, -oy);
+        const fy = H * 0.93333;
+        const Rm = new DOMMatrix().translateSelf(0, 2 * fy).scaleSelf(1, -1, 1);
+        const Bm = Rm.multiplySelf(A);
+        m.style.transform = 'matrix(' + Bm.a + ',' + Bm.b + ',' + Bm.c + ',' + Bm.d + ',' + Bm.e + ',' + Bm.f + ')';
+    };
+    function frameTick(now) {
         if (charImg) {
-            const m = charImg.parentElement && charImg.parentElement.querySelector('#shakyimgRefl');
-            if (m && charImg.src && m.src !== charImg.src) m.src = charImg.src;
+            window.__syncShakyRefl();
+            const dt = now - lastFrameT;
+            if (dt >= 104) {
+                lastFrameT = now - (dt % 104);
+                if (!window.isShakyTurning) {
+                    if (window.buttPose) {
+                        const want = `myimg/about/base-shaky-${currentActiveId}-${window.buttPose}.png`;
+                        if (!charImg.src.endsWith(want)) charImg.src = want;
+                    } else {
+                        step = (step + 1) % frameNames.length;
+                        charImg.src = `myimg/about/base-shaky-${currentActiveId}-${frameNames[step]}.png`;
+                    }
+                }
+            }
         }
-        if (window.isShakyTurning || !charImg) return;
-        if (window.buttPose) {
-            const want = `myimg/about/base-shaky-${currentActiveId}-${window.buttPose}.png`;
-            if (!charImg.src.endsWith(want)) charImg.src = want;
-            return;
-        }
-        step = (step + 1) % frameNames.length;
-        charImg.src = `myimg/about/base-shaky-${currentActiveId}-${frameNames[step]}.png`;
-    }, 120);
+        requestAnimationFrame(frameTick);
+    }
+    requestAnimationFrame(frameTick);
 
     // ==========================================================================
     // 🌟 核心互動：甩動出手的第 0 毫秒立即轉頭！回正停 250ms 換裝 (對齊碰圖時間OK版)

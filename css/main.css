@@ -849,3 +849,9 @@ footer {
     }
     .carousel-controls { padding: 0 5px; top: 110px;} 
 }
+
+/* PAANZ: sembunyikan scrollbar kanan (full width) + nonaktifkan modal legal */
+html, body { scrollbar-width: none !important; -ms-overflow-style: none !important; }
+html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }
+#legalModal, .legal-modal-overlay, #legal-btn { display: none !important; }
+#about-hero-section { touch-action: pan-y; }

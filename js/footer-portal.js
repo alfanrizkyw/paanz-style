@@ -57,8 +57,7 @@ document.addEventListener("DOMContentLoaded", () => {
             
             <div class="global-footer-container">
                 <span class="footer-copyright">@2026 PAANZ STYLE Copyright</span>
-                <span class="footer-pipe hide-on-mobile">|</span>
-                <span id="legal-btn" class="footer-btn">Legal</span>
+
             </div>
         `;
     }
