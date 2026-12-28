@@ -118,59 +118,15 @@
 
         // 3. 從角色正中央 (450px 外圍) 啟動實體圓形向外擴散
         function triggerCenterExpandRipple(newColor) {
-            gsap.killTweensOf(rippleWrap.children);
-            rippleWrap.innerHTML = '';
-
-            const cycleId = activeCycleId;
-            const rect = charImg.getBoundingClientRect();
-            const centerX = rect.left + rect.width / 2;
-            const centerY = rect.top + rect.height / 2;
-
-            // 建立實體圓形
-            const rippleCircle = document.createElement('div');
-            Object.assign(rippleCircle.style, {
-                position: 'absolute',
-                left: `${centerX}px`,
-                top: `${centerY}px`,
-                width: '900px',
-                height: '900px',
-                borderRadius: '50%',
-                backgroundColor: newColor,
-                transform: 'translate(-50%, -50%) scale(1)',
-                transformOrigin: 'center center',
-                boxShadow: '0 0 50px rgba(0,0,0,0.18)',
-                pointerEvents: 'none'
+            if (!newColor) return;
+            if (typeof window.updateBackgroundColorSmoothly === 'function') { window.updateBackgroundColorSmoothly(newColor); return; }
+            window.currentShakyColor = newColor;
+            [document.documentElement, document.body].forEach((el) => {
+                el.style.setProperty('background-image', 'none', 'important');
+                el.style.setProperty('transition', 'background-color 0.7s ease', 'important');
+                el.style.setProperty('background-color', newColor, 'important');
             });
-            rippleWrap.appendChild(rippleCircle);
-
-            const maxCornerDist = Math.hypot(
-                Math.max(centerX, window.innerWidth - centerX),
-                Math.max(centerY, window.innerHeight - centerY)
-            );
-            const targetScale = (maxCornerDist / 450) * 1.05;
-
-            // 實體圓向外擴散
-            gsap.to(rippleCircle, {
-                scale: targetScale,
-                duration: 0.85,
-                ease: "power2.out",
-                onComplete: () => {
-                    document.body.style.backgroundColor = newColor;
-                    document.documentElement.style.backgroundColor = newColor;
-                    rippleCircle.remove();
-                }
-            });
-
-            // 🌟 關鍵修正：讓「衝啥…」文字提早乾脆淡出（0.2秒後立刻退場，0.25秒內淡完）
-            // 這樣小人一彈回正中轉回背面的瞬間，文字剛好乾淨俐落收完！
-            setTimeout(() => {
-                startBubbleFadeOut(cycleId);
-            }, 180); // 👈 180ms ~ 200ms 立即啟動收字
         }
-
-// 4. 核心換裝：精準吸色成對綁定
-        let nextColor = null;
-        let nextSrc = null;
 
         function reRollShaky() {
             // 🌟 1. 首頁 About 專屬清單
@@ -504,7 +460,7 @@
                 .to(charImg, { scaleX: 1 + 0.28 * s, scaleY: 1 - 0.21 * s, rotate: dir * 4.6 * s, x: dir * 18 * s, y: -5 * s, transformOrigin: origin, duration: 0.15, ease: "power2.out" })
                 .to(charImg, { scaleX: 1 - 0.11 * s, scaleY: 1 + 0.14 * s, rotate: dir * -2.6 * s, x: dir * 9 * s, y: 0, duration: 0.18, ease: "power1.inOut" })
                 .to(charImg, { scaleX: 1 + 0.05 * s, scaleY: 1 - 0.04 * s, rotate: dir * 1.0 * s, x: dir * 3 * s, duration: 0.16, ease: "power1.inOut" })
-                .to(charImg, { scaleX: 1, scaleY: 1, rotate: 0, x: 0, y: 0, transformOrigin: "50% 50%", duration: 1.05, ease: "elastic.out(1, 0.42)", onUpdate: () => { posX = gsap.getProperty(charImg, "x"); posY = gsap.getProperty(charImg, "y"); }, onComplete: () => { posX = 0; posY = 0; if (!buttDrag) setButtPose(null); } });
+                .to(charImg, { scaleX: 1, scaleY: 1, rotate: 0, x: 0, y: 0, transformOrigin: "50% 50%", duration: 0.85, ease: "elastic.out(1, 0.45)", onUpdate: () => { posX = gsap.getProperty(charImg, "x"); posY = gsap.getProperty(charImg, "y"); }, onComplete: () => { posX = 0; posY = 0; if (!buttDrag) setButtPose(null); } });
         }
 
         // geser badan (bukan pantat) lalu lepas: memantul kenyal kembali ke tengah tanpa ganti pose
@@ -515,7 +471,7 @@
             const dir = Math.abs(dirX) > 0.4 ? Math.sign(dirX) : 1;
             buttTween = gsap.timeline({ onComplete: () => { buttTween = null; } })
                 .to(charImg, { scaleX: 1 - 0.08 * s, scaleY: 1 + 0.10 * s, rotate: dir * 2.0 * s, y: 0, duration: 0.18, ease: "power2.out" })
-                .to(charImg, { x: 0, y: 0, scaleX: 1, scaleY: 1, rotate: 0, transformOrigin: "50% 50%", duration: 1.05, ease: "elastic.out(1, 0.5)", onUpdate: () => { posX = gsap.getProperty(charImg, "x"); posY = gsap.getProperty(charImg, "y"); }, onComplete: () => { posX = 0; posY = 0; } });
+                .to(charImg, { x: 0, y: 0, scaleX: 1, scaleY: 1, rotate: 0, transformOrigin: "50% 50%", duration: 0.85, ease: "elastic.out(1, 0.5)", onUpdate: () => { posX = gsap.getProperty(charImg, "x"); posY = gsap.getProperty(charImg, "y"); }, onComplete: () => { posX = 0; posY = 0; } });
         }
 
         // pantat di-slide kencang / dilempar: terbang ke dinding, memantul, lalu menoleh & ganti karakter
@@ -534,7 +490,7 @@
                 y: 0,
                 rotate: isLeft ? -12 : 12,
                 scaleX: 1, scaleY: 1, transformOrigin: "50% 50%",
-                duration: 0.34,
+                duration: 0.26,
                 ease: "power2.out",
                 onComplete: () => {
                     showBubble(isLeft);
@@ -542,8 +498,8 @@
                         x: 0,
                         y: 0,
                         rotate: 0,
-                        duration: 1.0,
-                        ease: "elastic.out(1, 0.36)",
+                        duration: 0.85,
+                        ease: "elastic.out(1, 0.45)",
                         onComplete: () => {
                             posX = 0; posY = 0;
                             if (nextSrc) charImg.src = nextSrc;
@@ -611,7 +567,7 @@
             posY = Math.max(-30, Math.min(30, buttDrag.baseY + dy * 0.26));
             const sq = Math.abs(posX) / 150;
             const bs = buttDrag.onButt ? 1 : 0.55;
-            gsap.to(charImg, { x: posX, y: posY, rotate: posX * 0.04, scaleX: 1 + 0.16 * sq * bs, scaleY: 1 - 0.12 * sq * bs, transformOrigin: buttDrag.onButt ? "50% 82%" : "50% 50%", duration: 0.14, ease: "power2.out", overwrite: "auto" });
+            gsap.to(charImg, { x: posX, y: posY, rotate: posX * 0.04, scaleX: 1 + 0.16 * sq * bs, scaleY: 1 - 0.12 * sq * bs, transformOrigin: buttDrag.onButt ? "50% 82%" : "50% 50%", duration: 0.07, ease: "power2.out", overwrite: "auto" });
             if (buttDrag.onButt) setButtPose(Math.abs(posX) > 5 ? (posX > 0 ? 'right' : 'left') : null);
         }, { passive: false });
         function endButtDrag(e) {
@@ -647,7 +603,7 @@
             if (Math.abs(hov.dx) >= 90 && Math.abs(hov.dx) > Math.abs(hov.dy) * 1.4) {
                 const dir = hov.dx > 0 ? 1 : -1;
                 hov.cool = now + 1200; hov.x = null; hov.dx = 0;
-                gsap.to(charImg, { x: dir * 34, rotate: dir * 4, duration: 0.22, ease: 'power2.out', overwrite: 'auto', onComplete: () => { if (!isSmashing && !buttDrag) smashShaky(dir * 300); } });
+                gsap.to(charImg, { x: dir * 34, rotate: dir * 4, duration: 0.14, ease: 'power2.out', overwrite: 'auto', onComplete: () => { if (!isSmashing && !buttDrag) smashShaky(dir * 300); } });
             }
         }, { passive: true });
         window.__paanzArcade = { smash: smashShaky, reroll: reRollShaky };

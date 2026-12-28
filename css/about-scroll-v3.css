@@ -1542,3 +1542,5 @@ header,
 
 /* Karakter pixel art: jaga tepi tetap tajam */
 #shakyimg, #shakyimgRefl { image-rendering: pixelated; }
+
+#shakyimg, #shakyimgRefl { will-change: transform; transform: translateZ(0); backface-visibility: hidden; }

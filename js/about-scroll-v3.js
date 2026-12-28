@@ -46,13 +46,16 @@ class SequentialStepEngine {
 }
 window.shakyEngine = new SequentialStepEngine(TRANSPARENT_SHAKY_IDS, DIVERSE_THEME_COLORS);
 
-function updateBackgroundColorSmoothly(targetColor) {
+function updateBackgroundColorSmoothly(targetColor, instant) {
     if (!targetColor) return;
     window.currentShakyColor = targetColor;
-    document.documentElement.style.setProperty('background', targetColor, 'important');
-    document.documentElement.style.setProperty('background-color', targetColor, 'important');
-    document.body.style.setProperty('background', targetColor, 'important');
-    document.body.style.setProperty('background-color', targetColor, 'important');
+    const els = [document.documentElement, document.body];
+    els.forEach((el) => {
+        el.style.removeProperty('background');
+        el.style.setProperty('background-image', 'none', 'important');
+        el.style.setProperty('transition', instant ? 'none' : 'background-color 0.7s ease', 'important');
+        el.style.setProperty('background-color', targetColor, 'important');
+    });
 }
 
 // 取得首發隨機設定
@@ -62,7 +65,8 @@ let upcomingColor = startPoint.color;
 let upcomingId = startPoint.id;
 
 window.msbgc = DIVERSE_THEME_COLORS;
-updateBackgroundColorSmoothly(upcomingColor);
+updateBackgroundColorSmoothly(upcomingColor, true);
+window.updateBackgroundColorSmoothly = updateBackgroundColorSmoothly;
 
 // 🌟 代理給 shaky-interactive.js 抓取 (避免產生 404 報錯)
 window.aboutPlaylistInstance = {
@@ -200,8 +204,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (charImg) {
             window.__syncShakyRefl();
             const dt = now - lastFrameT;
-            if (dt >= 240) {
-                lastFrameT = now - (dt % 240);
+            if (dt >= 200) {
+                lastFrameT = now - (dt % 200);
                 if (!window.isShakyTurning) {
                     if (window.buttPose) {
                         const want = `myimg/about/base-shaky-${currentActiveId}-${window.buttPose}.png`;
@@ -221,6 +225,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // 🌟 核心互動：甩動出手的第 0 毫秒立即轉頭！回正停 250ms 換裝 (對齊碰圖時間OK版)
     // ==========================================================================
     let turnWaitTimer = null;
+    let turnRaf = 0;
 
     // hover tidak lagi memicu turn (dulu bikin geter saat kursor dekat karakter)
 
@@ -246,21 +251,29 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 if (turnWaitTimer) clearTimeout(turnWaitTimer);
 
-                // 追蹤彈回正中 (x: 0)，停滿 250ms
-                const checkCenter = setInterval(() => {
+                if (turnRaf) cancelAnimationFrame(turnRaf);
+                let holdStart = 0;
+                const HOLD_MS = 520;
+                const tickCenter = () => {
                     const xNow = gsap.getProperty(charImg, "x");
+                    const nowT = performance.now();
                     if (Math.abs(xNow) < 8) {
-                        clearInterval(checkCenter);
-
-                        // 🎯 在正中央維持轉頭看你，停滿 250ms 後轉回背面換新角色！
-                        turnWaitTimer = setTimeout(() => {
+                        if (!holdStart) holdStart = nowT;
+                        if (nowT - holdStart >= HOLD_MS) {
                             currentActiveId = nextId;
                             charImg.src = `myimg/about/base-shaky-${currentActiveId}-center.png`;
                             step = 0;
                             window.isShakyTurning = false;
-                        }, 650);
-                    }
-                }, 20);
+                            turnRaf = 0;
+                            if (typeof gsap !== 'undefined') {
+                                gsap.fromTo(charImg, { scaleY: 0.93, scaleX: 1.05 }, { scaleY: 1, scaleX: 1, duration: 0.55, ease: 'elastic.out(1, 0.5)', overwrite: false, transformOrigin: '50% 88%' });
+                            }
+                            return;
+                        }
+                    } else holdStart = 0;
+                    turnRaf = requestAnimationFrame(tickCenter);
+                };
+                turnRaf = requestAnimationFrame(tickCenter);
             }
         }
     });
