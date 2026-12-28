@@ -49,11 +49,11 @@
       <link rel="prefetch" href="roadmap.html" as="document">
       <script type="speculationrules">
       {
-        "prerender": [
-          { "source": "list", "urls": ["/", "/games", "/honors", "/roadmap"], "eagerness": "moderate" },
+        "prefetch": [
+          { "source": "list", "urls": ["/", "/games", "/honors", "/roadmap"], "eagerness": "immediate" },
           { "source": "document", "where": { "href_matches": "/*" }, "eagerness": "moderate" }
         ],
-        "prefetch": [
+        "prerender": [
           { "source": "document", "where": { "href_matches": "/*" }, "eagerness": "moderate" }
         ]
       }
