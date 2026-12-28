@@ -572,7 +572,7 @@
         }
         window.addEventListener('pointerdown', (e) => {
             if (e.pointerType === 'mouse' && e.button !== 0) return;
-            if (!charImg || isSmashing || (buttDrag && buttDrag.active) || document.body.classList.contains('is-expanded')) return;
+            if (!charImg || window.__paanz3dActive || isSmashing || (buttDrag && buttDrag.active) || document.body.classList.contains('is-expanded')) return;
             const hit = buttHit(e);
             if (!hit) return;
             const baseX = gsap.getProperty(charImg, "x") || 0;
@@ -580,7 +580,7 @@
             buttDrag = { id: e.pointerId, startX: e.clientX, startY: e.clientY, baseX, baseY, lastX: e.clientX, lastT: performance.now(), vx: 0, moved: false, active: false, lastClientX: e.clientX, onButt: hit.onButt };
         }, { passive: true });
         window.addEventListener('pointermove', (e) => {
-            if (!buttDrag || e.pointerId !== buttDrag.id || isSmashing) return;
+            if (window.__paanz3dActive || !buttDrag || e.pointerId !== buttDrag.id || isSmashing) return;
             const now = performance.now();
             const dx = e.clientX - buttDrag.startX;
             const dy = e.clientY - buttDrag.startY;
@@ -621,6 +621,7 @@
 
         // 滑鼠監聽
         window.addEventListener('mousemove', (e) => {
+            if (window.__paanz3dActive) return;
             if (document.body.classList.contains('is-expanded')) return;
             if (buttDrag) return;
 
@@ -695,6 +696,7 @@
                 }
             }
         });
+        window.__paanzArcade = { smash: smashShaky, reroll: reRollShaky };
     };
 
     if (document.readyState === 'loading') {
