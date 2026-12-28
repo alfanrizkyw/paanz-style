@@ -1539,3 +1539,6 @@ header,
 #paanzBgLayer { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
 #paanzBgLayer .pb { position: absolute; inset: 0; background-size: cover; background-position: center; background-repeat: no-repeat; opacity: 0; transition: opacity 0.55s ease; }
 #paanzBgLayer .pb.on { opacity: 1; }
+
+/* Karakter pixel art: jaga tepi tetap tajam */
+#shakyimg, #shakyimgRefl { image-rendering: pixelated; }

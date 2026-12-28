@@ -632,6 +632,28 @@
         window.addEventListener('pointercancel', endButtDrag, { passive: true });
         window.addEventListener('blur', () => { if (buttDrag) endButtDrag({ pointerId: buttDrag.id }); });
 
+        // geser/swipe tanpa klik: kursor melintasi karakter dengan gerakan horizontal cukup jauh -> ganti karakter smooth
+        let hov = { x: null, y: null, t: 0, dx: 0, dy: 0, cool: 0 };
+        window.addEventListener('mousemove', (e) => {
+            if (window.__paanz3dActive || isSmashing || buttDrag || document.body.classList.contains('is-expanded') || !charImg) { hov.x = null; hov.dx = 0; return; }
+            const r = charImg.getBoundingClientRect();
+            if (!r.width || !r.height) return;
+            const inside = e.clientX >= r.left - r.width * 0.06 && e.clientX <= r.right + r.width * 0.06 && e.clientY >= r.top - r.height * 0.06 && e.clientY <= r.bottom + r.height * 0.06;
+            const now = performance.now();
+            if (!inside) { hov.x = null; hov.dx = 0; hov.dy = 0; return; }
+            if (hov.x === null || now - hov.t > 320) { hov.x = e.clientX; hov.y = e.clientY; hov.t = now; hov.dx = 0; hov.dy = 0; return; }
+            hov.dx += e.clientX - hov.x; hov.dy += e.clientY - hov.y; hov.x = e.clientX; hov.y = e.clientY;
+            if (now < hov.cool) return;
+            const span = now - hov.t;
+            if (Math.abs(hov.dx) >= 95 && Math.abs(hov.dx) > Math.abs(hov.dy) * 1.4 && span <= 650) {
+                hov.cool = now + 1100; hov.x = null; hov.dx = 0; hov.dy = 0;
+                const dir = hov.dx > 0 ? 1 : -1;
+                if (buttTween) { buttTween.kill(); buttTween = null; }
+                if (returnTween) { returnTween.kill(); returnTween = null; }
+                setButtPose(dir > 0 ? 'right' : 'left');
+                gsap.to(charImg, { x: dir * 34, rotate: dir * 4, duration: 0.16, ease: 'power2.out', overwrite: 'auto', onComplete: () => { if (!isSmashing && !buttDrag) smashShaky(dir * 300); } });
+            }
+        }, { passive: true });
         // kursor hover tidak lagi mendorong karakter (dulu bikin geter); reaksi hanya saat drag/klik.
         window.__paanzArcade = { smash: smashShaky, reroll: reRollShaky };
     };
