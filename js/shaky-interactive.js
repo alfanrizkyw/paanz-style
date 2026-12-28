@@ -635,7 +635,7 @@
             b.style.left = (x - 60) + 'px';
             b.style.top = (y - 60) + 'px';
             document.body.appendChild(b);
-            gsap.fromTo(b, { scale: 0.3, opacity: 1, rotation: -sgn * 25 }, { scale: 1.45, opacity: 0, rotation: sgn * 12, duration: 0.5, ease: 'power2.out', onComplete: () => b.remove() });
+            gsap.fromTo(b, { scale: 0.7, opacity: 1 }, { scale: 1.15, opacity: 0, duration: 0.24, ease: 'power1.out', onComplete: () => b.remove() });
         }
         function playHandSlap(dir, bx, by, onHit, opts) {
             opts = opts || {};
@@ -644,28 +644,26 @@
             hand.classList.toggle('from-left', sgn < 0);
             hand.style.display = 'block';
             gsap.killTweensOf(hand);
-            const startX = bx + sgn * 310 - 54, startY = by - 78;
-            const windX = bx + sgn * 150 - 54, windY = by - 86;
-            const hitX = bx + sgn * 16 - 54, hitY = by - 54;
-            gsap.set(hand, { x: startX, y: startY, rotation: -sgn * 25, scale: 0.88, opacity: 0 });
+            const hitX = bx + sgn * 14 - 54, hitY = by - 54;
+            const startX = bx + sgn * 250 - 54, startY = by - 70;
+            gsap.set(hand, { x: startX, y: startY, rotation: -sgn * 35, scale: 1, opacity: 0 });
             const tl = gsap.timeline({ onComplete: () => { hand.style.display = 'none'; } });
-            tl.to(hand, { opacity: 1, duration: 0.12, ease: 'power1.out' }, 0)
-              .to(hand, { x: windX, y: windY, rotation: -sgn * 50, scale: 1.0, duration: 0.22, ease: 'power2.out' }, 0)
-              .to(hand, { x: hitX, y: hitY, rotation: -sgn * 82, scale: opts.scale || 1.06, duration: 0.22, ease: 'power3.in' }, 0.22)
+            tl.to(hand, { opacity: 1, x: startX - sgn * 70, y: startY - 4, rotation: -sgn * 55, duration: 0.07, ease: 'power1.out' }, 0)
+              .to(hand, { x: hitX, y: hitY, rotation: -sgn * 80, scale: opts.scale || 1.02, duration: 0.09, ease: 'power3.in' }, 0.07)
               .add(() => {
-                  spawnSlapBurst(bx + sgn * 8, by, sgn);
+                  spawnSlapBurst(bx + sgn * 6, by, sgn);
                   if (onHit) onHit();
-              }, 0.44)
-              .to(hand, { x: hitX - sgn * 12, y: hitY + 4, rotation: -sgn * 86, scale: opts.scale || 1.04, duration: 0.34, ease: 'none' }, 0.44)
-              .to(hand, { x: startX + sgn * 24, y: startY - 16, rotation: -sgn * 40, opacity: 0, duration: 0.36, ease: 'power2.in' }, 0.8);
+              }, 0.16)
+              .to(hand, { x: hitX - sgn * 10, duration: 0.03, ease: 'none' }, 0.16)
+              .to(hand, { opacity: 0, x: hitX + sgn * 44, y: hitY - 8, rotation: -sgn * 55, duration: 0.14, ease: 'power2.out' }, 0.19);
             return tl;
         }
         window.__paanzSlapFx = function(dir) {
-            let item = document.querySelector('.carousel-item.active');
-            if (!item) item = document.querySelector('#shakyChar');
-            let bx = window.innerWidth / 2, by = window.innerHeight * 0.62;
-            if (item) { const r = item.getBoundingClientRect(); if (r.width > 2 && r.height > 2) { bx = r.left + r.width / 2; by = r.top + r.height / 2; } }
-            playHandSlap(dir, bx, by, null, { scale: 0.96 });
+            const img = document.querySelector('#shakyimg');
+            const item = (img && img.getBoundingClientRect().width > 2) ? img : document.querySelector('#shakyChar');
+            let bx = window.innerWidth / 2, by = window.innerHeight * 0.3;
+            if (item) { const r = item.getBoundingClientRect(); if (r.width > 2 && r.height > 2) { bx = r.left + r.width * 0.52; by = r.top + r.height * 0.64; } }
+            playHandSlap(dir, bx, by, null, { scale: 1 });
         };
         function doSlap(dir) {
             if (!charImg || isSmashing || buttDrag || window.isShakyTurning || window.__paanz3dActive) return;
@@ -681,11 +679,9 @@
                 showBubble(sgn < 0);
                 gsap.delayedCall(2.6, () => startBubbleFadeOut(activeCycleId));
                 const shock = gsap.timeline({ defaults: { overwrite: 'auto' } });
-                shock.to(charImg, { scaleX: 1.12, scaleY: 0.88, rotate: -sgn * 6, transformOrigin: '50% 86%', duration: 0.08, ease: 'power2.out' })
-                     .to(charImg, { scaleX: 0.94, scaleY: 1.08, rotate: sgn * 5, duration: 0.1, ease: 'power1.inOut' })
-                     .to(charImg, { scaleX: 1.04, scaleY: 0.96, rotate: -sgn * 3, duration: 0.1, ease: 'power1.inOut' })
-                     .to(charImg, { scaleX: 1, scaleY: 1, rotate: 0, duration: 0.36, ease: 'elastic.out(1, 0.5)' });
-                gsap.delayedCall(0.66, () => {
+                shock.to(charImg, { scaleX: 1.09, scaleY: 0.91, rotate: -sgn * 4, transformOrigin: '50% 86%', duration: 0.07, ease: 'power2.out' })
+                     .to(charImg, { scaleX: 1, scaleY: 1, rotate: 0, duration: 0.18, ease: 'power2.out' });
+                gsap.delayedCall(0.26, () => {
                     if (!charImg) { isSmashing = false; return; }
                     reRollShaky(dir);
                     if (nextColor) triggerCenterExpandRipple(nextColor);

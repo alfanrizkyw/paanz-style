@@ -97,6 +97,22 @@ window.getExactGifColor = function(imgOrSrc, callback) {
     return upcomingColor;
 };
 
+// Tampak depan (turn.png) saat scroll turun, tetap beranimasi halus
+window.__paanzFrontTween = null;
+function setPaanzFrontMode(on) {
+    if (on === !!window.__paanzFrontMode) return;
+    window.__paanzFrontMode = on;
+    const img = document.querySelector('#shakyimg');
+    if (!img || typeof gsap === 'undefined') return;
+    if (window.__paanzFrontTween) { window.__paanzFrontTween.kill(); window.__paanzFrontTween = null; }
+    if (on) {
+        gsap.set(img, { rotationY: 0, x: 0, y: 0, rotation: 0, scaleX: 1, scaleY: 1, transformOrigin: "50% 90%" });
+        window.__paanzFrontTween = gsap.to(img, { y: 9, rotation: 2.4, scaleY: 1.02, duration: 0.85, ease: "sine.inOut", yoyo: true, repeat: -1 });
+    } else {
+        gsap.set(img, { rotationY: 0, x: 0, y: 0, rotation: 0, scaleX: 1, scaleY: 1, transformOrigin: "50% 50%" });
+    }
+}
+
 // 4. 水面鏡面微光倒影與縮放
 function applyReflectAndScale(charEl, progress) {
     if (!charEl) return;
@@ -107,8 +123,7 @@ function applyReflectAndScale(charEl, progress) {
     const FADE_END = 0.75;
     const img = charEl.querySelector('#shakyimg');
     window.__paanzScrollProgress = progress;
-    const spin = Math.min(progress / 0.6, 1);
-    if (img) gsap.set(img, { rotationY: spin * 360, transformPerspective: 900, transformOrigin: "center center" });
+    setPaanzFrontMode(progress > 0.015);
     charEl.style.removeProperty('-webkit-box-reflect');
     let mirror = charEl.querySelector('#shakyimgRefl');
     if (img && !mirror) {
@@ -213,7 +228,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 lastFrameT = now - (dt % 200);
                 if (!window.isShakyTurning) {
                     if ((window.__paanzScrollProgress || 0) > 0.015) {
-                        const want = `myimg/about/base-shaky-${currentActiveId}-center.png`;
+                        const want = `myimg/about/base-shaky-${currentActiveId}-turn.png`;
                         if (!charImg.src.endsWith(want)) charImg.src = want;
                     } else if (window.buttPose) {
                         const want = `myimg/about/base-shaky-${currentActiveId}-${window.buttPose}.png`;
