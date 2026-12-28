@@ -1,0 +1,129 @@
+/* Tema Neumorphism PAANZ: permukaan lembut, bayangan ganda (terang kiri-atas, gelap kanan-bawah).
+   Bentuk & detail elemen dipertahankan; hanya warna, bayangan, radius, dan kedalaman yang diubah. */
+:root {
+  --neu-bg: #e6eaf3;
+  --neu-bg2: #eef1f8;
+  --neu-ink: #2b3046;
+  --neu-ink2: #5b6380;
+  --neu-sh: 10px 10px 22px rgba(163, 172, 196, 0.62), -10px -10px 22px rgba(255, 255, 255, 0.92);
+  --neu-sh-sm: 5px 5px 12px rgba(163, 172, 196, 0.58), -5px -5px 12px rgba(255, 255, 255, 0.95);
+  --neu-in: inset 5px 5px 12px rgba(163, 172, 196, 0.55), inset -5px -5px 12px rgba(255, 255, 255, 0.9);
+  --neu-accent: #ff5c9e;
+  --neu-accent2: #7c5cff;
+}
+
+html, body, body.about-body, main, .page, .wrapper {
+  background: var(--neu-bg) !important;
+  background-image: none !important;
+  color: var(--neu-ink) !important;
+}
+section, .section, .shaky-pink-stage, .dark-interactive-realm, .honors-section, .roadmap-section,
+.step-section, .about-section, .hero-section, .games-section, .about-hero-section, #about-hero-section,
+#findmyshaky, #showshaky, .reveal-matrix-section, .find-content-box, .flow-narrative-container {
+  background: var(--neu-bg) !important;
+  background-image: none !important;
+  color: var(--neu-ink) !important;
+}
+section::before, section::after, .shaky-pink-stage::before, .shaky-pink-stage::after,
+#about-hero-section::before, #about-hero-section::after, .section::before, .section::after {
+  background: none !important; opacity: 0 !important;
+}
+
+h1, h2, h3, h4, h5, h6, p, span, li, a, label, small, strong, em, div {
+  color: var(--neu-ink);
+}
+h1, h2, h3, h4, .title-main, .chapter-label, .archive-main-title, .manifesto-slogan, .stagger-head {
+  color: var(--neu-ink) !important; text-shadow: none !important;
+}
+p, li, .chapter-para, .step-card p, .archive-sub-meta span, .meta-tag, .meta-sub { color: var(--neu-ink2) !important; }
+em, strong, .highlight { color: var(--neu-accent2) !important; }
+
+/* NAV & HEADER */
+header, .about-nav-links, nav, .navbar, .nav-bar {
+  background: var(--neu-bg) !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: var(--neu-sh) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.about-nav-links { border-radius: 0 0 26px 26px !important; }
+.navlink, nav a, header a, .nav-side-tag, .about-nav-links a {
+  color: var(--neu-ink2) !important;
+  background: var(--neu-bg) !important;
+  border: none !important;
+  border-radius: 16px !important;
+  box-shadow: var(--neu-sh-sm) !important;
+  text-shadow: none !important;
+  padding: 8px 18px !important;
+  margin: 0 6px !important;
+  transition: box-shadow .25s ease, color .25s ease, transform .25s ease !important;
+}
+.navlink:hover, .navlink.active, nav a:hover, header a:hover {
+  color: var(--neu-accent) !important;
+  box-shadow: var(--neu-in) !important;
+  transform: translateY(1px);
+}
+.about-nav-links .nav-side-tag { box-shadow: none !important; background: transparent !important; }
+
+/* TOMBOL, INPUT, PILL, BADGE */
+button, .btn, .social-pill, .meta-tag, .legal-btn, #sendBtn, .slide-arrow, .orbit-nav-arrows button,
+.lightbox-close, .modal-close, .award-pill, .pill, .tab, .filter-btn, .chip, .tag, .cta, .cta-btn {
+  background: var(--neu-bg) !important;
+  background-image: none !important;
+  color: var(--neu-ink) !important;
+  border: none !important;
+  border-radius: 18px !important;
+  box-shadow: var(--neu-sh-sm) !important;
+  text-shadow: none !important;
+  transition: box-shadow .22s ease, transform .22s ease, color .22s ease !important;
+}
+button:hover, .btn:hover, .social-pill:hover, .slide-arrow:hover, .orbit-nav-arrows button:hover,
+.cta:hover, .cta-btn:hover, .filter-btn:hover, .tab:hover, .chip:hover {
+  color: var(--neu-accent) !important;
+  box-shadow: var(--neu-sh) !important;
+  transform: translateY(-1px);
+}
+button:active, .btn:active, .social-pill:active, #sendBtn:active, .slide-arrow:active, .cta:active {
+  box-shadow: var(--neu-in) !important;
+  transform: translateY(1px);
+}
+button:disabled, #sendBtn:disabled { box-shadow: var(--neu-in) !important; opacity: .65 !important; }
+input, textarea, select, .input-slot, .slot, .field {
+  background: var(--neu-bg) !important;
+  background-image: none !important;
+  color: var(--neu-ink) !important;
+  border: none !important;
+  border-radius: 18px !important;
+  box-shadow: var(--neu-in) !important;
+  outline: none !important;
+}
+input::placeholder, textarea::placeholder { color: #9aa3bb !important; }
+.slot-label, .slot-divider { color: var(--neu-ink2) !important; }
+
+/* KARTU, PANEL, MODAL, FOOTER */
+.card, .game-card, .step-card, .archive-item, .honors-card, .award-card, .info-card, .toy-card,
+.trail-shaky-card, .recshaky, .modal, .lightbox, .lightbox-content, .award-modal, .legal-modal,
+.about-modal, .menu-card, .menu-overlay, .dropdown, .bubble, .speech-bubble, .game-frame, .frame,
+.window, .panel, .box, footer, .footer, .social-links-row, .wing-list {
+  background: var(--neu-bg) !important;
+  background-image: none !important;
+  color: var(--neu-ink) !important;
+  border: none !important;
+  border-radius: 24px !important;
+  box-shadow: var(--neu-sh) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  text-shadow: none !important;
+}
+.recshaky img, .game-card img, .archive-item img, .lightbox img, .honors-card img, .toy-card img { border-radius: 18px !important; box-shadow: var(--neu-sh-sm) !important; }
+.recshaky p, .game-card h3, .game-card p, .step-card h3, .archive-item *, footer a, footer span { color: var(--neu-ink) !important; }
+footer, .footer { margin: 18px !important; border-radius: 26px !important; }
+
+/* Bar elemen yang tadinya transparan di atas background gelap */
+.typo-row, .find-content-box, .stagger-form, .typo-row *, .error-msg, #error-msg { color: var(--neu-ink) !important; }
+.stagger-line { background: rgba(43, 48, 70, 0.18) !important; box-shadow: none !important; }
+.chapter-label, .meta-tag { letter-spacing: 1.4px; }
+
+/* Scrollbar & fokus halus */
+:focus-visible { outline: 2px solid var(--neu-accent) !important; outline-offset: 3px; }

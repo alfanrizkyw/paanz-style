@@ -200,8 +200,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (charImg) {
             window.__syncShakyRefl();
             const dt = now - lastFrameT;
-            if (dt >= 104) {
-                lastFrameT = now - (dt % 104);
+            if (dt >= 240) {
+                lastFrameT = now - (dt % 240);
                 if (!window.isShakyTurning) {
                     if (window.buttPose) {
                         const want = `myimg/about/base-shaky-${currentActiveId}-${window.buttPose}.png`;
@@ -222,17 +222,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // ==========================================================================
     let turnWaitTimer = null;
 
-    // 🎯 小人被甩飛過半（x 超過 160px）瞬間精準轉頭
-    window.addEventListener('mousemove', () => {
-        if (!charImg || window.isShakyTurning) return;
-
-        const currentX = gsap.getProperty(charImg, "x");
-
-        if (Math.abs(currentX) >= 160) {
-            window.isShakyTurning = true;
-            charImg.src = `myimg/about/base-shaky-${currentActiveId}-turn.png`;
-        }
-    }, { passive: true });
+    // hover tidak lagi memicu turn (dulu bikin geter saat kursor dekat karakter)
 
     // 監聽換裝與反彈：回正中停滿 250ms 後換下一套背面
     const observer = new MutationObserver(() => {

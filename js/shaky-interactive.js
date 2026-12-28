@@ -501,10 +501,10 @@
             const origin = ox.toFixed(1) + "% 84%";
             setButtPose(dir > 0 ? 'right' : 'left');
             buttTween = gsap.timeline({ onComplete: () => { buttTween = null; if (!buttDrag) setButtPose(null); } })
-                .to(charImg, { scaleX: 1 + 0.36 * s, scaleY: 1 - 0.27 * s, rotate: dir * 6.4 * s, x: dir * 20 * s, y: -6 * s, transformOrigin: origin, duration: 0.08, ease: "power2.out" })
-                .to(charImg, { scaleX: 1 - 0.15 * s, scaleY: 1 + 0.19 * s, rotate: dir * -3.4 * s, x: dir * 10 * s, y: 0, duration: 0.11, ease: "power1.inOut" })
-                .to(charImg, { scaleX: 1 + 0.09 * s, scaleY: 1 - 0.07 * s, rotate: dir * 1.6 * s, x: dir * 4 * s, duration: 0.1, ease: "power1.inOut" })
-                .to(charImg, { scaleX: 1, scaleY: 1, rotate: 0, x: 0, y: 0, transformOrigin: "50% 50%", duration: 0.72, ease: "elastic.out(1, 0.28)", onUpdate: () => { posX = gsap.getProperty(charImg, "x"); posY = gsap.getProperty(charImg, "y"); }, onComplete: () => { posX = 0; posY = 0; if (!buttDrag) setButtPose(null); } });
+                .to(charImg, { scaleX: 1 + 0.2 * s, scaleY: 1 - 0.15 * s, rotate: dir * 3.6 * s, x: dir * 14 * s, y: -4 * s, transformOrigin: origin, duration: 0.16, ease: "power2.out" })
+                .to(charImg, { scaleX: 1 - 0.09 * s, scaleY: 1 + 0.11 * s, rotate: dir * -2.0 * s, x: dir * 7 * s, y: 0, duration: 0.18, ease: "power1.inOut" })
+                .to(charImg, { scaleX: 1 + 0.05 * s, scaleY: 1 - 0.04 * s, rotate: dir * 1.0 * s, x: dir * 3 * s, duration: 0.16, ease: "power1.inOut" })
+                .to(charImg, { scaleX: 1, scaleY: 1, rotate: 0, x: 0, y: 0, transformOrigin: "50% 50%", duration: 0.95, ease: "elastic.out(1, 0.32)", onUpdate: () => { posX = gsap.getProperty(charImg, "x"); posY = gsap.getProperty(charImg, "y"); }, onComplete: () => { posX = 0; posY = 0; if (!buttDrag) setButtPose(null); } });
         }
 
         // geser badan (bukan pantat) lalu lepas: memantul kenyal kembali ke tengah tanpa ganti pose
@@ -514,8 +514,8 @@
             const s = 0.8 + Math.random() * 0.4;
             const dir = Math.abs(dirX) > 0.4 ? Math.sign(dirX) : 1;
             buttTween = gsap.timeline({ onComplete: () => { buttTween = null; } })
-                .to(charImg, { scaleX: 1 - 0.08 * s, scaleY: 1 + 0.10 * s, rotate: dir * 3.2 * s, y: 0, duration: 0.12, ease: "power2.out" })
-                .to(charImg, { x: 0, y: 0, scaleX: 1, scaleY: 1, rotate: 0, transformOrigin: "50% 50%", duration: 0.62, ease: "elastic.out(1, 0.38)", onUpdate: () => { posX = gsap.getProperty(charImg, "x"); posY = gsap.getProperty(charImg, "y"); }, onComplete: () => { posX = 0; posY = 0; } });
+                .to(charImg, { scaleX: 1 - 0.08 * s, scaleY: 1 + 0.10 * s, rotate: dir * 2.0 * s, y: 0, duration: 0.18, ease: "power2.out" })
+                .to(charImg, { x: 0, y: 0, scaleX: 1, scaleY: 1, rotate: 0, transformOrigin: "50% 50%", duration: 1.0, ease: "power3.out", onUpdate: () => { posX = gsap.getProperty(charImg, "x"); posY = gsap.getProperty(charImg, "y"); }, onComplete: () => { posX = 0; posY = 0; } });
         }
 
         // pantat di-slide kencang / dilempar: terbang ke dinding, memantul, lalu menoleh & ganti karakter
@@ -572,15 +572,27 @@
         }
         window.addEventListener('pointerdown', (e) => {
             if (e.pointerType === 'mouse' && e.button !== 0) return;
-            if (!charImg || window.__paanz3dActive || isSmashing || (buttDrag && buttDrag.active) || document.body.classList.contains('is-expanded')) return;
+            if (!charImg || window.__paanz3dActive || isSmashing || document.body.classList.contains('is-expanded')) return;
             const hit = buttHit(e);
             if (!hit) return;
+            if (buttDrag) { // drag lama yang tidak sempat dilepas: bersihkan supaya tidak macet
+                buttDrag = null; posX = 0; posY = 0;
+                if (returnTween) { returnTween.kill(); returnTween = null; }
+                if (buttTween) { buttTween.kill(); buttTween = null; }
+                gsap.killTweensOf(charImg);
+                gsap.set(charImg, { x: 0, y: 0, rotate: 0, scaleX: 1, scaleY: 1, transformOrigin: '50% 50%' });
+            }
+            if (returnTween) { returnTween.kill(); returnTween = null; }
+            if (buttTween) { buttTween.kill(); buttTween = null; }
+            gsap.set(charImg, { x: 0, y: 0, rotate: 0, scaleX: 1, scaleY: 1, transformOrigin: '50% 50%' });
             const baseX = gsap.getProperty(charImg, "x") || 0;
             const baseY = gsap.getProperty(charImg, "y") || 0;
             buttDrag = { id: e.pointerId, startX: e.clientX, startY: e.clientY, baseX, baseY, lastX: e.clientX, lastT: performance.now(), vx: 0, moved: false, active: false, lastClientX: e.clientX, onButt: hit.onButt };
         }, { passive: true });
         window.addEventListener('pointermove', (e) => {
-            if (window.__paanz3dActive || !buttDrag || e.pointerId !== buttDrag.id || isSmashing) return;
+            if (!buttDrag || e.pointerId !== buttDrag.id) return;
+            if (e.pointerType === 'mouse' && e.buttons === 0) { endButtDrag(e); return; }
+            if (window.__paanz3dActive || isSmashing) return;
             const now = performance.now();
             const dx = e.clientX - buttDrag.startX;
             const dy = e.clientY - buttDrag.startY;
@@ -595,17 +607,17 @@
             }
             if (!buttDrag.moved) return;
             if (e.cancelable) e.preventDefault();
-            posX = Math.max(-150, Math.min(150, buttDrag.baseX + dx * 0.5));
-            posY = Math.max(-36, Math.min(36, buttDrag.baseY + dy * 0.3));
+            posX = Math.max(-120, Math.min(120, buttDrag.baseX + dx * 0.42));
+            posY = Math.max(-30, Math.min(30, buttDrag.baseY + dy * 0.26));
             const sq = Math.abs(posX) / 150;
             const bs = buttDrag.onButt ? 1 : 0.55;
-            gsap.set(charImg, { x: posX, y: posY, rotate: posX * 0.05, scaleX: 1 + 0.22 * sq * bs, scaleY: 1 - 0.16 * sq * bs, transformOrigin: buttDrag.onButt ? "50% 82%" : "50% 50%" });
+            gsap.to(charImg, { x: posX, y: posY, rotate: posX * 0.04, scaleX: 1 + 0.16 * sq * bs, scaleY: 1 - 0.12 * sq * bs, transformOrigin: buttDrag.onButt ? "50% 82%" : "50% 50%", duration: 0.14, ease: "power2.out", overwrite: "auto" });
             if (buttDrag.onButt) setButtPose(Math.abs(posX) > 5 ? (posX > 0 ? 'right' : 'left') : null);
         }, { passive: false });
         function endButtDrag(e) {
             if (!buttDrag || e.pointerId !== buttDrag.id) return;
             const d = buttDrag; buttDrag = null;
-            if (!d.moved || isSmashing) { posX = 0; posY = 0; return; }
+            if (!d.moved || isSmashing) { posX = 0; posY = 0; gsap.to(charImg, { x: 0, y: 0, rotate: 0, scaleX: 1, scaleY: 1, duration: 0.3, ease: "power2.out", overwrite: "auto" }); return; }
             const dx = posX, vx = d.vx;
             if (d.onButt && (Math.abs(dx) > 46 || Math.abs(vx) > 0.75)) {
                 smashShaky(Math.abs(dx) > 2 ? dx : (vx >= 0 ? 1 : -1));
@@ -618,84 +630,9 @@
         }
         window.addEventListener('pointerup', endButtDrag, { passive: true });
         window.addEventListener('pointercancel', endButtDrag, { passive: true });
+        window.addEventListener('blur', () => { if (buttDrag) endButtDrag({ pointerId: buttDrag.id }); });
 
-        // 滑鼠監聽
-        window.addEventListener('mousemove', (e) => {
-            if (window.__paanz3dActive) return;
-            if (document.body.classList.contains('is-expanded')) return;
-            if (buttDrag) return;
-
-            const now = performance.now();
-            if (lastMouseX === null || lastMouseTime === null) {
-                lastMouseX = e.clientX;
-                lastMouseTime = now;
-                return;
-            }
-
-            const deltaX = e.clientX - lastMouseX;
-            const deltaTime = Math.max(1, now - lastMouseTime);
-            const mouseSpeed = Math.abs(deltaX) / deltaTime;
-
-            const prevX = lastMouseX;
-            const curX = e.clientX;
-            lastMouseX = curX;
-            lastMouseTime = now;
-
-            const rect = charImg.getBoundingClientRect();
-            const hitY = e.clientY >= rect.top && e.clientY <= rect.bottom;
-            const minX = Math.min(prevX, curX);
-            const maxX = Math.max(prevX, curX);
-            const hitX = !(maxX < rect.left || minX > rect.right);
-            const isInside = hitY && hitX;
-            // bagian pantat = area sentuh: disentuh memantul, di-slide (fling) baru menoleh & ganti karakter
-            const relY = (e.clientY - rect.top) / Math.max(1, rect.height);
-            const onButt = relY >= 0.55 && relY <= 0.88;
-
-            if (mustLeaveFirst) {
-                if (!isInside) mustLeaveFirst = false;
-                return;
-            }
-
-            // 🌟 只要公仔還在撞牆或彈回動畫中，立刻鎖死，絕不重複切換色碼
-            if (isSmashing) return;
-
-            if (isInside) {
-                // 【用力快速猛甩 di pantat】
-                if (onButt && mouseSpeed >= 2.0 && Math.abs(deltaX) >= 20) {
-                    smashShaky(deltaX);
-                } 
-                // 【sentuhan/geser pelan di pantat -> memantul】
-                else if (onButt) {
-                    buttBounce(deltaX, e.clientX);
-                }
-                // 【輕推】
-                else {
-                    if (returnTween) returnTween.kill();
-
-                    posX = Math.max(-GENTLE_MAX, Math.min(GENTLE_MAX, posX + deltaX * 0.45));
-
-                    gsap.set(charImg, {
-                        x: posX,
-                        y: 0,
-                        rotate: posX * 0.02,
-                        scaleX: 1.0,
-                        scaleY: 1.0
-                    });
-
-                    // 滑鼠停下或離開，平滑回吸正中
-                    returnTween = gsap.to(charImg, {
-                        x: 0,
-                        y: 0,
-                        rotate: 0,
-                        duration: 0.5,
-                        ease: "power2.out",
-                        onUpdate: () => {
-                            posX = gsap.getProperty(charImg, "x");
-                        }
-                    });
-                }
-            }
-        });
+        // kursor hover tidak lagi mendorong karakter (dulu bikin geter); reaksi hanya saat drag/klik.
         window.__paanzArcade = { smash: smashShaky, reroll: reRollShaky };
     };
 
