@@ -169,3 +169,11 @@ body.is-expanded .nav-side-tag.is-left {
   0%, 100% { box-shadow: 5px 5px 0 #2b1a3a, 0 0 0 0 rgba(255, 230, 0, 0.55) !important; }
   50% { box-shadow: 5px 5px 0 #2b1a3a, 0 0 0 12px rgba(255, 230, 0, 0) !important; }
 }
+
+#shakyimg.paanz-front-anim {
+  animation: paanzFrontBob 1.1s ease-in-out infinite;
+}
+@keyframes paanzFrontBob {
+  0%, 100% { transform: translateY(0) rotate(-1.6deg); }
+  50% { transform: translateY(-10px) rotate(1.6deg); }
+}

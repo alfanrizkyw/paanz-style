@@ -54,14 +54,16 @@ document.body.style.backgroundColor = currentGamesPick.color;
 document.addEventListener('DOMContentLoaded', () => {
     const shakyImgEl = document.getElementById('shakyimg');
     if (shakyImgEl) {
-        shakyImgEl.src = `img/${currentGamesPick.id}.gif`;
+        const FRONT_IDS = ['01','02','03','04','05','06','07','08','09','10','11','12','13','15','21','22'];
+        const frontId = FRONT_IDS[currentGamesPoolIndex % FRONT_IDS.length];
+        const frontSrc = `myimg/about/base-shaky-${frontId}-turn.png`;
+        shakyImgEl.src = frontSrc;
+        shakyImgEl.classList.add('paanz-front-anim');
 
-        // 🌟 核心防護：阻斷 main.js 的非同步 onload 隨機換圖覆蓋！
         const blockObserver = new MutationObserver(() => {
-            if (shakyImgEl.src && !shakyImgEl.src.includes(currentGamesPick.id)) {
-                // 如果是 main.js 的舊圖，強制修正回當前抽到的指定圖
+            if (shakyImgEl.src && !shakyImgEl.src.endsWith(frontSrc)) {
                 if (!window.isSmashingShaky) {
-                    shakyImgEl.src = `img/${currentGamesPick.id}.gif`;
+                    shakyImgEl.src = frontSrc;
                 }
             }
         });

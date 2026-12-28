@@ -652,6 +652,7 @@
             return tl;
         }
         function doSlap(dir) {
+            if (window.gamesPlaylistInstance) return;
             if (!charImg || isSmashing || buttDrag || window.isShakyTurning || window.__paanz3dActive) return;
             if (returnTween) returnTween.kill();
             if (buttTween) buttTween.kill();
@@ -685,10 +686,6 @@
         const btnNext = document.getElementById('paanzNext');
         if (btnPrev) btnPrev.addEventListener('click', (e) => { e.preventDefault(); doSlap(-1); });
         if (btnNext) btnNext.addEventListener('click', (e) => { e.preventDefault(); doSlap(1); });
-        const btnGamePrev = document.getElementById('paanzGamePrev');
-        const btnGameNext = document.getElementById('paanzGameNext');
-        if (btnGamePrev) btnGamePrev.addEventListener('click', (e) => { e.preventDefault(); doSlap(-1); });
-        if (btnGameNext) btnGameNext.addEventListener('click', (e) => { e.preventDefault(); doSlap(1); });
         window.addEventListener('keydown', (e) => {
             if (e.key === 'ArrowLeft') doSlap(-1);
             else if (e.key === 'ArrowRight') doSlap(1);

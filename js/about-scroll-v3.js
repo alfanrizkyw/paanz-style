@@ -107,9 +107,7 @@ function applyReflectAndScale(charEl, progress) {
     const FADE_END = 0.75;
     const img = charEl.querySelector('#shakyimg');
     window.__paanzScrollProgress = progress;
-    const flipP = Math.min(progress / 0.5, 1);
-    const rotY = flipP < 0.5 ? 180 * flipP : 180 * (1 - flipP);
-    if (img) gsap.set(img, { rotationY: rotY, transformPerspective: 900, transformOrigin: "center center" });
+    if (img) gsap.set(img, { rotationY: 0, transformPerspective: 900, transformOrigin: "center center" });
     charEl.style.removeProperty('-webkit-box-reflect');
     let mirror = charEl.querySelector('#shakyimgRefl');
     if (img && !mirror) {
@@ -208,16 +206,19 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     function frameTick(now) {
         if (charImg) {
+            const spNow = window.__paanzScrollProgress || 0;
+            const frontNow = spNow > 0.05;
+            if (frontNow !== charImg.classList.contains('paanz-front-anim')) {
+                charImg.classList.toggle('paanz-front-anim', frontNow);
+            }
             window.__syncShakyRefl();
             const dt = now - lastFrameT;
             if (dt >= 200) {
                 lastFrameT = now - (dt % 200);
                 if (!window.isShakyTurning) {
                     const sp = window.__paanzScrollProgress || 0;
-                    if (sp > 0.015) {
-                        const want = (sp >= 0.25)
-                            ? `myimg/gotcha/base-shaky-${currentActiveId}-motion.gif`
-                            : `myimg/about/base-shaky-${currentActiveId}-center.png`;
+                    if (sp > 0.05) {
+                        const want = `myimg/about/base-shaky-${currentActiveId}-turn.png`;
                         if (!charImg.src.endsWith(want)) charImg.src = want;
                     } else if (window.buttPose) {
                         const want = `myimg/about/base-shaky-${currentActiveId}-${window.buttPose}.png`;
