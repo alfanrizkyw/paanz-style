@@ -1,0 +1,94 @@
+html {
+    overflow: hidden;
+}
+body {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end; /* 將項目對齊到頁面底部 */
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background-color: #000;
+    background-image: url('../myimg/rocket/bg.jpg'); /* 插入背景圖片 */
+    background-size: cover; /* 確保背景圖片覆蓋整個背景 */
+    background-position: center; /* 背景圖片居中對齊 */
+    overflow: hidden;
+}
+.rocket {
+    position: relative;
+    transform: scale(0.3);
+    width: 100px;
+    height: 600px;
+    display: flex;
+    justify-content: center;
+}
+.rocket img {
+    position: absolute;
+    bottom: 0%;
+    transition: bottom 0.5s;
+}
+.person {
+    margin-top: 0px;
+    cursor: pointer;
+    transform: scale(0.5);
+    position: absolute;
+    bottom: 0; /* 將人物對齊到螢幕底部 */
+    display: flex;
+    justify-content: center;
+    width: 100%; /* 確保容器橫向居中 */
+}
+.person img {
+    cursor: pointer;
+    position: absolute;
+    bottom: 0; /* 將圖像對齊到容器底部 */
+}
+
+.rocket, .person {
+    max-width: none;
+    width: auto;
+} 
+
+@media screen and (max-width: 768px) {
+    
+    .rocket, .person {
+        transform: scale(0.2); /* 調整縮放比例以適應小螢幕 */
+    }
+    
+    .person {
+        transform: scale(0.5);
+    }
+}
+
+    
+
+#failureMessage {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 70px;
+    background-color: rgba(0, 241, 255, 0.7);
+    color: white;
+    text-align: center;
+    display: none;
+    border-radius: 10px; /* 可選：添加圓角 */
+}
+
+#failureMessage h1 {
+    font-size: 70px; /* 設置失敗文字大小 */
+    margin-bottom: 100px;
+}
+
+#failureMessage button {
+    background-color: green;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-size: 20px; /* 設置重新開始文字大小 */
+    border-radius: 5px; /* 可選：添加圓角 */
+}
+
+#failureMessage button:hover {
+    background-color: darkgreen; /* 可選：添加懸停效果 */
+}

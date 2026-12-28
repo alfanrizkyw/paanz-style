@@ -1,0 +1,165 @@
+html {
+    /* font-family: "Comfortaa", cursive, "Noto Sans TC", "微軟正黑體", "Microsoft JhengHei", Arial, sans-serif; */
+}
+
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background-color: #f0f0f0;
+    overflow: hidden; /* 防止滾動條 */
+}
+
+.game-container {
+    position: relative; /* 讓子元素的絕對定位參照到此元素 */
+    z-index: 0; /* 確保區塊在文字之下 */
+    width: 90%;
+    max-width: 600px;
+    margin: auto;
+    text-align: center;
+}
+
+.controls {
+    position: relative; /* 需要定位父元素為相對定位 */
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.controls span {
+    margin: 0px 0px;
+    font-size: 26px;
+}
+
+#start-button {
+    color: rgb(255, 255, 255);
+    padding: 10px 50px;
+    font-size: 40px;
+    cursor: pointer;
+    background-color: rgb(76, 175, 80);
+    opacity: 0.9;
+    border-radius: 5px;
+    border-style: none;
+    display: block;
+    margin: 20px auto; /* 居中對齊並增加一些間距 */
+    margin-top: 70px;
+}
+
+.button-hover {
+    transition: transform 0.3s ease;
+  }
+  
+.button-hover:hover  {
+    transform: scale(1.1);
+  }
+
+
+#message {
+    font-size: 50px;
+    margin-bottom: 10px;
+    height: 50px;
+    padding: 0px;
+    color: #e20000;
+}
+
+.game-board {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4x4 宮格 */
+    gap: 10px;
+    max-width: 600px;
+    margin: auto;
+}
+
+.card {
+    background-color: #080a5f;
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    position: relative;
+    width: 100%;
+    padding-top: 100%; /* 使div成為正方形 */
+}
+
+.card img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+}
+
+.card.flipped img {
+    display: block;
+}
+
+.card.matched {
+    cursor: default;
+}
+
+.countdown-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 10;
+}
+
+.countdown {
+    font-size: 4em;
+    color: white;
+    background: rgba(0, 241, 255, 0.7);
+    padding: 50px;
+    border-radius: 10px;
+}
+
+#image-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    z-index: -1;
+    pointer-events: none;
+    transform: translate(-50%, -50%); /* 將容器移動至畫面中央 */
+    border-radius: 2%;
+}
+
+.controls::before {
+    content: "";
+    position: absolute;
+    top: -10%;
+    left: 50%;
+    transform: translate(-50%, -45%);
+    width: 80%; /* 確保區塊覆蓋整個控件區域 */
+    height: 500%; /* 確保區塊覆蓋整個控件區域 */
+    background-color: rgba(243, 243, 243, 0.9);
+    z-index: -1;
+    border-radius: 10px;
+}
+
+/* Media query for screens 780px and wider */
+@media (min-width: 780px) {
+    #image-container {
+        width: 600px; /* 設置寬度為600px */
+        height: 600px; /* 設置高度為600px */
+    }
+}
+
+.background-audio {
+    width: 250px;
+    padding-top: 20px;
+    opacity: 0.9;
+}

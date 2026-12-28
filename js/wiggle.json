@@ -1,0 +1,6 @@
+{
+  "totalImageSets": 21,
+  "totalBgms": 11,
+  "imgBasePath": "myimg/wiggle/",
+  "startColors": ["#FF6EC7", "#6EC7FF", "#6EFF8C", "#FFB96E"]
+}

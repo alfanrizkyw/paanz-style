@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="google" content="notranslate">
+    <link rel="icon" href="img/metashaky.ico">
+    <title>Paanz Memory – Match Fast, Win Fun | PAANZ STYLE</title>
+    
+    
+    <link href="css/fonts-selfhost.css" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+    <meta name="description" content="Paanz Memory is a fast, fun memory game with randomly generated icons. Match pairs in a 4x4 grid before time runs out — and get a confetti celebration! Paanz shaking, have it now!">
+    <meta name="keywords" content="Paanz Memory, memory match game, memory game, random icons, 4x4 grid, brain game, time challenge, cute memory game, PAANZ STYLE, confetti game">
+    <!-- Open Graph (for Facebook, LINE, LinkedIn) -->
+    <meta property="og:title" content="Paanz Memory – Match Fast, Celebrate Loud">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://paanz-style.vercel.app/memory">
+    <meta property="og:description" content="Flip through a grid of 16 random Paanz icons and find matching pairs before time runs out. Beat the clock and get confetti!">
+    <meta property="og:site_name" content="PAANZ STYLE">
+    <meta property="og:image" content="https://myshaky.com/myimg/Shakymemory.jpg">
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@PaanzStyle">
+    <meta name="twitter:creator" content="@PaanzStyle">
+    <meta name="twitter:title" content="Paanz Memory – Flip, Match, Confetti!">
+    <meta name="twitter:description" content="A fun, fast memory match game with randomized icons. Complete the grid in time and celebrate with confetti!">
+    <meta name="twitter:image" content="https://myshaky.com/myimg/Shakymemory.jpg">
+    <!-- Canonical URL (避免 SEO 權重分散) -->
+    <link rel="canonical" href="https://paanz-style.vercel.app">
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/memory.css">
+    <link rel="stylesheet" href="css/menu.css">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src=""></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-7M5GNF1TLQ');
+    </script>
+</head>
+<body>
+    <header></header>
+    <div id="image-container"></div> <!-- 新增的圖片容器 -->
+    <div class="game-container">
+        <h1 id="title">Paanz Memory</h1>
+        <div class="controls">
+            <span id="score">score: 0</span>
+            <span id="timer">Time left: 30</span>
+        </div>
+        <button id="start-button" class="button-hover">start</button> <!-- 將按鈕移到這裡 -->
+        <div id="message"></div>
+        <div id="game-board" class="game-board"></div>
+        <audio class="background-audio" controls loop>
+            <source src="myimg/memory/bg.mp3" type="audio/mp3">
+            Your browser does not support the audio element.
+        </audio>
+    </div>
+    <script src="js/memory.js"></script>
+    <script src="vendor/confetti/canvas-confetti-1.5.1.min.js"></script>
+
+    
+<script type="text/javascript" src="js/menu.js"></script>
+<div id="paanz-disclaimer" role="note" style="position:fixed;left:10px;bottom:10px;z-index:2147483000;pointer-events:none;background:rgba(20,12,40,.82);color:#fff;font:600 11px/1.3 Comfortaa,Arial,sans-serif;padding:6px 10px;border-radius:999px;letter-spacing:.2px;box-shadow:0 4px 14px rgba(0,0,0,.25)">PAANZ STYLE · fan-made clone, bukan situs resmi myshaky.com</div>
+</body>
+</html>

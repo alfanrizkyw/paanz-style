@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="google" content="notranslate">
+    <link rel="icon" href="img/metashaky.ico">
+    <title>Paanz Picks – Luck, Love & Chaos | PAANZ STYLE</title>
+    
+    
+    <link href="css/fonts-selfhost.css" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+    <meta name="description" content="Paanz Picks is a playful card-based interactive game. Draw your Luck, Love, or Career and see if your result is Excellent, Good, or Ordinary — plus get Paanz's quirky advice! Designed for both mobile and desktop.">
+    <meta name="keywords" content="Paanz Picks, interactive game, card game, Luck, Love, Career, Excellent, Good, Ordinary, playful advice, quirky, Paanz, PAANZ STYLE, micro-interaction, web game">
+    
+    <!-- Open Graph (for Facebook, LINE, LinkedIn) -->
+    <meta property="og:title" content="Paanz Picks – Luck, Love & Chaos">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://paanz-style.vercel.app/picks">
+    <meta property="og:description" content="Tap and reveal your Luck, Love, or Career with Paanz Picks — each draw can be Excellent, Good, or Ordinary, with Paanz's playful and quirky advice!">
+    <meta property="og:site_name" content="PAANZ STYLE">
+    <meta property="og:image" content="https://myshaky.com/myimg/Shakypicks.jpg">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@PaanzStyle">
+    <meta name="twitter:creator" content="@PaanzStyle">
+    <meta name="twitter:title" content="Paanz Picks – Luck, Love & Chaos">
+    <meta name="twitter:description" content="Tap and reveal your Luck, Love, or Career with Paanz Picks — each draw can be Excellent, Good, or Ordinary, with Paanz's playful and quirky advice!">
+    <meta name="twitter:image" content="https://myshaky.com/myimg/Shakypicks.jpg">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://paanz-style.vercel.app">
+    
+    <!-- JS CSS -->
+    <script src="vendor/gsap/gsap.min.js"></script>
+    <link rel="stylesheet" href="css/picks.css">
+
+      <link rel="stylesheet" href="css/lightbox.css">
+      <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css" />
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src=""></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-7M5GNF1TLQ');
+    </script>
+
+    <!-- Google Fonts -->
+    
+    
+</head>
+<body>
+    <header></header>
+    <div class="ambient-glow-container">
+        <div class="glow-spinner">
+            <div class="glow-blob blob-blue"></div>
+            <div class="glow-blob blob-red"></div>
+            <div class="glow-blob blob-yellow"></div>
+            <div class="glow-blob blob-green"></div>
+        </div>
+    </div>
+    <div class="container" id="app-container">
+        <nav></nav>
+
+        <div class="intro-overlay" id="intro-overlay">
+            <h1 class="main-title" id="main-title">Paanz Picks</h1>
+            <button class="start-btn" id="start-btn">Start</button>
+            <div class="menu-area" id="menu-area">
+                <div class="options-container" id="options-container">
+                    <button class="option-btn btn-luck" data-type="luck">Luck</button>
+                    <button class="option-btn btn-love" data-type="love">Love</button>
+                    <button class="option-btn btn-career" data-type="career">Career</button>
+                </div>
+                <div class="split-container" id="split-container">
+                    <div class="active-category-label" id="active-category-label">Luck</div>
+                    <div class="sub-options-list">
+                        <button class="option-btn btn-luck-sub" data-subtype="today">Daily Vibe</button>
+                        <button class="option-btn btn-luck-sub" data-subtype="year">Yes or No</button>
+                        <button class="option-btn btn-luck-sub" data-subtype="future">Universe Says</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="instruction-text" id="instruction-text">Pick your card!</div>
+
+        <div class="result-layout" id="result-layout">
+            <div class="res-header"><h1 class="res-main-title">Paanz Picks</h1></div>
+            <div class="res-nav-row">
+                <button class="nav-arrow" id="prev-cat-btn">&#10094;</button>
+                <div class="res-category" id="res-category-label">LUCK ｜</div>
+                <div class="res-btn-group"></div>
+                <button class="nav-arrow" id="next-cat-btn">&#10095;</button>
+            </div>
+            <div class="res-card-placeholder" id="res-card-target"></div>
+            <div class="res-text-container"><p class="res-text"></p></div>
+        </div>
+
+        <div class="gallery-container"><div class="gallery" id="gallery"></div></div>
+        <div class="title-container" id="title-container"></div>
+        
+        <footer></footer>
+    </div>
+
+    <!-- 專案核心 JS -->
+    <script src="js/picks-data.js"></script>
+    <script src="js/picks.js"></script>
+   
+    <!-- ✅ 全新引入的模組化 Legal JS -->
+    <script src="js/legal-modal.js"></script>
+    <script type="text/javascript" src="js/lightbox.js"></script>
+    <script type="text/javascript" src="js/award-modal.js"></script>
+    <script type="text/javascript" src="js/footer.js"></script>
+<div id="paanz-disclaimer" role="note" style="position:fixed;left:10px;bottom:10px;z-index:2147483000;pointer-events:none;background:rgba(20,12,40,.82);color:#fff;font:600 11px/1.3 Comfortaa,Arial,sans-serif;padding:6px 10px;border-radius:999px;letter-spacing:.2px;box-shadow:0 4px 14px rgba(0,0,0,.25)">PAANZ STYLE · fan-made clone, bukan situs resmi myshaky.com</div>
+</body>
+</html>

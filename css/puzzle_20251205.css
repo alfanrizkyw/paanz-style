@@ -1,0 +1,246 @@
+html {
+    font-family: "Comfortaa", cursive, "Noto Sans TC", "微軟正黑體", "Microsoft JhengHei", Arial, sans-serif;
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+#container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center; /* 垂直置中 */
+    width: 100%;
+    height: 100%;
+}
+
+#board {
+    color: #000;
+    font-size: 0;
+    font-weight: bold;
+    height: 50px;
+    text-transform: uppercase;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px; /* 添加間距以分隔面板和遊戲面板 */
+}
+
+.panel {
+    font-size: 24px;
+    line-height: 50px;
+    color: #ffffff;
+}
+
+#puzzle {
+    height: 450px;
+    width: 450px;
+    position: relative;
+}
+
+.piece {
+    background-repeat: no-repeat;
+    background-size: 450px 450px;
+    border-bottom: 1px solid white;
+    border-right: 1px solid white;
+    box-sizing: border-box;
+    height: 150px;
+    width: 150px;
+    position: absolute;
+    transition: transform 0.25s, opacity 0.25s;
+}
+
+.puzzle-solved .piece {
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+.piece-pos-2-0, .piece-pos-2-1, .piece-pos-2-2 {
+    border-bottom: none;
+}
+
+.piece-pos-0-2, .piece-pos-1-2, .piece-pos-2-2 {
+    border-right: none;
+}
+
+.piece-1 {
+    background-position: 0 0;
+}
+
+.piece-2 {
+    background-position: -150px 0;
+}
+
+.piece-3 {
+    background-position: -300px 0;
+}
+
+.piece-4 {
+    background-position: 0 -150px;
+}
+
+.piece-5 {
+    background-position: -150px -150px;
+}
+
+.piece-6 {
+    background-position: -300px -150px;
+}
+
+.piece-7 {
+    background-position: 0 -300px;
+}
+
+.piece-8 {
+    background-position: -150px -300px;
+}
+
+.piece-9 {
+    background-position: -300px -300px;
+}
+
+.piece-pos-0-0 {
+    transform: translate(0%, 0%);
+}
+
+.piece-pos-0-1 {
+    transform: translate(100%, 0%);
+}
+
+.piece-pos-0-2 {
+    transform: translate(200%, 0%);
+}
+
+.piece-pos-1-0 {
+    transform: translate(0%, 100%);
+}
+
+.piece-pos-1-1 {
+    transform: translate(100%, 100%);
+}
+
+.piece-pos-1-2 {
+    transform: translate(200%, 100%);
+}
+
+.piece-pos-2-0 {
+    transform: translate(0%, 200%);
+}
+
+.piece-pos-2-1 {
+    transform: translate(100%, 200%);
+}
+
+.piece-pos-2-2 {
+    transform: translate(200%, 200%);
+}
+
+.piece-active {
+    opacity: 0;
+}
+
+#message {
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 5px;
+    box-shadow: 0px 3px 5px rgba(0, 0, 0, 0.25);
+    display: none;
+    font-size: 30px;
+    font-weight: bold;
+    left: 50%;
+    padding: 20px 20px;
+    position: absolute;
+    top: 50%;
+    text-align: center;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    z-index: 2;
+}
+
+#message a {
+    color: rgb(0, 0, 0);
+    font-weight: normal;
+}
+
+#message a:hover {
+    text-decoration: none;
+}
+
+.puzzle-solved #message {
+    display: block;
+    top: 300px;
+}
+
+p {
+    margin: 60px;
+    margin-bottom: unset;
+    font-size: 32px;
+    color: rgb(0, 24, 129);
+}
+
+#start-button {
+    color: rgb(255, 255, 255);
+    padding: 10px 50px;
+    font-size: 40px;
+    cursor: pointer;
+    background-color: rgb(76, 175, 80);
+    opacity: 0.9;
+    border-radius: 5px;
+    border-style: none;
+    display: block;
+    margin: 20px auto;
+}
+
+.button-hover {
+    transition: transform 0.3s ease;
+  }
+  
+.button-hover:hover  {
+    transform: scale(1.1);
+  }
+
+#hint-button {
+    color: rgb(255, 255, 255);
+    padding: 10px 50px;
+    font-size: 20px;
+    cursor: pointer;
+    background-color: rgb(76, 175, 80);
+    opacity: 0.9;
+    border-radius: 5px;
+    border-style: none;
+    margin: 20px auto;
+}
+
+#amazing-message {
+    position: fixed;
+    top: 57.5%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 49px;
+    color: rgb(219, 3, 3);
+    background-color: rgba(255, 255, 255, 0.8);
+    padding: 60px;
+    border-radius: 10px;
+    z-index: 1000; /* 保證在最上層顯示 */
+}
+
+
+@media (max-width: 767px) {
+    #container {
+        transform: scale(0.8);
+        transform-origin: center;
+    }
+}
+@media (max-width: 390px) {
+    #container {
+        transform: scale(0.7);
+        transform-origin: center;
+    }
+}
+

@@ -1,0 +1,347 @@
+html {
+  background-color: #ffd9e0; /* 淡粉紅 */
+}
+/* ---------- BODY ---------- */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: sans-serif;
+  overflow: hidden;      /* 防止卷軸 */
+  background-color: #ffd9e0; /* 淡粉紅 */
+  user-select: none;          /* 禁止整頁文字與圖示被反白選取 */
+  -webkit-user-select: none;  /* 相容 Safari / iOS */
+  caret-color: transparent;   /* 徹底隱藏閃爍的打字游標 */
+}
+
+/* ---------- 分割背景 ---------- */
+.split-bg {
+  display: flex;
+  width: 100%;
+  height: 100vh;   /* 舊瀏覽器備援 */
+  height: 100dvh;  /* 自動扣除手機 Chrome 上下工具列高度 */
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------- 左區塊 ---------- */
+.left-block {
+  flex: 1;
+  background-color: #ffd9e0; /* 淡粉紅 */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;   /* 垂直置中 */
+  align-items: center;       /* 水平置中 */
+}
+
+/* ---------- 右區塊 ---------- */
+.right-block {
+  flex: 1;
+  background-color: hsl(209, 100%, 90%); /* 淡藍色 */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;   /* 垂直置中 */
+  align-items: center;       /* 水平置中 */
+}
+
+/* ---------- 左右區塊文字 ---------- */
+.text-left {
+  color: rgba(255, 253, 142, 0.8);
+  font-size: 150px;  
+  font-weight: bold;
+  margin-bottom: 10px;
+  text-shadow:
+    0px 3px 10px rgba(0,0,0,0.1),   /* 柔和黑色陰影 */
+    0 0 8px rgba(255,255,255,0.5); /* 白色光暈，讓字更亮 */
+}
+
+.text-right {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 150px;  
+  font-weight: bold;
+  margin-bottom: 10px;
+  text-shadow:
+    0px 3px 10px rgba(0,0,0,0.1),   /* 柔和黑色陰影 */
+    0 0 8px rgba(255,255,255,0.5); /* 白色光暈，讓字更亮 */
+}
+
+.text-lbottom {
+  color: rgba(255, 253, 142, 0.6);
+  font-size: 70px;
+  margin-bottom: 30px;
+  text-shadow:
+    0px 3px 10px rgba(0,0,0,0.1),   /* 柔和黑色陰影 */
+    0 0 8px rgba(255,255,255,0.5); /* 白色光暈，讓字更亮 */
+}
+
+.text-rbottom {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 70px;
+  margin-bottom: 30px;
+  text-shadow:
+    0px 3px 10px rgba(0,0,0,0.1),   /* 柔和黑色陰影 */
+    0 0 8px rgba(255,255,255,0.5); /* 白色光暈，讓字更亮 */
+}
+
+/* 應用動畫 */
+/* 左邊 機會 / Chance */
+.text-left {
+  animation: yellowToWhiteBig 2s infinite;
+}
+.text-lbottom {
+  animation: yellowToWhiteSmall 2s infinite;
+}
+
+/* 右邊 命運 / Fate */
+.text-right {
+  animation: whiteToYellowBig 2s infinite;
+}
+.text-rbottom {
+  animation: whiteToYellowSmall 2s infinite;
+}
+
+/* ---------- 動態動畫 ---------- */
+/* 大字：0.8 */
+@keyframes yellowToWhiteBig {
+  0% { color: rgba(255, 253, 142, 0.8); }
+  50% { color: rgba(255, 255, 255, 0.8); }
+  100% { color: rgba(255, 253, 142, 0.8); }
+}
+
+@keyframes whiteToYellowBig {
+  0% { color: rgba(255, 255, 255, 0.8); }
+  50% { color: rgba(255, 253, 142, 0.8); }
+  100% { color: rgba(255, 255, 255, 0.8); }
+}
+
+/* 小字：0.6 */
+@keyframes yellowToWhiteSmall {
+  0% { color: rgba(255, 253, 142, 0.6); }
+  50% { color: rgba(255, 255, 255, 0.6); }
+  100% { color: rgba(255, 253, 142, 0.6); }
+}
+
+@keyframes whiteToYellowSmall {
+  0% { color: rgba(255, 255, 255, 0.6); }
+  50% { color: rgba(255, 253, 142, 0.6); }
+  100% { color: rgba(255, 255, 255, 0.6); }
+}
+
+
+/* ---------- 遊戲容器置中 ---------- */
+.game-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  /* 從 58dvh 放大至 61dvh，讓轉盤視覺更有份量 */
+  width: min(92vw, 560px, 59dvh);
+}
+
+/* ---------- 圓盤容器 ---------- */
+.wheel-container {
+  position: relative;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  margin-bottom: 12px;
+}
+
+#wheel {
+  box-shadow: 0 10px 20px 10px rgba(0, 0, 0, 0.1);
+  border-radius: 50%;
+  display: block;
+  margin: 0 auto;
+  border: 10px solid rgba(255, 255, 255, 0.1);
+  box-sizing: border-box;
+  animation: wheelFlash 4s infinite;
+}
+
+@keyframes wheelFlash {
+  0%, 10%   { filter: brightness(1.2); }
+  5%, 15%   { filter: brightness(1);   }
+  20%, 30%  { filter: brightness(1);   }
+  100%      { filter: brightness(1);   }
+}
+
+/* ---------- Canvas ---------- */
+canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ---------- 紅色三角形指針 ---------- */
+.pointer {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 14px solid transparent;
+  border-right: 14px solid transparent;
+  border-bottom: 22px solid #F74345;
+  filter: drop-shadow(2px 4px 4px rgba(0, 0, 0, 0.4));
+  z-index: 10;
+  margin-top: 1px;
+}
+
+/* ---------- 箭頭圖片（SHAKY 角色） ---------- */
+#arrow {
+  width: auto;
+  /* 從 26dvh 微幅放大至 27dvh，保持雙腳完整不貼底 */
+  height: min(250px, 26dvh);
+  max-width: 62%;
+  object-fit: contain;
+  cursor: pointer;
+  display: block;
+  margin-top: min(6px, 0.8dvh);
+}
+
+/* ---------- 結果文字 ---------- */
+.result {
+  display: inline-block;
+  /* 1. 字體再放大：把 3.7dvh 調高到 4.4dvh，上限從 2.5rem 放寬到 2.8rem */
+  font-size: clamp(1.9rem, 4.4dvh, 2.8rem);
+  font-weight: bold;
+  text-align: center;
+  word-break: break-word;
+  font-family: "Arial", "sans-serif", monospace;
+  /* 2. 位置再往下推：第一個數字就是上方距離，從 26px / 3.2dvh 加大到 38px / 4.6dvh */
+  margin: max(38px, 4.6dvh) 0 0;
+  color: rgb(0, 110, 255);
+  width: auto;
+  min-width: 3rem;
+  height: auto;
+  line-height: 1.25;
+  transform-origin: center center;
+}
+
+/* ---------- 結果文字動畫 ---------- */
+.result.flash {
+  animation: glowTwice 1s ease-in-out 2;
+  transform-origin: center center;
+}
+
+@keyframes glowTwice {
+  0% {
+    text-shadow: 0 0 0px rgba(0, 110, 255, 0);
+  }
+  30% {
+    text-shadow: 0 0 20px rgb(255, 255, 255),
+                 0 0 50px rgba(255, 244, 87);
+    color: rgb(250, 118, 255);
+  }
+  60% {
+    text-shadow: 0 0 0px rgba(0, 110, 255, 0);
+    transform: scale(1.2);
+    opacity: 1;
+  }
+  100% {
+    text-shadow: 0 0 0px rgba(0, 110, 255, 0);
+  }
+}
+
+/* ---------- 漢堡選單 ---------- */
+.hamburger-menu {
+  position: fixed;
+  top: 18px;
+  left: 20px;
+  z-index: 1001;
+}
+
+.hamburger-icon {
+  font-size: 40px;
+  line-height: 1;
+  cursor: pointer;
+  border-radius: 8px;
+  padding: 4px 10px;
+  user-select: none;
+  transition: transform 0.3s ease;
+  color: #555;
+}
+
+.hamburger-icon.active {
+  transform: rotate(-90deg);
+}
+
+.menu-links {
+  display: none;
+  position: absolute;
+  top: 48px;
+  left: 0;
+  background: rgba(19, 182, 166, 0.9);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  overflow: hidden;
+  min-width: 150px;
+}
+
+.menu-links a {
+  display: block;
+  padding: 10px 16px;
+  font-weight: 500;
+  text-decoration: none;
+  color: #FFFFFF;
+  font-size: 18px;
+  transition: background 0.2s;
+  text-align: center;
+}
+
+.menu-links a:hover {
+  background: #109c8e;
+}
+
+.menu-links.show {
+  display: block;
+}
+
+/* ---------- 平板與手機版 RWD ---------- */
+@media (max-width: 768px) {
+  .text-left,
+  .text-right,
+  .text-lbottom,
+  .text-rbottom {
+    display: none;
+  }
+
+  .hamburger-menu {
+    left: 10px;
+  }
+
+  .hamburger-icon {
+    padding: 4px 12px;
+  }
+
+  .menu-links {
+    max-height: calc(100dvh - 80px);
+    overflow-y: auto;
+  }
+
+  .menu-links a {
+    font-size: 16px;
+    padding: 5px 14px;
+  }
+}
+
+/* ---------- 覆蓋共用 menu.css：桌機版直接顯示右上角官網漢堡 ---------- */
+@media screen and (min-width: 769px) {
+  html body div.menu-container,
+  html body div.menu-container div.menu-icon,
+  html body div.menu-container div.menu-icon.nav-is-hidden,
+  html body div.menu-container #menu-icon {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: translateY(0) !important;
+  }
+}
+
+/* 讓右上角白色漢堡線條在淺藍背景上清晰可見（與左側圖示同色） */
+.menu-container .menu-icon div {
+  background-color: #555;
+}

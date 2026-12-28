@@ -1,0 +1,601 @@
+/**
+ * Shaky 軌道推推 + 撞壁衝啥彩蛋 (文字往內收70px・高解析135/50・覆蓋消散版)
+ */
+(function () {
+    const initShakyArcade = () => {
+        const charWrap = document.getElementById('shakyChar');
+        const charImg = document.getElementById('shakyimg');
+        if (!charWrap || !charImg) return;
+
+        charImg.style.pointerEvents = 'none';
+        charWrap.style.pointerEvents = 'none';
+
+        // 清理舊元素
+        const oldBubbles = document.querySelectorAll('.shaky-bubble-text');
+        oldBubbles.forEach(el => el.remove());
+        const oldRipples = document.querySelectorAll('.shaky-ripple-layer');
+        oldRipples.forEach(el => el.remove());
+
+        // 1. 建立指定大小的高解析彩蛋文字 (135px / 50px)
+        let bubbleText = document.createElement('div');
+        bubbleText.className = 'shaky-bubble-text';
+        bubbleText.innerHTML = '衝啥…<span class="shaky-bubble-sub">// WHAAAAT!?</span>';
+        Object.assign(bubbleText.style, {
+            position: 'fixed',
+            zIndex: '999999',
+            pointerEvents: 'none',
+            opacity: '0',
+            fontSize: '135px',
+            fontWeight: '900',
+            lineHeight: '1.05',
+            webkitFontSmoothing: 'antialiased',
+            mozOsxFontSmoothing: 'grayscale',
+            textRendering: 'optimizeLegibility',
+            willChange: 'transform, opacity',
+            backfaceVisibility: 'hidden',       // 👈 加這行
+            WebkitBackfaceVisibility: 'hidden', // 👈 加這行
+            transformStyle: 'preserve-3d'       // 👈 加這行
+        });
+
+        // 下方副標題 50px
+        const sub = bubbleText.querySelector('.shaky-bubble-sub');
+        if (sub) {
+            Object.assign(sub.style, {
+                display: 'block',
+                fontSize: '50px',
+                fontWeight: '700',
+                letterSpacing: '2px',
+                marginTop: '8px'
+            });
+        }
+
+        document.body.appendChild(bubbleText);
+
+// 🌟 核心防護：滾動超過 20px 只隱藏「衝啥」大字，絕不誤傷下方白色故事文字
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY || document.documentElement.scrollTop;
+            const bubbleTargets = document.querySelectorAll('.shaky-bubble-text');
+            
+            if (scrollY > 20) {
+                bubbleTargets.forEach(el => {
+                    el.style.setProperty('opacity', '0', 'important');
+                    el.style.setProperty('pointer-events', 'none', 'important');
+                    el.style.setProperty('visibility', 'hidden', 'important');
+                });
+            } else {
+                bubbleTargets.forEach(el => {
+                    el.style.removeProperty('opacity');
+                    el.style.removeProperty('pointer-events');
+                    el.style.removeProperty('visibility');
+                });
+            }
+        }, { passive: true });
+
+        // 2. 建立實體水波紋專用容器 (死鎖在最底層背景)
+        const rippleWrap = document.createElement('div');
+        rippleWrap.className = 'shaky-ripple-layer';
+        Object.assign(rippleWrap.style, {
+            position: 'fixed',
+            inset: '0',
+            width: '100vw',
+            height: '100vh',
+            overflow: 'hidden',
+            pointerEvents: 'none',
+            zIndex: '0' // 👈 鎖死 0，在所有卡片、小人與舞台的後面！
+        });
+        document.body.prepend(rippleWrap);
+
+        // 深色底板定位
+        function getStagePanelRect() {
+            const stage = document.getElementById('stageBackdrop') || 
+                          document.getElementById('stageContent') || 
+                          document.querySelector('.stage-content');
+            if (stage) {
+                return stage.getBoundingClientRect();
+            }
+            const center = window.innerWidth / 2;
+            return {
+                left: center - 400,
+                right: center + 400,
+                top: window.innerHeight * 0.55
+            };
+        }
+
+        // 文字淡出狀態與識別碼鎖定
+        let isBubbleFadingOut = false;
+        let activeCycleId = 0;
+
+        function startBubbleFadeOut(currentCycleId) {
+            if (isBubbleFadingOut || currentCycleId !== activeCycleId) return;
+            isBubbleFadingOut = true;
+
+            gsap.to(bubbleText, {
+                opacity: 0,
+                duration: 0.35,
+                ease: "power2.inOut"
+            });
+        }
+
+        // 3. 從角色正中央 (450px 外圍) 啟動實體圓形向外擴散
+        function triggerCenterExpandRipple(newColor) {
+            gsap.killTweensOf(rippleWrap.children);
+            rippleWrap.innerHTML = '';
+
+            const cycleId = activeCycleId;
+            const rect = charImg.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+
+            // 建立實體圓形
+            const rippleCircle = document.createElement('div');
+            Object.assign(rippleCircle.style, {
+                position: 'absolute',
+                left: `${centerX}px`,
+                top: `${centerY}px`,
+                width: '900px',
+                height: '900px',
+                borderRadius: '50%',
+                backgroundColor: newColor,
+                transform: 'translate(-50%, -50%) scale(1)',
+                transformOrigin: 'center center',
+                boxShadow: '0 0 50px rgba(0,0,0,0.18)',
+                pointerEvents: 'none'
+            });
+            rippleWrap.appendChild(rippleCircle);
+
+            const maxCornerDist = Math.hypot(
+                Math.max(centerX, window.innerWidth - centerX),
+                Math.max(centerY, window.innerHeight - centerY)
+            );
+            const targetScale = (maxCornerDist / 450) * 1.05;
+
+            // 實體圓向外擴散
+            gsap.to(rippleCircle, {
+                scale: targetScale,
+                duration: 0.85,
+                ease: "power2.out",
+                onComplete: () => {
+                    document.body.style.backgroundColor = newColor;
+                    document.documentElement.style.backgroundColor = newColor;
+                    rippleCircle.remove();
+                }
+            });
+
+            // 🌟 關鍵修正：讓「衝啥…」文字提早乾脆淡出（0.2秒後立刻退場，0.25秒內淡完）
+            // 這樣小人一彈回正中轉回背面的瞬間，文字剛好乾淨俐落收完！
+            setTimeout(() => {
+                startBubbleFadeOut(cycleId);
+            }, 180); // 👈 180ms ~ 200ms 立即啟動收字
+        }
+
+// 4. 核心換裝：精準吸色成對綁定
+        let nextColor = null;
+        let nextSrc = null;
+
+        function reRollShaky() {
+            // 🌟 1. 首頁 About 專屬清單
+            if (window.aboutPlaylistInstance) {
+                const nextId = window.aboutPlaylistInstance.getNext();
+                nextSrc = 'img/' + nextId + '.gif';
+
+                const preloader = new Image();
+                preloader.src = nextSrc;
+                if (window.getExactGifColor) {
+                    window.getExactGifColor(preloader, (c) => {
+                        if (c) nextColor = c;
+                    });
+                }
+                return;
+            }
+
+            // 🌟 2. GAMES 頁面專屬清單
+            if (window.gamesPlaylistInstance) {
+                const nextPick = window.gamesPlaylistInstance.getNext();
+                nextSrc = 'img/' + nextPick.id + '.gif';
+                nextColor = nextPick.color;
+
+                const preloader = new Image();
+                preloader.src = nextSrc;
+                return;
+            }
+
+            // 🌟 3. 其他沒設定代理的頁面，維持原樣的大亂數
+            const bgList = (typeof msbgc !== 'undefined') ? msbgc : (window.msbgc || ['#7b8d42', '#3f4e93', '#ea4a6e', '#006e54']);
+            const idMatrix = (typeof myshakyimgid !== 'undefined') ? myshakyimgid : (window.myshakyimgid || null);
+
+            const chosenIndex = Math.floor(Math.random() * bgList.length);
+            nextColor = bgList[chosenIndex];
+
+            if (idMatrix && idMatrix[chosenIndex]) {
+                const imgList = idMatrix[chosenIndex];
+                const targetId = imgList[Math.floor(Math.random() * imgList.length)];
+                nextSrc = 'img/' + targetId + '.gif';
+
+                const preloader = new Image();
+                preloader.src = nextSrc;
+            } else {
+                nextSrc = null;
+            }
+        }
+
+        // 🌟 GAMES 專屬 26 句台詞庫 (指定文案・完整 26 句穿插版)
+        const arcadePhrases = [
+            // 1. 單排 (街機)
+            { en: "PAANZ IS READY!", zh: "PAANZ準備好了！" },
+            // 2. 單排 (街機)
+            { en: "READY... GO!", zh: "預備……開始！" },
+            // 3. 雙排 (街機)
+            { en: "CATCH ME<br>IF U CAN", zh: "手速跟上了嗎！" },
+            // 4. 雙排 (傲嬌)
+            { en: "DON'T TOUCH<br>MY BUTT", zh: "不准偷摸屁股！" },
+            // 5. 單排 (街機)
+            { en: "JUST HIT IT", zh: "按下去就對了！" },
+            // 6. 雙排 (傲嬌)
+            { en: "WARNING :<br>TOO CUTE", zh: "警告：可愛過載！" },
+            // 7. 雙排 (街機)
+            { en: "CHALLENGE<br>ACCEPTED", zh: "放馬過來啊！" },
+            // 8. 單排 (街機)
+            { en: "ONE MORE TIME", zh: "再來一局啦！" },
+            // 9. 單排 (街機)
+            { en: "KEEP ON VIBING", zh: "繼續搖擺你的屁股！" },
+            // 10. 單排 (街機)
+            { en: "PAANZ THERAPY", zh: "PAANZ 治療你！" },
+            // 11. 雙排 (街機)
+            { en: "BRAIN OFF,<br>FUN ON", zh: "腦袋直接放空！" },
+            // 12. 雙排 (傲嬌)
+            { en: "WHAT ARE<br>U DOING", zh: "現在是衝啥啦？" },
+            // 13. 單排 (街機)
+            { en: "JUST PLAY IT", zh: "玩就對了啦！" },
+            // 14. 雙排 (街機)
+            { en: "ARCADE<br>MODE ON", zh: "街機模式開打！" },
+            // 15. 雙排 (傲嬌)
+            { en: "STOP<br>SQUEEZING ME", zh: "別再捏我了啦！" },
+            // 16. 單排 (街機)
+            { en: "TEST YOUR LUCK", zh: "玩遊戲看手氣？" },
+            // 17. 雙排 (傲嬌) 🌟 補回第 26 句
+            { en: "SHAKE YOUR<br>BOOTY", zh: "扭動你的屁股！" },
+            // 18. 雙排 (街機)
+            { en: "MAXIMUM<br>SHAKING", zh: "給我搖起來！" },
+            // 19. 單排 (傲嬌)
+            { en: "NO CRY BABIES", zh: "輸了不准給我哭！" },
+            // 20. 雙排 (街機)
+            { en: "CHOOSE YOUR<br>DESTINY", zh: "命運交給你！" },
+            // 21. 雙排 (街機)
+            { en: "ADDICTIVE<br>VIBES", zh: "停不下來了吧！" },
+            // 22. 單排 (傲嬌)
+            { en: "LEAVE ME ALONE", zh: "不要一直吵我！" },
+            // 23. 雙排 (傲嬌)
+            { en: "WATCH YOUR<br>FINGERS", zh: "手指放尊重點！" },
+            // 24. 雙排 (傲嬌)
+            { en: "GO PLAY<br>GAMES", zh: "趕快去玩遊戲！" },
+            // 25. 雙排 (傲嬌)
+            { en: "FOCUS ON<br>THE GAME", zh: "認真點好不好！" },
+            // 26. 雙排 (傲嬌)
+            { en: "PAANZ SHAKING,<br>HAVE IT NOW!", zh: "搖啊搖現在立刻玩！" }
+        ];
+
+        // 🌟 循序輪播計數器 (撞一次跳下一句，整輪 26 句輪播到底，保證不重複)
+        let arcadeIndex = 0;
+
+        // 🌟 3 組高對比街機色：緊實立體投影
+// 🌟 經典實心立體階梯陰影
+        const solidShadow = `
+            2px 2px 0 #000,
+            4px 4px 0 #000,
+            6px 6px 0 rgba(0, 0, 0, 0.45)
+        `;
+
+        const arcadeColorThemes = [
+            { color: '#00F0FF', shadow: solidShadow }, // 賽博電光藍
+            { color: '#39FF14', shadow: solidShadow }, // 毒舌酸橙綠
+            { color: '#FFA500', shadow: solidShadow }  // 耀眼金橘
+        ];
+
+// 文字彈出 (首頁粉圓體對稱版・遊戲頁 100% 維持不變)
+        function showBubble(isLeft) {
+            const isAboutPage = document.body.classList.contains('about-body') || 
+                                document.getElementById('about-hero-section') !== null;
+            
+            const currentScroll = window.scrollY || document.documentElement.scrollTop;
+            if (isAboutPage && currentScroll > 20) return;
+
+            activeCycleId++;
+            isBubbleFadingOut = false;
+            gsap.killTweensOf(bubbleText);
+
+            let isSingleLine = false;
+
+            if (isAboutPage) {
+                // 🌟 115px 飽滿可愛版
+                bubbleText.innerHTML = `
+                    <div class="shaky-bubble-main">衝啥…</div>
+                    <div class="shaky-bubble-sub">// WHAAAAT!?</div>
+                `;
+
+                const mainEl = bubbleText.querySelector('.shaky-bubble-main');
+                if (mainEl) {
+                    Object.assign(mainEl.style, {
+                        color: '#FFE600',
+                        textShadow: '5px 5px 0 #D8004F, 10px 10px 0 rgba(0, 0, 0, 0.45)',
+                        fontSize: '115px',                 // 👈 115px 飽滿可愛
+                        fontWeight: 'normal',
+                        lineHeight: '1.0',
+                        letterSpacing: '8px',              // 👈 呼吸字距，避免大字筆劃夾角黏住
+                        fontFamily: "'jf-openhunround', sans-serif",
+                        // 🌟 核心關鍵：同色描邊！想多粗就調多少 px，圓潤又均勻
+                        webkitTextStroke: '2px #FFE600',
+                        textStroke: '2px #FFE600',
+
+                        // 🌟 就是加這三行！把字垂直壓扁：
+                        display: 'inline-block',              // 👈 必須是 block 或 inline-block，transform 才會生效
+                        transform: 'scaleY(0.95)',            // 👈 壓扁數值：0.88 代表壓扁到原本高度的 88%
+                        transformOrigin: 'bottom left'        // 👈 以左下角為基準壓扁，這樣下方副標位置才不會跑掉
+                    });
+                }
+                
+
+                Object.assign(bubbleText.style, {
+                    width: 'max-content',
+                    maxWidth: 'none',
+                    height: 'auto',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'flex-start',
+                    whiteSpace: 'nowrap',
+                    textAlign: 'left'
+                });
+            } else {
+                // 🌟 遊戲頁：維持你的最新設定，完全不動
+                const phrase = arcadePhrases[arcadeIndex];
+                arcadeIndex = (arcadeIndex + 1) % arcadePhrases.length;
+
+                // 判斷是否為單行
+                isSingleLine = !phrase.en.includes('<br>');
+
+                const theme = arcadeColorThemes[arcadeIndex % arcadeColorThemes.length];
+
+                bubbleText.innerHTML = `
+                    <div class="shaky-bubble-main">${phrase.en}</div>
+                    <div class="shaky-bubble-sub">// ${phrase.zh}</div>
+                `;
+
+                // 主文字樣式
+                const mainEl = bubbleText.querySelector('.shaky-bubble-main');
+                if (mainEl) {
+                    Object.assign(mainEl.style, {
+                        color: theme.color,
+                        textShadow: theme.shadow,
+                        fontSize: '54px',
+                        fontWeight: '900',
+                        lineHeight: '1.05',
+                        letterSpacing: '1px',
+                        fontFamily: "'jf-openhunround', 'jf-open-hunround', 'jf open 粉圓', 'Zen Maru Gothic', 'M PLUS Rounded 1c', sans-serif"
+                    });
+                }
+
+                // 容器樣式
+                Object.assign(bubbleText.style, {
+                    width: 'max-content',
+                    maxWidth: '520px',
+                    height: 'auto',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: isLeft ? 'flex-end' : 'flex-start',
+                    whiteSpace: 'normal',
+                    textAlign: isLeft ? 'right' : 'left'
+                });
+            }
+
+// 🌟 副標樣式：首頁純白刻印斜字（自動撐滿與上方等長）
+            const sub = bubbleText.querySelector('.shaky-bubble-sub');
+            if (sub) {
+                if (isAboutPage) {
+                    Object.assign(sub.style, {
+                        display: 'block',
+                        // 🌟 寬度直接設為 100%，緊緊貼合上方「衝啥…」的總寬度
+                        width: '100%',
+                        fontSize: '41px',
+                        fontWeight: 'bold',
+                        fontStyle: 'normal',
+                        letterSpacing: '5px',              // 👈 稍微舒展，完美填滿等長空間
+                        marginTop: '20px',
+                        color: '#FFFFFF',
+                        backgroundColor: 'transparent',
+                        padding: '0',
+                        borderRadius: '0',
+                        border: 'none',
+                        boxShadow: 'none',
+                        backdropFilter: 'none',
+                        textShadow: '3px 3px 0 #000, 3px 3px 0 rgba(0,0,0,0.5)',
+                        fontFamily: "'Comfortaa', 'jf-openhunround', sans-serif"
+                    });
+                } else {
+                    // 遊戲頁維持潮流黑底膠囊
+                    Object.assign(sub.style, {
+                        display: 'inline-block',
+                        width: 'auto',
+                        fontSize: '16px',
+                        fontWeight: '800',
+                        fontStyle: 'normal',
+                        letterSpacing: '1px',
+                        marginTop: '8px',
+                        color: '#FFFFFF',
+                        backgroundColor: 'rgba(0, 0, 0, 0.65)',
+                        padding: '5px 14px 6px',
+                        borderRadius: '16px',
+                        border: '1px solid rgba(255, 255, 255, 0.25)',
+                        boxShadow: '0 4px 8px rgba(0, 0, 0, 0.3)',
+                        backdropFilter: 'blur(3px)',
+                        textShadow: 'none',
+                        fontFamily: "'jf-openhunround', sans-serif"
+                    });
+                }
+            }
+
+            // 🌟 核心座標位置（微調黃金水平線）
+            const center = window.innerWidth / 2;
+            const yOffset = isAboutPage ? 170 : (isSingleLine ? 295 : 300);
+            const targetY = (window.innerHeight * 0.55) - yOffset;
+            const sideGap = isAboutPage ? 260 : 220;
+
+            // 🌟 關鍵修正：精確取得文字寬度（避免動畫中 xPercent 動態抽搐）
+            const bWidth = bubbleText.offsetWidth || 480; 
+            const targetX = isLeft ? (center - sideGap - bWidth) : (center + sideGap);
+            const startX = isLeft ? (targetX - 25) : (targetX + 25);
+            const tilt = isLeft ? -4 : 4;
+
+            // 🌟 錨點固定在元素中心，縮放最平滑穩定
+            gsap.set(bubbleText, { 
+                opacity: 0, 
+                scale: 0.85, 
+                x: startX, 
+                y: targetY,
+                xPercent: 0,
+                yPercent: 0,
+                rotate: tilt,
+                transformOrigin: "center center",
+                force3D: true
+            });
+
+            gsap.to(bubbleText, {
+                opacity: 1,
+                x: targetX,
+                y: targetY,
+                scale: 1.0,
+                duration: 0.28,
+                ease: "power2.out",
+                force3D: true
+            });
+        }
+
+        // 參數與狀態
+        // 參數與狀態
+        const GENTLE_MAX = 160;
+        const WALL_TARGET = 340;
+        let posX = 0;
+        let isSmashing = false;
+        let mustLeaveFirst = false;
+
+        let lastMouseX = null;
+        let lastMouseTime = null;
+        let returnTween = null;
+
+        // 滑鼠監聽
+        window.addEventListener('mousemove', (e) => {
+            if (document.body.classList.contains('is-expanded')) return;
+
+            const now = performance.now();
+            if (lastMouseX === null || lastMouseTime === null) {
+                lastMouseX = e.clientX;
+                lastMouseTime = now;
+                return;
+            }
+
+            const deltaX = e.clientX - lastMouseX;
+            const deltaTime = Math.max(1, now - lastMouseTime);
+            const mouseSpeed = Math.abs(deltaX) / deltaTime;
+
+            const prevX = lastMouseX;
+            const curX = e.clientX;
+            lastMouseX = curX;
+            lastMouseTime = now;
+
+            const rect = charImg.getBoundingClientRect();
+            const hitY = e.clientY >= rect.top && e.clientY <= rect.bottom;
+            const minX = Math.min(prevX, curX);
+            const maxX = Math.max(prevX, curX);
+            const hitX = !(maxX < rect.left || minX > rect.right);
+            const isInside = hitY && hitX;
+
+            if (mustLeaveFirst) {
+                if (!isInside) mustLeaveFirst = false;
+                return;
+            }
+
+            // 🌟 只要公仔還在撞牆或彈回動畫中，立刻鎖死，絕不重複切換色碼
+            if (isSmashing) return;
+
+            if (isInside) {
+                // 【用力快速猛甩】
+                if (mouseSpeed >= 2.0 && Math.abs(deltaX) >= 20) {
+                    if (returnTween) returnTween.kill();
+                    isSmashing = true;
+                    mustLeaveFirst = true;
+
+                    // 🌟 撞擊瞬間只向佇列索取「剛好下一個」，只索取一次
+                    reRollShaky();
+
+                    const isLeft = deltaX < 0;
+                    const targetWall = isLeft ? -WALL_TARGET : WALL_TARGET;
+
+                    // 1. 高速飛向牆壁
+                    gsap.to(charImg, {
+                        x: targetWall,
+                        rotate: isLeft ? -12 : 12,
+                        duration: 0.22,
+                        ease: "power2.out",
+                        onComplete: () => {
+                            // 2. 撞牆：彈出文字
+                            showBubble(isLeft);
+
+                            // 3. 反彈回正中 (x: 0)
+                            gsap.to(charImg, {
+                                x: 0,
+                                rotate: 0,
+                                duration: 0.65,
+                                ease: "elastic.out(1, 0.45)",
+                                onComplete: () => {
+                                    posX = 0;
+
+                                    // 🌟 關鍵：回正瞬間必須立刻塞入 nextSrc，首頁的 MutationObserver 才能精準捕捉並轉頭！
+                                    if (nextSrc) charImg.src = nextSrc;
+                                    
+                                    // 觸發背景擴散
+                                    if (nextColor) {
+                                        triggerCenterExpandRipple(nextColor);
+                                    }
+
+                                    setTimeout(() => {
+                                        isSmashing = false;
+                                        const r = charImg.getBoundingClientRect();
+                                        const stillIn = (lastMouseX >= r.left && lastMouseX <= r.right);
+                                        if (!stillIn) mustLeaveFirst = false;
+                                    }, 100);
+                                }
+                            });
+                        }
+                    });
+                } 
+                // 【輕推】
+                else {
+                    if (returnTween) returnTween.kill();
+
+                    posX = Math.max(-GENTLE_MAX, Math.min(GENTLE_MAX, posX + deltaX * 0.45));
+
+                    gsap.set(charImg, {
+                        x: posX,
+                        rotate: 0,
+                        scaleX: 1.0,
+                        scaleY: 1.0
+                    });
+
+                    // 滑鼠停下或離開，平滑回吸正中
+                    returnTween = gsap.to(charImg, {
+                        x: 0,
+                        duration: 0.5,
+                        ease: "power2.out",
+                        onUpdate: () => {
+                            posX = gsap.getProperty(charImg, "x");
+                        }
+                    });
+                }
+            }
+        });
+    };
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initShakyArcade);
+    } else {
+        initShakyArcade();
+    }
+})();

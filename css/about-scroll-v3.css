@@ -1,0 +1,1535 @@
+@charset "UTF-8";
+
+/* ==========================================================================
+   ABOUT 專屬樣式：精簡字級 + 輕盈微陰影 + 緊湊節奏 + 完整純白
+   ========================================================================== */
+
+/* 1. 確保背景無二次 CSS transition，由 JS 完全同步接管 */
+html, body.about-body {
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    transition: none !important;
+    font-family: "Comfortaa", cursive, "Noto Sans TC", sans-serif;
+    color: #ffffff;
+    margin: 0;
+    padding: 0;
+}
+
+/* 2. 徹底隱藏中線羅馬大字 */
+.hero-backdrop-typo,
+.hero-backdrop-typo * {
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+/* 「衝啥」文字容器：硬體加速與平滑滑動防護 */
+.hero-backdrop-title,
+#shaky-hit-text,
+.shaky-title-group {
+    will-change: transform, opacity;
+    pointer-events: auto;
+}
+
+/* 3. 漢堡選單與 NAV 一同平滑收放 */
+header,
+.site-top-header,
+#main-top-header,
+.menu-btn,
+.about-nav-links {
+    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.35s ease !important;
+}
+
+body.nav-hidden header,
+body.nav-hidden .site-top-header,
+body.nav-hidden #main-top-header,
+body.nav-hidden .menu-btn {
+    transform: translateY(-120%) !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+body.nav-hidden .about-nav-links {
+    transform: translateX(calc(-50% + 8px)) translateY(-150%) !important; /* 👈 保持 X 軸在同一軌道上垂直升降 */
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+.about-nav-links {
+    position: fixed !important;
+    top: 35px;
+    left: 50%;
+    transform: translateX(calc(-50% + 8px)) !important; /* 👈 直接往右平移 8px，瞬間居中！ */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    z-index: 100 !important;
+    pointer-events: auto !important;
+}
+
+/* 基礎連結樣式：倒影保留 */
+.about-nav-links a.navlink {
+    padding: 0px 10px;
+    font-size: 22px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    color: #f7f7f7;
+    display: inline-block;
+    position: relative;
+    transition: color 0.2s ease;
+    -webkit-box-reflect: below -4px linear-gradient(transparent 50%, rgba(255, 255, 255, 0.35));
+}
+
+/* 經典連結：支援倒影、微光 */
+.about-nav-links a.navlink {
+    padding: 0 10px !important;
+    font-size: 22px !important;
+    font-family: "Comfortaa", sans-serif !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+    cursor: pointer !important;
+    color: #f7f7f7 !important;
+    display: inline-block !important;
+    position: relative !important;
+    -webkit-box-reflect: below -4px linear-gradient(transparent 50%, rgba(255, 255, 255, 0.35)) !important;
+    text-shadow: -0.5px 0px rgba(0, 255, 255, 0.3), 0.5px 0px rgba(255, 0, 255, 0.3);
+    transition: color 0.3s ease !important;
+}
+
+/* 🌟 當前頁面 (ABOUT) 維持白底高亮 */
+.about-nav-links a.navlink.active {
+    color: #ffffff !important;
+}
+
+/* 🌟 Hover 觸發全站統一的 RGB 爆裂抖動 (完全對齊 honors.css) */
+.about-nav-links a.navlink:hover {
+    color: #ff8fdd !important;
+    background: transparent !important;
+    border-radius: 0 !important;
+    backdrop-filter: none !important;
+    animation: rgb-burst 0.35s cubic-bezier(0.25, 1, 0.5, 1) forwards !important;
+}
+
+/* 🌟 純水平左右色散抖動：Y 軸完全鎖死 0，絕不上下跳動 */
+@keyframes rgb-burst {
+    0%   { text-shadow: 0px 0px transparent, 0px 0px transparent; transform: translateX(0); }
+    20%  { text-shadow: -5px 0px #00ffff, 5px 0px #ff00ff; transform: translateX(-2px); }
+    40%  { text-shadow: 4px 0px #00ffff, -4px 0px #ff00ff; transform: translateX(2px); }
+    60%  { text-shadow: -3px 0px #00ffff, 3px 0px #ff00ff; transform: translateX(-1px); }
+    80%  { text-shadow: 2px 0px #00ffff, -2px 0px #ff00ff; transform: translateX(1px); }
+    100% { text-shadow: -1px 0px rgba(0, 255, 255, 0.6), 1px 0px rgba(255, 0, 255, 0.6); transform: translateX(0); }
+}
+
+/* ==========================================================================
+   頂部兩側副標記：退回次要層級，讓中間 4 個選單成為絕對主角
+   ========================================================================== */
+.about-nav-links .nav-side-tag {
+    display: inline-block !important;
+    visibility: visible !important;
+    font-size: 11px !important;
+    letter-spacing: 2px !important;
+    user-select: none;
+    pointer-events: none;
+}
+
+/* 🌟 左側 SHAKY LAB.：顯式給予 0.5 透明度，確保看得到但安靜退後 */
+.about-nav-links .nav-side-tag.is-left {
+    display: inline-block !important;
+    visibility: visible !important;
+    opacity: 0.5 !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4) !important;
+    position: static !important;
+    margin: 0 !important;
+    transform: translateX(-72px) !important;
+}
+
+/* 🌟 右側 v2.0：還原舒展大膠囊 + 半透明透色磨砂質感 */
+.about-nav-links .nav-side-tag.is-right {
+    display: inline-block !important;
+    visibility: visible !important;
+    opacity: 0.65 !important;
+    color: #ffffff !important;
+    font-size: 11.5px !important;
+    font-weight: 700 !important;
+    /* 👈 留白拉大：上下 3px、左右 10px，撐回大方漂亮的膠囊比例 */
+    padding: 4px 10px !important;
+    border-radius: 12px !important;
+    /* 👈 半透明黑底 + 細微透白邊框 + 毛玻璃透底 */
+    background: rgba(0, 0, 0, 0.15) !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    backdrop-filter: blur(4px) !important;
+    letter-spacing: 1px !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5) !important;
+    position: static !important;
+    margin: 0 !important;
+    transform: translateX(72px) !important;
+}
+
+/* ==========================================================================
+   4. SHAKY 人物位置與尺寸 (確保滾動縮放與推升絕對生效)
+   ========================================================================== */
+#about-hero-section {
+    position: relative;
+    width: 100%;
+    min-height: 268vh !important;
+    overflow: visible;
+}
+
+/* 🌟 2. 全螢幕聚光燈：限制只在 1200px 以上大桌機生效（1200px 以下自動隱藏，完美避開露邊 BUG） 🌟 */
+@media screen and (min-width: 1201px) {
+    #about-hero-section::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        pointer-events: none !important;
+        z-index: 10;
+        background: radial-gradient(
+            circle at 50% 50%,
+            rgba(0, 0, 0, 0) 58%,          /* 中心 58% 完全透明，透出純粹鮮豔原色 */
+            rgba(0, 0, 0, 0.22) 100%       /* 邊緣四角輕微加深 22% 帶出聚焦感 */
+        );
+        mix-blend-mode: multiply;
+    }
+}
+
+/* 1200px 以下（平板、筆電、手機）強制關閉聚光燈，背景 100% 純淨無雜邊 */
+@media screen and (max-width: 1200px) {
+    #about-hero-section::before {
+        display: none !important;
+    }
+}
+
+/* 🌟 公仔外層容器 🌟 */
+#about-hero-section .shaky-character-wrapper {
+    position: fixed !important;
+    top: calc(50% - 15px) !important;
+    left: 50% !important;
+    transform: translate3d(-50%, -50%, 0);
+    transform-origin: center center !important;
+    width: 700px !important;
+    height: 550px !important;
+    z-index: 20 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    pointer-events: none !important;   /* 👈 改為 none，箭頭穿透不吃點擊 */
+    cursor: default !important;        /* 👈 改為 default，維持一般箭頭不變小手 */
+    will-change: transform, margin-top;
+    
+    /* 預設關閉靜態倒影，完全由 JS 平滑接管 */
+    -webkit-box-reflect: none;
+}
+
+/* 🌟 圖片本體：確保圖片本身不帶額外倒影 🌟 */
+#about-hero-section .shaky-character-wrapper img#shakyimg {
+    width: 550px !important;
+    height: 550px !important;
+    min-width: 550px !important;
+    min-height: 550px !important;
+    max-width: 550px !important;
+    max-height: 550px !important;
+    object-fit: contain !important;
+    display: block !important;
+    user-select: none;
+    -webkit-user-drag: none;
+    pointer-events: none !important;
+    z-index: 21 !important;
+    cursor: default !important;
+    transform-origin: center center !important;
+    will-change: transform, opacity !important;
+    
+    /* 🌟 徹底拔除舊遮罩，杜絕重整時產生橢圓形髒底色！ */
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+}
+
+@media screen and (max-width: 768px) {
+    /* 🌟 768px 平板：公仔 500px 時，倒影往上拉回 35px 貼齊腳底 🌟 */
+    #about-hero-section .shaky-character-wrapper {
+        width: 540px !important;
+        height: 540px !important;
+        -webkit-box-reflect: none !important; /* 👈 徹底關閉靜態倒影，重整時絕對不跑出來 */
+    }
+
+    #about-hero-section .shaky-character-wrapper img#shakyimg {
+        width: 500px !important;
+        height: 500px !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
+        max-width: 500px !important;
+        max-height: 500px !important;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    /* 🌟 480px 手機：公仔 350px 時，倒影往上拉回 80px，徹底消除懸空大斷層！ 🌟 */
+    #about-hero-section .shaky-character-wrapper {
+        width: 450px !important;
+        height: 450px !important;
+        -webkit-box-reflect: none !important; /* 👈 徹底關閉靜態倒影，重整時絕對不跑出來 */
+    }
+
+    #about-hero-section .shaky-character-wrapper img#shakyimg {
+        width: 300px !important;
+        height: 300px !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
+        max-width: 300px !important;
+        max-height: 300px !important;
+    }
+}
+
+/* ==========================================================================
+   5. 避障文字軌道：100vh 埋底 + 緊湊向中靠攏
+   ========================================================================== */
+/* 避障文字容器層級：設為 30，確保文字視覺層級在最上面 */
+.flow-narrative-container {
+    position: relative;
+    z-index: 30 !important; /* 確保文字在最上層 */
+    width: 100%;
+    max-width: 820px !important;
+    margin: 0 auto !important;
+    margin-top: 175vh !important;
+    padding-top: 0 !important;
+    display: flex;
+    flex-direction: column;
+    gap: 260px;
+    box-sizing: border-box;
+    pointer-events: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+.flow-line {
+    display: block;
+    line-height: 1.55;
+    margin-bottom: 2px;
+    white-space: nowrap;
+    will-change: transform, opacity;
+    transition: transform 0.1s cubic-bezier(0.25, 0.9, 0.35, 1);
+}
+
+.narrative-block.block-left {
+    align-self: flex-start;
+    width: 350px;
+    max-width: 44vw;
+    text-align: right !important;
+    margin-left: 50px !important;
+    pointer-events: auto;
+}
+
+.narrative-block.block-right {
+    align-self: flex-end;
+    width: 350px;
+    max-width: 44vw;
+    text-align: left !important;
+    margin-right: 50px !important;
+    pointer-events: auto;
+    bottom: 44px;
+}
+
+.narrative-block.block-featured {
+    margin-bottom: -240px !important; 
+}
+
+.chapter-label {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    color: #ffffff !important;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+    margin-bottom: 10px;
+}
+
+.chapter-para {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #ffffff !important;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+    margin: 0;
+}
+
+.chapter-para strong,
+.chapter-para em,
+.highlight-shout {
+    color: #ffffff !important;
+    font-style: normal !important;
+    font-weight: 700;
+    text-decoration: none !important; /* 徹底移除下底線 */
+}
+
+.wing-list {
+    list-style: none;
+    padding: 0;
+    margin: 8px 0 0 0;
+}
+
+.wing-list li,
+.wing-list li a {
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 2.0;
+    color: #ffffff !important;
+    text-decoration: none;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+.wing-list li a:hover {
+    color: #ff8fdd !important;
+}
+
+.narrative-block.block-center {
+    align-self: center;
+    width: 100%;
+    max-width: 900px;
+    text-align: center;
+    margin-top: 400px !important;
+    margin-bottom: 60px !important;
+    pointer-events: auto;
+}
+
+.social-links-row {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 14px 0 28px 0;
+    flex-wrap: wrap;
+}
+
+.social-pill {
+    display: inline-block;
+    padding: 7px 18px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.4) !important;
+    background: rgba(0, 0, 0, 0.22) !important;
+    border-radius: 20px;
+    backdrop-filter: blur(6px);
+    cursor: default !important;
+    user-select: none;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+.social-pill:hover {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border-color: #ffffff !important;
+}
+
+.manifesto-slogan {
+    font-size: clamp(22px, 2.7vw, 38px) !important;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    white-space: nowrap !important;
+    margin: 0;
+    color: #ffffff !important;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+
+/* ==========================================================================
+   6. 第二區：FIND YOUR SHAKY (實體 100vh 滿版，未揭曉前完全擋住 FOOTER)
+   ========================================================================== */
+#findmyshaky.dark-interactive-realm {
+    position: relative !important;
+    z-index: 40 !important;
+    width: 100vw !important;
+    max-width: 100vw !important;
+    margin-left: calc(-50vw + 50%) !important;
+    margin-right: calc(-50vw + 50%) !important;
+    left: 0 !important;
+    right: 0 !important;
+    
+    /* 🌟 核心：強制鎖死 100vh 視窗高度，滾到底完全擋住下層所有內容與 Footer */
+    height: 100vh !important;
+    min-height: 100vh !important;
+    background: #121212 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    overflow: hidden !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+    margin-bottom: 0 !important;
+}
+
+/* 游標拖尾層 */
+.mouse-trail-container {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none !important;
+    z-index: 1 !important;
+}
+
+.trail-shaky-card {
+    position: absolute;
+    width: 130px;
+    height: 130px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+    pointer-events: none !important;
+    transform: translate(-50%, -50%);
+    will-change: transform, opacity;
+    z-index: 1 !important;
+}
+
+.trail-shaky-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 14px;
+    display: block;
+}
+
+/* 錯位文字與表單層 */
+.find-content-box.staggered-realm {
+    position: relative;
+    z-index: 20 !important;
+    width: 90% !important;
+    max-width: 960px !important;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.typo-row {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    line-height: 0.95;
+}
+
+.typo-row.row-top {
+    justify-content: flex-start;
+    gap: 30px;
+}
+
+.typo-row.row-bottom {
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 15px;
+}
+
+.stagger-head {
+    font-size: clamp(55px, 7.5vw, 95px) !important;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: #ffffff;
+    margin: 0;
+    white-space: nowrap;
+    text-shadow: 0 0 30px rgba(0, 240, 255, 0.45);
+}
+
+.stagger-line {
+    flex-grow: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(0, 240, 255, 0.5), rgba(255, 255, 255, 0.05));
+    display: block;
+    margin-top: 10px;
+}
+
+.stagger-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-bottom: 13px;
+}
+
+.stagger-meta .meta-tag {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    color: #00f0ff;
+    text-transform: uppercase;
+}
+
+.stagger-meta .meta-sub {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.stagger-form {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 16px;
+    margin-top: 50px;
+    padding-top: 25px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.input-slot {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.slot-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.stagger-form input[type="text"] {
+    width: 75px !important;
+    height: 48px !important;
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    border-radius: 8px !important;
+    color: #ffffff !important;
+    font-size: 22px !important;
+    font-weight: 700 !important;
+    font-family: 'Comfortaa', sans-serif !important;
+    outline: none !important;
+    text-align: center !important;
+    padding: 0 !important;
+    transition: all 0.3s ease;
+}
+
+.stagger-form input[type="text"]:focus {
+    border-color: #00f0ff !important;
+    box-shadow: 0 0 15px rgba(0, 240, 255, 0.4) !important;
+}
+
+.slot-divider {
+    font-size: 22px;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.2);
+    margin: 0 4px;
+}
+
+#sendBtn {
+    height: 48px !important;
+    padding: 0 24px !important;
+    margin-left: 12px !important;
+    background: rgba(255, 255, 255, 0.1) !important;
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+    border-radius: 8px !important;
+    color: #ffffff !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    letter-spacing: 2px !important;
+    font-family: 'Comfortaa', sans-serif !important;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+#sendBtn:not(:disabled):hover {
+    background: #00f0ff !important;
+    border-color: #00f0ff !important;
+    color: #0b0d11 !important;
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.6) !important;
+}
+
+#sendBtn:disabled {
+    opacity: 0.25 !important;
+    cursor: not-allowed;
+}
+
+#error-msg {
+    color: #ff8fdd !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    letter-spacing: 1px !important;
+    position: relative !important;
+    z-index: 70 !important;
+    min-height: 18px !important;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    
+    /* 🌟 上下維持原本看得到的位置 🌟 */
+    margin: 4px 0 16px 0 !important;
+    padding: 0 !important;
+    text-align: left !important;
+    
+    /* 🌟 核心：直接用 translateX 往左推 30px，開頭字母 O 精準切齊黑盒左黑底！ 🌟 */
+    transform: translateX(0px) !important;
+}
+
+@media screen and (min-width: 1201px) and (max-width: 1600px) {
+    #about-hero-section {
+        min-height: 285vh !important;
+    }
+
+    .narrative-block.block-center {
+        margin-bottom: 140px !important;
+    }
+
+    #showshaky {
+        max-width: 860px !important;
+        margin: -20px auto -170px auto !important;
+        gap: 10px !important;
+        padding: 18px 20px !important;
+    }
+
+    /* 🌟 核心：1024~1600px 單獨往左拉回 35px，對齊 860px 黑盒左緣 🌟 */
+    #error-msg {
+        transform: translateX(55px) !important; /* 👈 從 0px 改為 55px */
+    }
+
+    #showshaky .recshaky {
+        padding: 5px !important;
+    }
+
+    #showshaky .recshaky p {
+        font-size: 10.5px !important;
+        margin-top: 3px !important;
+    }
+
+    footer {
+        padding: 0px 0 15px 0 !important;
+    }
+}
+
+@media screen and (min-width: 768px) and (max-width: 1200px) {
+    #error-msg {
+        transform: translateX(35px) !important; /* 👈 從 55px 往左收回至 35px，剛好貼平黑盒左緣 */
+    }
+}
+
+@media screen and (max-width: 480px) {
+    #error-msg {
+        transform: translateX(10px) !important; /* 👈 往內推進 10px，修復偏外問題，精準貼邊 */
+    }
+}
+
+/* ==========================================================================
+   7. 下方大粉紅舞台：滿版 100vw，底色 #ea618e (預設完全隱藏)
+   ========================================================================== */
+.shaky-pink-stage {
+    position: relative !important;
+    z-index: 45 !important;
+    width: 100vw !important;
+    max-width: 100vw !important;
+    margin-left: calc(-50vw + 50%) !important;
+    margin-right: calc(-50vw + 50%) !important;
+    left: 0 !important;
+    right: 0 !important;
+    background: #ea618e !important;
+    padding-top: 10px !important;
+    
+    /* 🌟 把原本的 padding-bottom: 0 !important; 改成這行補足高度： */
+    padding-bottom: 0 !important; 
+    
+    box-sizing: border-box !important;
+
+    display: none;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+/* 喚醒整個粉紅舞台 + 卡片 + Footer */
+.shaky-pink-stage.is-revealed {
+    display: block !important;
+    opacity: 1 !important;
+}
+
+/* ==========================================================================
+   8. 第三區：SHOW SHAKY (實體向上拔高 80px + 壓界 80px + 大器高級呼吸感)
+   ========================================================================== */
+#showshaky {
+    position: relative !important;
+    z-index: 60 !important;
+    width: 86% !important;              /* 👈 微調回 86% */
+    max-width: 980px !important;        /* 👈 寬度鎖在 980px，不會像 900px 那麼縮，也不會像 1080px 太擠滿 */
+    margin: -80px auto -190px auto !important; 
+    left: 0 !important;
+    right: 0 !important;
+    background: #000000 !important;
+    border-radius: 18px !important;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5) !important;
+    padding: 26px 24px !important;      /* 👈 留白回調適中 */
+    box-sizing: border-box !important;
+
+    display: none;
+    opacity: 1 !important;
+
+    grid-template-columns: repeat(5, 1fr) !important;
+    gap: 13px !important;               /* 👈 間距恢復通透感 */
+    bottom: 185px !important; 
+}
+
+/* 喚醒展示 */
+#showshaky.is-active {
+    display: grid !important;
+    opacity: 1 !important;
+}
+
+#showshaky:not(.is-active) {
+    display: none !important;
+}
+
+/* ==========================================================================
+   實體收藏卡精緻質感 (安全不碰邊 + 琴鍵彈跳 + 內圖微動)
+   ========================================================================== */
+/* 實體收藏卡恢復標準襯墊 */
+.recshaky {
+    background: #18191c !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 12px !important;
+    padding: 8px !important;            /* 👈 8px 飽滿不扁塌 */
+    text-align: center !important;
+    box-sizing: border-box !important;
+    opacity: 0;
+    overflow: hidden !important;
+    cursor: default !important;
+    transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), 
+                border-color 0.25s ease, 
+                box-shadow 0.25s ease !important;
+}
+
+/* 懸浮時：外框只向上浮動 5px，絕對不向左右擴展 */
+.recshaky:hover {
+    transform: translateY(-5px) !important; /* 拿掉外框 scale，徹底杜絕撞邊 */
+    border-color: #00f0ff !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5), 
+                0 0 12px rgba(0, 240, 255, 0.22) !important; /* 柔和青色氛圍微光 */
+}
+
+/* 內部公仔圖片 */
+.recshaky img {
+    width: 100% !important;
+    aspect-ratio: 1 / 1 !important;
+    object-fit: cover !important;
+    border-radius: 8px !important;
+    margin-bottom: 7px !important;
+    display: block !important;
+    /* 內圖獨立平滑縮放 */
+    transition: transform 0.32s cubic-bezier(0.25, 1, 0.5, 1) !important;
+}
+
+/* 懸浮時：只有裡面的公仔稍微靠近鏡頭 */
+.recshaky:hover img {
+    transform: scale(1.05) !important; /* 輕微聚焦感，邊界被外框 overflow 完美裁切 */
+}
+
+/* 卡片文字 */
+.recshaky p {
+    font-size: 11px !important;
+    color: rgba(255, 255, 255, 0.65) !important;
+    margin: 0 !important;
+    font-weight: 700 !important;
+    white-space: nowrap !important;
+    transition: color 0.2s ease, text-shadow 0.2s ease !important;
+}
+
+/* 懸浮時：文字同步俐落亮起 */
+.recshaky:hover p {
+    color: #ffffff !important;
+    text-shadow: 0 0 8px rgba(0, 240, 255, 0.5) !important;
+}
+
+/* ==========================================================================
+   9. FOOTER：完全貼齊黑盒，不吃多餘空間
+   ========================================================================== */
+footer {
+    position: relative !important;
+    z-index: 50 !important;
+    width: 100% !important;
+    background: #ea618e !important;
+    color: #ffffff !important;
+    padding: 20px 0 15px 0 !important;
+    margin: 0 !important;
+    line-height: 1.2 !important;
+    text-align: center !important;
+    font-size: 11.5px !important;
+    box-sizing: border-box !important;
+}
+
+footer a {
+    color: #ffffff !important;
+    text-decoration: underline !important;
+}
+
+/* ==========================================================================
+   第二區生日表單：消除死角文字游標 + 擴大點擊熱區
+   ========================================================================== */
+/* 🌟 1. 整組文字與標籤嚴格禁止被選取，徹底杜絕框外跑出細白色 I-beam 游標 */
+#findmyshaky,
+#findmyshaky .input-group,
+#findmyshaky label,
+#findmyshaky span {
+    user-select: none !important;
+    -webkit-user-select: none !important;
+}
+
+/* 🌟 2. DD、MM、斜線等標籤滑鼠指標改為指標手勢，提升引導感 */
+#findmyshaky label,
+#findmyshaky .date-label,
+#findmyshaky .date-separator {
+    cursor: pointer !important;
+}
+
+/* 🌟 3. 輸入框確保可正常選取與輸入，消除四周幽靈間隙 */
+#bddate, #bdmonth {
+    user-select: text !important;
+    -webkit-user-select: text !important;
+    cursor: text !important;
+}
+
+/* 📱 1024px 以下：隱藏兩側次要 tag */
+@media screen and (max-width: 1024px) {
+    .about-nav-links .nav-side-tag.is-left,
+    .about-nav-links .nav-side-tag.is-right {
+        display: none !important;
+    }
+}
+
+/* ==========================================================================
+   📱 768px 以下：公仔回歸飽滿 (420px) + 雙翼各 50vw 靠攏緊貼中線
+   ========================================================================== */
+@media screen and (max-width: 768px) {
+    /* 1. 隱藏桌機導覽列，開啟漢堡選單 */
+    .about-nav-links:not(.active):not(.is-open):not(.open),
+    .nav-side-tag {
+        display: none !important;
+    }
+
+    .menu-btn,
+    .hamburger-btn,
+    .menu-toggle,
+    .nav-hamburger {
+        display: flex !important;
+        cursor: pointer !important;
+        pointer-events: auto !important;
+        z-index: 99999 !important;
+    }
+
+    body.nav-hidden .menu-btn,
+    body.nav-hidden .hamburger-btn,
+    body.nav-hidden .menu-toggle {
+        pointer-events: auto !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    /* 🌟 2. 公仔飽滿大尺寸 (420px) 🌟 */
+    #about-hero-section .shaky-character-wrapper {
+        width: 540px !important;
+        height: 540px !important;
+    }
+
+    #about-hero-section .shaky-character-wrapper img#shakyimg {
+        width: 500px !important;
+        height: 500px !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
+        max-width: 500px !important;
+        max-height: 500px !important;
+    }
+
+    /* 🌟 3. 軌道撐滿視窗 🌟 */
+    .flow-narrative-container {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 150vh auto 0 auto !important;
+        margin-top: 150vh !important;
+        padding: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    /* 🌟 4. 全局文字單行鎖死 + 11.5px 緊湊比例 🌟 */
+    .flow-line {
+        display: block !important;
+        white-space: nowrap !important;
+        line-height: 1.5 !important;
+        font-size: 11.5px !important;
+    }
+
+    .chapter-para {
+        display: block !important;
+        white-space: nowrap !important;
+        font-size: 11.5px !important;
+        line-height: 1.5 !important;
+    }
+
+    /* 🌟 5. 左側區塊：佔 50vw，靠右對齊，微距貼齊公仔左緣 🌟 */
+    .narrative-block.block-left,
+    .narrative-block.block-featured {
+        width: 50vw !important;
+        max-width: 50vw !important;
+        margin-left: 0 !important;
+        margin-right: auto !important;
+        padding-right: 15px !important; /* 👈 控制與公仔左緣距離，想更近可微調 */
+        padding-left: 10px !important;
+        text-align: right !important;
+        box-sizing: border-box !important;
+    }
+
+    /* 🌟 6. 右側區塊：佔 50vw，靠左對齊，微距貼齊公仔右緣 🌟 */
+    .narrative-block.block-right,
+    .narrative-block.block-featured ~ .narrative-block:not(.block-center) {
+        width: 50vw !important;
+        max-width: 50vw !important;
+        margin-right: 0 !important;
+        margin-left: auto !important;
+        padding-left: 15px !important;  /* 👈 控制與公仔右緣距離，想更近可微調 */
+        padding-right: 10px !important;
+        text-align: left !important;
+        box-sizing: border-box !important;
+        bottom: 37px;
+    }
+}
+
+/* ==========================================================================
+   📱 480px 以下：手機版 (360px 防溢出修復 + 貼齊中線階梯文繞圖)
+   ========================================================================== */
+@media screen and (max-width: 480px) {
+    /* 🌟 1. 手機版公仔微縮至 230px，讓出左右呼吸廊道 🌟 */
+    #about-hero-section .shaky-character-wrapper {
+        width: 450px !important;
+        height: 450px !important;
+    }
+
+    #about-hero-section .shaky-character-wrapper img#shakyimg {
+        width: 300px !important;
+        height: 300px !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
+        max-width: 300px !important;
+        max-height: 300px !important;
+    }
+
+    #about-hero-section {
+        min-height: 250vh !important;
+    }
+
+    .flow-narrative-container {
+        width: 100% !important;
+        max-width: 100vw !important;
+        margin-top: 150vh !important;
+        gap: 200px !important;
+        padding: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    /* 🌟 2. 第一段（01）：左側寬度改為 48vw，確保最長句不衝破左螢幕，靠右貼齊中線 🌟 */
+    .narrative-block.block-left {
+        width: 48vw !important;
+        max-width: 48vw !important;
+        margin-left: 0 !important;
+        margin-right: auto !important;
+        padding-right: 6px !important; /* 緊貼公仔中線 */
+        padding-left: 2px !important;
+        text-align: right !important;
+        display: block !important;
+        box-sizing: border-box !important;
+    }
+
+    .narrative-block.block-left .chapter-para,
+    .narrative-block.block-left .flow-line,
+    .narrative-block.block-left .chapter-label {
+        width: 100% !important;
+        display: block !important;
+        text-align: right !important;
+        white-space: nowrap !important;
+    }
+
+    /* 🌟 3. 第二段（02）：右側寬度改為 48vw，左內距收斂，文字 100% 收進螢幕內 🌟 */
+    .narrative-block.block-right {
+        width: 48vw !important;
+        max-width: 48vw !important;
+        margin-right: 0 !important;
+        margin-left: auto !important;
+        padding-left: 6px !important; /* 緊貼公仔中線 */
+        padding-right: 2px !important;
+        text-align: left !important;
+        display: block !important;
+        box-sizing: border-box !important;
+        bottom: 44px;
+    }
+
+    .narrative-block.block-right .chapter-para,
+    .narrative-block.block-right .flow-line,
+    .narrative-block.block-right .chapter-label {
+        width: 100% !important;
+        display: block !important;
+        text-align: left !important;
+        white-space: nowrap !important;
+    }
+
+    /* 🌟 4. 極致微縮字級：在 360px 下自動降為 8.2px ~ 8.8px，徹底杜絕文字溢出螢幕 🌟 */
+    .flow-line,
+    .chapter-para {
+        font-size: clamp(8px, 2.30vw, 11px) !important;
+        line-height: 1.45 !important;
+        letter-spacing: -0.2px !important; /* 微收字距防止長句爆版 */
+    }
+
+    .chapter-label {
+        font-size: 8.8px !important;
+        letter-spacing: 0.8px !important;
+        margin-bottom: 5px !important;
+    }
+
+    /* 🌟 5. FEATURED 與 AWARDS 區塊 🌟 */
+    .narrative-block.block-featured {
+        width: 48vw !important;
+        max-width: 48vw !important;
+        margin-left: 0 !important;
+        margin-right: auto !important;
+        padding-right: 6px !important;
+        margin-bottom: 0 !important;
+        text-align: right !important;
+        display: block !important;
+        box-sizing: border-box !important;
+    }
+
+    .narrative-block.block-featured .wing-list,
+    .narrative-block.block-featured .flow-line {
+        text-align: right !important;
+        white-space: nowrap !important;
+    }
+
+    .narrative-block.block-featured ~ .narrative-block:not(.block-center) {
+        width: 48vw !important;
+        max-width: 48vw !important;
+        margin-right: 0 !important;
+        margin-left: auto !important;
+        padding-left: 6px !important;
+        margin-top: 0 !important;
+        transform: translateY(-177px) !important;
+        text-align: left !important;
+        display: block !important;
+        box-sizing: border-box !important;
+    }
+
+    .narrative-block.block-featured ~ .narrative-block:not(.block-center) .wing-list,
+    .narrative-block.block-featured ~ .narrative-block:not(.block-center) .flow-line {
+        text-align: left !important;
+        white-space: nowrap !important;
+    }
+
+    .wing-list li,
+    .wing-list li a {
+        font-size: 9px !important;
+        line-height: 1.6 !important;
+        white-space: nowrap !important;
+    }
+
+    /* 🌟 6. 底部標語留白 🌟 */
+    .narrative-block.block-center {
+        margin-top: 320px !important;
+        margin-bottom: 60px !important;
+    }
+
+    /* 🌟 7. 社群按鈕：手機版強制單排緊湊 🌟 */
+    .social-links-row {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        justify-content: center !important;
+        gap: 5px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 10px auto 20px auto !important;
+        box-sizing: border-box !important;
+    }
+
+    .social-pill {
+        padding: 5px 7px !important;
+        font-size: 10px !important;
+        letter-spacing: 0.5px !important;
+        white-space: nowrap !important;
+    }
+
+/* 🌟 8. 第二區表單：線條上提 + 不折行 🌟 */
+    /* 平時未揭曉前：保持 100vh 滿版黑星空，絕不露出上方紫色空洞 */
+    #findmyshaky.dark-interactive-realm {
+        height: 100vh !important;
+        min-height: 100vh !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        padding: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    /* 核心：點擊 REVEAL (喚醒粉紅舞台) 之後，黑色區自動收縮至扁平標題艙，留出空間 */
+    body:has(.shaky-pink-stage.is-revealed) #findmyshaky.dark-interactive-realm {
+        height: auto !important;
+        min-height: auto !important;
+        padding: 24px 0 10px 0 !important;
+    }
+
+    .find-content-box.staggered-realm {
+        width: 92% !important;
+        max-width: 92vw !important;
+        padding: 0 !important;
+    }
+
+    .stagger-head {
+        font-size: clamp(34px, 10vw, 42px) !important;
+        line-height: 1.05 !important;
+    }
+
+    .typo-row.row-bottom {
+        flex-direction: column !important;
+        align-items: flex-end !important;
+        gap: 12px !important;
+        margin-top: 8px !important;
+    }
+
+    .stagger-meta {
+        align-self: flex-start !important;
+        padding-bottom: 0 !important;
+        gap: 4px !important;
+    }
+
+    .stagger-form {
+        margin-top: 14px !important;
+        padding-top: 15px !important;
+        justify-content: center !important;
+        flex-wrap: nowrap !important;
+        gap: 6px !important;
+    }
+
+    .input-slot {
+        gap: 4px !important;
+    }
+
+    .slot-label {
+        font-size: 11px !important;
+        letter-spacing: 0.5px !important;
+    }
+
+    .stagger-form input[type="text"] {
+        width: 50px !important;
+        height: 38px !important;
+        font-size: 16px !important;
+    }
+
+    .slot-divider {
+        font-size: 16px !important;
+        margin: 0 2px !important;
+    }
+
+    #sendBtn {
+        height: 38px !important;
+        padding: 0 12px !important;
+        margin-left: 4px !important;
+        font-size: 10.5px !important;
+        white-space: nowrap !important;
+    }
+
+    /* 🌟 9. 第三區黑盒卡片矩陣與粉紅舞台 🌟 */
+    .shaky-pink-stage {
+        height: auto !important;
+        min-height: auto !important;
+        padding-top: 12px !important;
+        padding-bottom: 0 !important;
+        box-sizing: border-box !important;
+        overflow: hidden !important;
+    }
+
+    #showshaky {
+        width: 88% !important;
+        max-width: 340px !important;
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 6px !important;
+        padding: 8px 6px !important;
+        margin: 0 auto 6px auto !important;
+        bottom: auto !important;
+        box-sizing: border-box !important;
+    }
+
+    #showshaky .recshaky {
+        width: 100% !important;
+        max-width: none !important;
+        min-width: 0 !important;
+        height: auto !important;
+        max-height: none !important;
+        padding: 3px !important;
+        box-sizing: border-box !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+
+    #showshaky .recshaky img {
+        width: 100% !important;
+        min-width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        aspect-ratio: 1 / 1 !important;
+        object-fit: cover !important;
+        display: block !important;
+        margin: 0 !important;
+        border-radius: 6px !important;
+    }
+
+    #showshaky .recshaky p {
+        display: none !important;
+    }
+
+    /* 🌟 手機版極致緊湊 Footer 🌟 */
+    footer {
+        font-size: 10px !important;
+        line-height: 1.35 !important;
+        padding-top: 2px !important;
+        padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+        margin: 0 !important;
+        min-height: auto !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+}
+
+/* 💻 專門修正 768px ~ 1600px 區間：精準微調底部緩衝，不影響 1920px */
+@media screen and (min-width: 768px) and (max-width: 1600px) {
+    #about-hero-section {
+        min-height: 285vh !important;
+    }
+
+    .narrative-block.block-center {
+        margin-bottom: 140px !important;
+    }
+
+    #showshaky {
+        max-width: 860px !important;
+        margin: -20px auto -170px auto !important;
+        gap: 10px !important;
+        padding: 18px 20px !important;
+    }
+
+    #showshaky .recshaky {
+        padding: 5px !important;
+    }
+
+    #showshaky .recshaky p {
+        font-size: 10.5px !important;
+        margin-top: 3px !important;
+    }
+
+    footer {
+        padding: 0px 0 15px 0 !important;
+    }
+}
+
+/* ==========================================================================
+   🚫 徹底消除漢堡選單與關閉按鈕周圍的幽靈文字輸入游標 (I-beam)
+   ========================================================================== */
+.menu-btn,
+.hamburger-btn,
+.menu-toggle,
+.nav-hamburger,
+header,
+[class*="menu"],
+[class*="nav"],
+.about-nav-links,
+.about-nav-links * {
+    user-select: none !important;
+    -webkit-user-select: none !important;
+    -moz-user-select: none !important;
+    -ms-user-select: none !important;
+    caret-color: transparent !important;
+}
+
+.menu-btn,
+.hamburger-btn,
+.menu-toggle,
+.nav-hamburger,
+.menu-btn *,
+.hamburger-btn * {
+    cursor: pointer !important;
+}
+
+/* 🌟 手機版：點擊揭曉後，黑色區直接壓扁成薄條標題欄 🌟 */
+@media screen and (max-width: 480px) {
+    #findmyshaky.dark-interactive-realm.is-collapsed {
+        height: auto !important;
+        min-height: auto !important;
+        padding: 12px 0 6px 0 !important;
+    }
+
+    #findmyshaky.is-collapsed .find-content-box.staggered-realm {
+        padding: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 0px !important; /* 👈 消除整個黑盒內部的縱向空洞 */
+    }
+
+    /* 1. 第一行：FIND YOUR + 細線 */
+    #findmyshaky.is-collapsed .typo-row.row-top {
+        display: flex !important;
+        align-items: center !important;
+        gap: 12px !important;
+        margin-bottom: 0 !important;
+    }
+
+    #findmyshaky.is-collapsed .head-left {
+        font-size: 26px !important;
+        line-height: 1.0 !important;
+    }
+
+    #findmyshaky.is-collapsed .stagger-line {
+        margin-top: 4px !important;
+        height: 1px !important;
+    }
+
+    /* 2. 第二行：把整行直接往上提拉 8px，緊貼第一行 */
+    #findmyshaky.is-collapsed .typo-row.row-bottom {
+        display: flex !important;
+        flex-direction: row !important;     /* 👈 左右並列，副標在左、SHAKY 在右 */
+        justify-content: space-between !important;
+        align-items: flex-end !important;
+        margin-top: 4px !important;         /* 👈 距離第一行只有 4px，徹底消除中間大黑洞 */
+        gap: 0 !important;
+    }
+
+    /* 3. 2 排副標：稍微下移一點（帶 2px margin-top），不要死死貼著頂部 */
+    #findmyshaky.is-collapsed .stagger-meta {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 2px !important;
+        margin-top: 4px !important;         /* 👈 往下移一點點，排版最舒適 */
+        padding-bottom: 2px !important;
+    }
+
+    #findmyshaky.is-collapsed .stagger-meta .meta-tag {
+        font-size: 8.5px !important;
+        letter-spacing: 0.8px !important;
+        line-height: 1.1 !important;
+    }
+
+    #findmyshaky.is-collapsed .stagger-meta .meta-sub {
+        font-size: 7.8px !important;
+        letter-spacing: 0.4px !important;
+        line-height: 1.1 !important;
+    }
+
+    /* 4. SHAKY. 大字：緊靠右側，與左邊副標水平咬合 */
+    #findmyshaky.is-collapsed .head-right {
+        font-size: 26px !important;
+        line-height: 1.0 !important;
+        margin: 0 !important;
+    }
+
+    /* 5. 輸入表單列緊接在 SHAKY 下方 */
+    #findmyshaky.is-collapsed .stagger-form {
+        margin-top: 6px !important;
+        padding-top: 15px !important;
+        gap: 5px !important;
+    }
+
+    #findmyshaky.is-collapsed .stagger-form input[type="text"],
+    #findmyshaky.is-collapsed #sendBtn {
+        height: 32px !important;
+    }
+
+/* 🌟 短/一般手機 (高度 850px 以下，如 Galaxy S8+、一般 iPhone)：緊貼收尾，不留多餘粉紅底 🌟 */
+    .shaky-pink-stage.is-revealed {
+        height: auto !important;
+        min-height: auto !important;
+        padding-top: 16px !important;
+        padding-bottom: 15px !important; /* 👈 短手機給 15px 緊貼，底不拉長 */
+        box-sizing: border-box !important;
+    }
+
+/* 🌟 1. 粉紅舞台：頂部留白調至 16px，與左右保持一致節奏 🌟 */
+    .shaky-pink-stage.is-revealed {
+        padding-top: 16px !important;
+    }
+
+    /* 🌟 2. 卡片黑盒：左右放開至 92%，四周留白完全等稱 🌟 */
+    #showshaky {
+        width: 92% !important;          /* 👈 從 80% 放開至 92%，左右不再空一大塊 */
+        max-width: 380px !important;    /* 👈 寬度上限提高，讓卡片飽滿展開 */
+        gap: 6px !important;            /* 卡片之間保持緊湊 */
+        padding: 8px 6px !important;    /* 黑盒內襯 */
+        margin: 0 auto 12px auto !important; /* 👈 下方留白配合 Footer */
+        box-sizing: border-box !important;
+    }
+
+    /* 🌟 3. 卡片圖片等比自適應放大 🌟 */
+    #showshaky .recshaky {
+        padding: 3px !important;
+    }
+
+    footer {
+    padding: 0px 10px !important;       /* 上下內距完全歸零 */
+    margin: 0 !important;              /* 移除任何可能的外距 */
+    font-size: 9.5px !important;        /* 字級微縮至 9.5px */
+    line-height: 1.15 !important;       /* 行高從 1.4 壓縮至 1.15，垂直高度直接砍半 */
+    min-height: auto !important;        /* 解除可能存在的最小高度限制 */
+    }
+}
+
+/* ==========================================================================
+   📱 專門針對「高長螢幕手機」(長度 850px 以上，如 iPhone 16 Pro Max、Pixel 9/10)
+   ========================================================================== */
+@media screen and (max-width: 480px) and (min-height: 850px) {
+    /* 🌟 只有在長版螢幕上，才把底部 padding 加長，讓長手機剛好看到整組 🌟 */
+    .shaky-pink-stage.is-revealed {
+        padding-bottom: 100px !important;
+    }
+}
+
+/* ==========================================================================
+   🌟 徹底修復：生日輸入框強制顯示白色游標閃爍線 + 確保隨時可點擊重新輸入 🌟
+   ========================================================================== */
+#findmyshaky form,
+#findmyshaky .input-slot,
+#findmyshaky input[type="text"],
+#bddate, 
+#bdmonth {
+    pointer-events: auto !important;    /* 👈 確保絕對可以被點擊，不被任何圖層阻擋 */
+    user-select: text !important;        /* 👈 允許選取文字 */
+    -webkit-user-select: text !important;
+    cursor: text !important;             /* 👈 滑鼠移上去強制變為文字輸入工字游標 */
+    caret-color: #ffffff !important;     /* 👈 核心：強制游標閃爍輸入線為亮白色，絕不隱形！ */
+}
+
+/* 確保輸入框在 focus（點進去）時，有明確的外框提示與可見游標 */
+#bddate:focus, 
+#bdmonth:focus {
+    border-color: #00f0ff !important;
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.5) !important;
+    caret-color: #00f0ff !important;     /* 點選時游標線發青色光，極致清晰 */
+    outline: none !important;
+}
+
+/* 防止游標軌跡或背景容器在揭曉後覆蓋在輸入框上方搶走點擊 */
+.mouse-trail-container {
+    pointer-events: none !important;
+}
+
+#findmyshaky .find-content-box {
+    pointer-events: auto !important;
+    position: relative !important;
+    z-index: 10 !important;             /* 提高內容層級，防止被舞台抽拉覆蓋 */
+}
+
+/* ==========================================================================
+   Roadmap 專屬：手機版漢堡選單微調（往內收，對齊卡片邊界）
+   ========================================================================== */
+@media screen and (max-width: 600px) {
+    .menu-container {
+        right: 20px !important; /* 👈 從 20px 往左內收 8px，視覺比例更平衡對稱 */
+        top: 15px !important;
+    }
+}

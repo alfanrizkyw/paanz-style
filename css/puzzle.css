@@ -1,0 +1,190 @@
+@import url('../css/fonts-selfhost.css');
+
+:root {
+    /* 定義拼圖基礎尺寸 (預設) */
+    --puzzle-size: 450px;
+}
+
+html {
+    font-family: "Comfortaa", cursive, "Noto Sans TC", "微軟正黑體", "Microsoft JhengHei", Arial, sans-serif;
+    /* 修正：將背景顏色移到 html，並設定 min-height: 100% 確保捲動時背景涵蓋全部 */
+    background-color: #f0f2f5;
+    min-height: 100%;
+    /* 新增：禁止觸控裝置的預設行為 (如捲動、縮放) */
+    touch-action: none; 
+}
+
+body {
+    /* 修正：改用 min-height: 100vh，確保內容少時也能撐開畫面 */
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    /* 修正：確保容器至少填滿視窗高度 */
+    min-height: 100vh;
+    padding: 20px 0;
+    box-sizing: border-box; /* 確保 padding 不會導致寬度超出 */
+    transform: translateY(-20px);
+}
+
+#board {
+    color: #000;
+    font-size: 0;
+    font-weight: bold;
+    height: 50px;
+    text-transform: uppercase;
+    width: var(--puzzle-size); 
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    transition: width 0.3s ease;
+}
+
+.panel {
+    font-size: 24px;
+    line-height: 50px;
+    color: #ffffff;
+    /* background: rgba(255,255,255,0.5); */
+    /* padding: 0 15px; */
+    border-radius: 8px;
+}
+
+#puzzle {
+    height: var(--puzzle-size);
+    width: var(--puzzle-size);
+    position: relative;
+    transition: width 0.3s ease, height 0.3s ease;
+}
+
+.piece {
+    /* 您可以更換這裡的圖片網址 */
+    /* background-image: url(''); */
+    background-repeat: no-repeat;
+    background-size: 300% 300%; 
+    
+    /* 2. 中間分隔的為白線：設定右邊與下邊的白色邊框 */
+    /* 遊戲未開始時 solved=false，會套用這裡的設定 */
+    border-bottom: 1px solid white;
+    border-right: 1px solid white;
+    
+    box-sizing: border-box;
+    height: 33.333%;
+    width: 33.333%;
+    position: absolute;
+    transition: transform 0.25s, opacity 0.25s;
+    cursor: pointer;
+}
+
+.puzzle-solved .piece {
+    opacity: 1;
+    pointer-events: none;
+}
+
+/* 移除最下方與最右側的邊框，確保只有中間有白色分隔線 */
+.piece-pos-2-0, .piece-pos-2-1, .piece-pos-2-2 { border-bottom: none; }
+.piece-pos-0-2, .piece-pos-1-2, .piece-pos-2-2 { border-right: none; }
+
+.piece-1 { background-position: 0% 0%; }
+.piece-2 { background-position: 50% 0%; }
+.piece-3 { background-position: 100% 0%; }
+.piece-4 { background-position: 0% 50%; }
+.piece-5 { background-position: 50% 50%; }
+.piece-6 { background-position: 100% 50%; }
+.piece-7 { background-position: 0% 100%; }
+.piece-8 { background-position: 50% 100%; }
+.piece-9 { background-position: 100% 100%; }
+
+.piece-pos-0-0 { transform: translate(0%, 0%); }
+.piece-pos-0-1 { transform: translate(100%, 0%); }
+.piece-pos-0-2 { transform: translate(200%, 0%); }
+.piece-pos-1-0 { transform: translate(0%, 100%); }
+.piece-pos-1-1 { transform: translate(100%, 100%); }
+.piece-pos-1-2 { transform: translate(200%, 100%); }
+.piece-pos-2-0 { transform: translate(0%, 200%); }
+.piece-pos-2-1 { transform: translate(100%, 200%); }
+.piece-pos-2-2 { transform: translate(200%, 200%); }
+
+.piece-active { opacity: 0; pointer-events: none; }
+
+#message {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 5px;
+    box-shadow: 0px 3px 5px rgba(0, 0, 0, 0.25);
+    font-size: 30px;
+    font-weight: bold;
+    left: 50%;
+    padding: 70px 80px;
+    position: absolute;
+    top: 61%;
+    text-align: center;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    z-index: 10;
+}
+
+#message p {
+    margin: 0 0 20px 0;
+    font-size: 32px;
+    color: rgb(0, 24, 129);
+}
+
+#start-button {
+    color: rgb(255, 255, 255);
+    padding: 10px 50px;
+    font-size: 30px;
+    cursor: pointer;
+    background-color: rgb(76, 175, 80);
+    border-radius: 5px;
+    border-style: none;
+    display: block;
+    margin: 0 auto;
+}
+
+.button-hover { transition: transform 0.3s ease; }
+.button-hover:hover { transform: scale(1.1); }
+
+#amazing-message {
+    position: fixed;
+    top: 58%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 49px;
+    color: rgb(219, 3, 3);
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 40px 60px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    z-index: 1000;
+}
+
+@media (min-width: 768px) {
+    :root {
+        --puzzle-size: 600px;
+    }
+}
+
+@media (max-width: 480px) {
+    :root {
+        --puzzle-size: 90vw;
+    }
+    .panel {
+        font-size: 18px;
+    }
+    #message {
+        padding: 50px 60px;
+        top: 240px;
+    }
+    #container {
+        transform: translateY(-60px);
+    }
+}

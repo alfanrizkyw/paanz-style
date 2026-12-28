@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="google" content="notranslate">
+    <link rel="icon" href="img/metashaky.ico">
+    <title>Paanz Gotcha – Cosmic Strike & Gacha Frenzy | PAANZ STYLE</title>
+    
+    
+    <link href="css/fonts-selfhost.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/fonts-selfhost.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="description" content="Experience the ultimate 3D arcade frenzy in Paanz Gotcha! Unleash a cosmic heavy drop, master high-speed combo strikes, and collect quirky Paanz cards in a cyberpunk universe. Precision, speed, and dopamine-packed gacha action await!">
+    <meta name="keywords" content="Paanz Gotcha, 3D arcade game, Three.js, web game, cyberpunk aesthetic, gacha collection, combo strike, heavy drop, interactive design, PAANZ STYLE, dopamine game, space environment, digital collectibles, creative coding">
+    <!-- Open Graph (for Facebook, LINE, LinkedIn) -->
+    <meta property="og:title" content="Paanz Gotcha – Cosmic Strike & Gacha Frenzy">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://paanz-style.vercel.app/gotcha">
+    <meta property="og:description" content="Master the cosmic strike in Paanz Gotcha! Experience the heavy drop, unleash high-speed combo hits, and complete your collection of quirky Paanz characters in a 3D cyberpunk universe. Pure dopamine, zero loading.">
+    <meta property="og:site_name" content="PAANZ STYLE">
+    <meta property="og:image" content="https://myshaky.com/myimg/Shakygotcha.jpg">
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@PaanzStyle">
+    <meta name="twitter:creator" content="@PaanzStyle">
+    <meta name="twitter:title" content="Paanz Gotcha – Cosmic Strike & Gacha Frenzy">
+    <meta name="twitter:description" content="Master the cosmic strike in Paanz Gotcha! Experience the heavy drop, unleash high-speed combo hits, and complete your collection of quirky Paanz characters in a 3D cyberpunk universe.">
+    <meta name="twitter:image" content="https://myshaky.com/myimg/Shakygotcha.jpg">
+<!-- Canonical URL (避免 SEO 權重分散) -->
+    <link rel="canonical" href="https://paanz-style.vercel.app">
+    <!-- JS CSS -->
+    <link rel="stylesheet" href="css/gotcha_2.css">
+    <link rel="stylesheet" href="css/menu.css">
+    <link rel="stylesheet" href="css/lightbox.css">
+    <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css" />
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src=""></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-7M5GNF1TLQ');
+    </script>
+
+        <!-- Google Fonts (如果沒有網路會自動降級使用系統字體) -->
+    
+    
+
+</head>
+<body>
+<header></header>
+<div id="shaky-decoder-gate">
+    <div class="decoder-content">
+        <div class="decoder-status">PAANZ_GOTCHA.exe_</div>
+        <div class="decoder-scanner"></div>
+    </div>
+</div>
+
+<div id="start-screen">
+    <button id="btn-start-game" class="btn-heavy-start">START</button>
+</div>
+
+<div id="game-ui">
+    <div class="timer-display">
+        TIME: <span id="time-left">60</span>
+    </div>
+
+    <div class="health-bar-wrapper">
+        <div class="health-bar-container">
+            <div id="health-fill" style="width: 100%;"></div>
+        </div>
+        <div class="health-text"></div>
+    </div>
+</div>
+
+<div id="dj-console" class="hidden">
+    <button class="dj-btn active" data-channel="arcade" title="CLASSIC ARCADE">🕹️</button>
+    <button class="dj-btn" data-channel="rock" title="ROCK RADIO">🎸</button>
+    <button class="dj-btn" data-channel="shaky" title="SHAKY ANTHEMS">🛸</button>
+    <button class="dj-btn" data-channel="mute" title="MUTE ALL">🔇</button>
+</div>
+
+<button id="btn-enter-gacha" class="btn-main-gacha">
+    <img src="myimg/gotcha/shaky-white-center_2.png" class="btn-main-icon">
+    <span>PAANZ GACHA (<span id="main-token-count">0</span>)</span>
+</button>
+
+<div id="gacha-screen" class="hidden">
+    <div class="gacha-header">
+        <button id="btn-leave-gacha">⬅ BACK TO GAME</button>
+    </div>
+    
+    <div id="gacha-result-text" class="gacha-prize-text hidden">RARE PAANZ OBTAINED!</div>
+    
+    <div class="gacha-footer">
+        <div class="btn-roll shard-btn-container">
+            <div class="roll-text-container">
+                <span class="roll-number"><span id="shard-count">0</span><span style="font-size: 30px;">/10</span></span>
+                <span class="roll-text">💎 SOUL SHARD GACHA</span>
+            </div>
+        </div>
+
+        <button id="btn-roll-gacha" class="btn-roll">
+            <img src="myimg/gotcha/shaky-white-center_2.png" class="roll-icon">
+            <div class="roll-text-container">
+                <span class="roll-number" id="roll-token-count">0</span>
+                <span class="roll-text">ROLL GACHA</span>
+            </div>
+        </button>
+    </div>
+</div>
+
+<div id="result-screen" class="hidden">
+    <div class="result-box">
+        <h1 id="result-title">MISSION CLEARED</h1>
+        <p id="result-message">TARGET ELIMINATED!</p>
+        <button id="restart-btn">RETRY</button>
+    </div>
+</div>
+
+<div id="daily-login-screen" class="hidden">
+    <div class="daily-box">
+        <h1 class="daily-title">DAILY REWARDS</h1>
+        <p id="daily-message">DAILY LOGIN SUCCESS!</p>
+
+        <div class="streak-wrapper">
+            <div class="streak-tag">7-DAY LOGIN BONUS: +5 TOKENS</div>
+            
+            <div class="streak-container">
+                <div class="streak-day">DAY<br>1</div>
+                <div class="streak-day">DAY<br>2</div>
+                <div class="streak-day">DAY<br>3</div>
+                <div class="streak-day">DAY<br>4</div>
+                <div class="streak-day">DAY<br>5</div>
+                <div class="streak-day">DAY<br>6</div>
+                <div class="streak-day" id="day7-box">DAY<br>7</div>
+            </div>
+        </div>
+
+        <button id="btn-claim-daily">OK</button>
+    </div>
+</div>
+
+<button id="btn-gallery" class="btn-gallery">
+    <img src="myimg/gotcha/shaky-white-center_2.png" class="btn-main-icon">
+    <span>PAANZ COLLECTION</span>
+</button>
+
+<div id="gallery-ui" class="hidden">
+    <div class="gallery-header">
+        <button id="btn-leave-gallery">⬅ BACK TO GAME</button>
+    </div>
+    
+    <div class="gallery-filters">
+        <button class="filter-btn active" data-filter="ALL">ALL</button>
+        <button class="filter-btn" data-filter="COMMON">COMMON</button>
+        <button class="filter-btn" data-filter="RARE">RARE</button>
+        <button class="filter-btn" data-filter="LEGENDARY">LEGENDARY</button>
+    </div> <button id="btn-party-mode" title="DANCE MODE">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="34" height="34">
+            <path d="M21 3H10C8.9 3 8 3.9 8 5V15.5C7.46 15.19 6.76 15 6 15C3.79 15 2 16.79 2 19C2 21.21 3.79 23 6 23C8.21 23 10 21.21 10 19V9H19V13.5C18.46 13.19 17.76 13 17 13C14.79 13 13 14.79 13 17C13 19.21 14.79 21 17 21C19.21 21 21 19.21 21 17V3Z" />
+        </svg>
+    </button>
+
+    <button id="btn-shuffle-party" title="SHUFFLE PARTY">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="34" height="34">
+            <path d="M14 12.43c1.12-.47 2.37-.8 3.73-.8 2.34 0 4.2.82 5.09 1.95.89 1.13.91 2.38.91 3.51V19h-3v-1.5c0-.98-.38-2.67-2-3.67V12.43zM6.27 11.63C7.39 11.16 8.64 10.83 10 10.83c2.34 0 4.2.82 5.09 1.95.89 1.13.91 2.38.91 3.51V19H4v-1.9c0-1.14.02-2.39.91-3.51.89-1.13 2.75-1.95 5.09-1.95zM10 10c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm6.5 0c-1.93 0-3.5-1.57-3.5-3.5S14.57 3 16.5 3 20 4.57 20 6.5 18.43 10 16.5 10zM4.5 10C2.57 10 1 8.43 1 6.5S2.57 3 4.5 3 8 4.57 8 6.5 6.43 10 4.5 10z"/>
+        </svg>
+    </button>
+    
+    <div class="gallery-stats">
+        COLLECTION: <span id="collection-progress">0</span> / 71
+    </div>
+</div>
+
+<div class="footer-copyright">@2026 PAANZ STYLE Copyright</div>
+
+<div id="rotate-device-screen">
+    <div class="portrait-only">
+        <div class="rotate-icon" style="margin-bottom: 20px; line-height: 1;">
+            <span class="material-symbols-outlined" style="font-size: 100px; color: #00ffff;">mobile_3</span>
+        </div>
+        <h2 style="font-family: 'Arial Black', sans-serif; color: #00ffff; margin: 0; text-shadow: 0 0 15px #00ffff; font-size: 32px; letter-spacing: 1px;">
+            PLEASE ROTATE
+        </h2>
+        <p style="color: #00ffff; font-weight: bold; margin: 0; letter-spacing: 2px; text-shadow: 0 0 10px rgba(0, 255, 255, 0.6); opacity: 0.8; font-size: 14px;">
+            LANDSCAPE MODE ONLY
+        </p>
+    </div>
+
+    <div class="landscape-only">
+        <div class="glitch-overlay"></div>
+        
+        <div style="font-size: 80px; margin-bottom: 20px; color: #00ffff; transform: translateY(-10px);">⛶</div> 
+        
+        <div style="display: flex; flex-direction: column; align-items: center; transform: translateY(-35px); position: relative; z-index: 10;">
+            <button id="btn-fullscreen-trigger" class="btn-heavy-start">ENTER</button>
+            <p style="color: #00ffff; margin-top: 20px; margin-bottom: 0;">READY TO START</p>
+            
+            <div id="ios-optimization-hint" style="color: rgba(0, 255, 255, 0.6); font-family: 'Courier New', monospace; font-size: 11px; font-weight: bold; margin-top: 5px !important; margin-bottom: 0 !important; letter-spacing: 0.2px; display: none;">iOS Optimization: Tap aA / Menu ➜ Hide Toolbar</div>
+        </div>
+    </div>
+</div>
+
+<script type="importmap">
+{ "imports": { "three": "vendor/three-0.160.0/three.module.js", "three/addons/": "vendor/three-0.160.0/jsm/" } }
+</script>
+<script type="module" src="js/gotcha_2.js"></script>
+<script type="text/javascript" src="js/menu_game.js"></script>
+<script type="text/javascript" src="js/lightbox.js"></script>
+<script type="text/javascript" src="js/award-modal.js"></script>
+<script type="text/javascript" src="js/footer.js"></script>
+<script type="text/javascript" src="js/legal-modal.js"></script>
+
+<div id="paanz-disclaimer" role="note" style="position:fixed;left:10px;bottom:10px;z-index:2147483000;pointer-events:none;background:rgba(20,12,40,.82);color:#fff;font:600 11px/1.3 Comfortaa,Arial,sans-serif;padding:6px 10px;border-radius:999px;letter-spacing:.2px;box-shadow:0 4px 14px rgba(0,0,0,.25)">PAANZ STYLE · fan-made clone, bukan situs resmi myshaky.com</div>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="google" content="notranslate">
+    <link rel="icon" href="img/metashaky.ico">
+    <title>Paanz Wheel – 免費線上幸運轉盤｜聖誕交換禮物・尾牙抽獎・有趣互動網頁 | PAANZ STYLE</title>
+    
+    
+    <link href="css/fonts-selfhost.css" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+    <meta name="description" content="Paanz Wheel 是一款免費線上幸運轉盤與隨機抽獎網頁！免下載、手機電腦即開即玩，內建 16 種生活與聚會主題，支援可愛角色互動，最適合聖誕交換禮物、公司尾牙抽獎、春酒團康與聚會破冰。Paanz shaking, have it now!">
+    <meta name="keywords" content="Paanz Wheel, 免費線上幸運轉盤, 聖誕交換禮物, 尾牙抽獎, 春酒抽籤, 免費轉盤, 線上抽獎網頁, 聚會團康, 隨機轉盤, 抽籤工具, 決定器, Paanz, PAANZ STYLE">
+    <!-- Open Graph (for Facebook, LINE, LinkedIn) -->
+    <meta property="og:title" content="Paanz Wheel – 免費線上幸運轉盤｜聖誕交換禮物・尾牙抽獎必備">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://paanz-style.vercel.app/wheel">
+    <meta property="og:description" content="免下載、手機即開即玩！內建 16 種聚會主題與可愛角色互動，聖誕交換禮物、尾牙抽獎、聚會破冰一轉搞定！">
+    <meta property="og:site_name" content="PAANZ STYLE">
+    <meta property="og:image" content="https://myshaky.com/myimg/Shakywheel.jpg">
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@PaanzStyle">
+    <meta name="twitter:creator" content="@PaanzStyle">
+    <meta name="twitter:title" content="Paanz Wheel – 免費線上幸運轉盤｜聖誕交換禮物・尾牙抽獎必備">
+    <meta name="twitter:description" content="免下載、手機即開即玩！內建 16 種聚會主題與可愛角色互動，聖誕交換禮物、尾牙抽獎、聚會破冰一轉搞定！">
+    <meta name="twitter:image" content="https://myshaky.com/myimg/Shakywheel.jpg">
+    <!-- Canonical URL (避免 SEO 權重分散) -->
+    <link rel="canonical" href="https://paanz-style.vercel.app">
+    <!-- JS CSS -->
+    <link rel="stylesheet" href="css/wheel.css">
+    <link rel="stylesheet" href="css/menu.css">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src=""></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-7M5GNF1TLQ');
+    </script>
+</head>
+<header></header>
+<body>
+  <!-- 漢堡選單 -->
+<div class="hamburger-menu">
+  <div class="hamburger-icon">⋮⋮⋮</div>
+  <div class="menu-links">
+    <a href="#">買 / 不買</a>
+    <a href="#">要 / 不要</a>
+    <a href="#">1-12</a>
+    <a href="#">水果</a>
+    <a href="#">菜菜</a>
+    <a href="#">肉肉</a>
+    <a href="#">甜甜</a>
+    <a href="#">音樂</a>
+    <a href="#">電影</a>
+    <a href="#">城市</a>
+    <a href="#">動物</a>
+    <a href="#">表情</a>
+    <a href="#">吃吃喝喝</a>
+    <a href="#">一人活動</a>
+    <a href="#">呼朋引伴</a>
+    <a href="#">比手畫腳</a>
+  </div>
+</div>
+
+  <div class="split-bg">
+    <!-- 左區塊 -->
+    <div class="left-block">
+      <div class="text-left">機會</div>
+      <div class="text-lbottom">Chance</div>
+      <div class="game-container">
+        <div class="wheel-container">
+          <div class="wheel-wrapper">
+            <canvas id="wheel" width="550" height="550"></canvas>
+          </div>
+          <div class="pointer"></div>
+        </div>
+        <div id="result" class="result">買 / 不買，按 GO 開始</div>
+        <img id="arrow" src="myimg/wheel/arrow2.png" alt="arrow">
+      </div>
+    </div>
+
+    <!-- 右區塊 -->
+    <div class="right-block">
+      <div class="text-right">命運</div>
+      <div class="text-rbottom">Fate</div>
+    </div>
+  </div>
+
+  <script src="js/wheel.js"></script>
+  <script src="vendor/confetti/canvas-confetti-1.9.3.min.js"></script>
+  <script type="text/javascript" src="js/menu.js"></script>
+<div id="paanz-disclaimer" role="note" style="position:fixed;left:10px;bottom:10px;z-index:2147483000;pointer-events:none;background:rgba(20,12,40,.82);color:#fff;font:600 11px/1.3 Comfortaa,Arial,sans-serif;padding:6px 10px;border-radius:999px;letter-spacing:.2px;box-shadow:0 4px 14px rgba(0,0,0,.25)">PAANZ STYLE · fan-made clone, bukan situs resmi myshaky.com</div>
+</body>
+</html>

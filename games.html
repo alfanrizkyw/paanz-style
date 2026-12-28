@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+      <meta charset="UTF-8">
+      <meta name="google" content="notranslate">
+      <link rel="icon" href="img/metashaky.ico">
+      <title>Paanz Interactive Universe – Playful Web Experiences</title>
+      
+      <!-- 字體預載 -->
+      
+      
+      <link href="css/fonts-selfhost.css" rel="stylesheet">
+      <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+      
+      <!-- SEO 基礎標籤 -->
+      <meta name="description" content="Explore the Paanz interactive universe. Fluid web games, 3D aesthetics, and humorous mechanics driven by a massive contrast of surprise. Paanz shaking, have it now!">
+      <meta name="keywords" content="Paanz universe, interactive experience, web games, creative developer, Web3D, fluid UI/UX, PAANZ STYLE, browser games">
+      
+      <!-- Open Graph (Facebook / LINE / 社群分享) -->
+      <meta property="og:title" content="Paanz Interactive Universe – Playful Web Experiences">
+      <meta property="og:type" content="website">
+      <meta property="og:url" content="https://paanz-style.vercel.app/games">
+      <meta property="og:description" content="Step into the Paanz universe. From fluid Gacha flows to 3D fortune-telling, explore web experiences built on seamless interaction and absurd humor.">
+      <meta property="og:site_name" content="Paanz Universe">
+      <meta property="og:image" content="https://myshaky.com/img/3061.gif">
+      
+      <!-- Twitter Cards -->
+      <meta name="twitter:card" content="summary_large_image">
+      <meta name="twitter:site" content="@PaanzStyle">
+      <meta name="twitter:creator" content="@PaanzStyle">
+      <meta name="twitter:title" content="Paanz Interactive Universe">
+      <meta name="twitter:description" content="Fluid interactive web games blending immersive aesthetics with a huge sense of humor. Step into the Paanz universe today!">
+      <meta name="twitter:image" content="https://myshaky.com/img/3061.gif">
+
+      <!-- Canonical URL (集中 SEO 權重) -->
+      <link rel="canonical" href="https://paanz-style.vercel.app">
+
+      <!-- 樣式表 CSS -->
+      <link rel="stylesheet" href="css/main.css">
+      <link rel="stylesheet" href="css/menu.css">
+      <link rel="stylesheet" href="css/lightbox.css">
+      <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css" />
+      <link rel="stylesheet" href="css/games-gallery.css">
+      <link rel="stylesheet" href="css/shaky-interactive.css">
+
+      <!-- Google Analytics (GA4) -->
+      <script async src=""></script>
+      <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-7M5GNF1TLQ');
+      </script>
+   </head>
+   <body class="games-body">
+      <header></header>
+
+      <!-- 全屏固定視窗容器 -->
+      <div class="gallery-viewport">
+
+         <!-- 1. 上方人物 (450px 靠上置頂) -->
+         <div class="shaky-character-wrapper" id="shakyChar">
+            <img src="" id="shakyimg" alt="PAANZ STYLE">
+         </div>
+
+         <!-- 2. 深底背板 (初始 800px，展開 100vw x 100vh 滿版) -->
+         <!-- 2. 深底背板 (內含點陣聚光燈層) -->
+         <div class="stage-backdrop" id="stageBackdrop">
+            <div class="spotlight-grid" id="spotlightGrid"></div>
+         </div>
+
+         <!-- 3. 前景內容容器 -->
+         <div class="stage-content" id="stageContent">
+            
+            <!-- ✨ 彗星文字生成母容器 -->
+            <div class="bg-kinetic-container" id="bgKineticContainer" aria-hidden="true"></div>
+
+            <!-- 導覽列選單 -->
+            <nav class="nav-links" id="navLinks">
+               <span class="nav-side-tag is-left">PAANZ STYLE</span>
+               <a class="navlink" href="/">HOME</a>
+               <a class="navlink" href="roadmap.html">ROADMAP</a>
+               <a class="navlink active" href="games.html">GAMES</a>
+               <a class="navlink" href="honors.html">HONORS</a>
+               <span class="nav-side-tag is-right">v2.0</span>
+            </nav>
+
+            <!-- ✨ 5 段膠囊模式切換列 (純向量黑白圖示＋語義化命名) -->
+            <div class="mode-segmented-control" id="modeControl">
+               <div class="segmented-pill" id="segmentedPill"></div>
+               <button class="seg-btn active" data-mode="0" title="3D Carousel" type="button">
+                  <i class="fa-solid fa-layer-group"></i>
+               </button>
+               <button class="seg-btn" data-mode="1" title="Floating Clouds" type="button">
+                  <i class="fa-solid fa-cloud"></i>
+               </button>
+               <button class="seg-btn" data-mode="2" title="Bouncing Balls" type="button">
+                  <i class="fa-solid fa-volleyball"></i>
+               </button>
+               <button class="seg-btn" data-mode="3" title="Floating Balloon" type="button">
+                  <svg viewBox="0 0 512 512" width="16" height="16" fill="currentColor" style="display:inline-block; vertical-align: -0.125em;">
+                     <!-- 經典氣球本體 + 結繩造型 -->
+                     <path d="M256 0C167.6 0 96 71.6 96 160c0 74.2 50.6 136.6 118.8 154.6L208 336c0 8.8 7.2 16 16 16h64c8.8 0 16-7.2 16-16l-6.8-21.4C365.4 296.6 416 234.2 416 160 416 71.6 344.4 0 256 0zm-8 400c-8.8 0-16 7.2-16 16v80c0 8.8 7.2 16 16 16s16-7.2 16-16v-80c0-8.8-7.2-16-16-16z"/>
+                  </svg>
+               </button>
+               <button class="seg-btn" data-mode="4" title="3D Orbit Ring" type="button">
+                  <i class="fa-solid fa-circle-notch"></i>
+               </button>
+            </div>
+
+            <!-- 1. 右上角向下展開提示 (支援點擊與滾輪展開) -->
+            <!-- 1. 右上角向下展開提示 (小舞台時顯示) -->
+            <div class="expand-trigger-btn" id="expandTriggerBtn" title="EXPAND">
+               <i class="arrow-1 fa-solid fa-chevron-down"></i>
+               <i class="arrow-2 fa-solid fa-chevron-down"></i>
+               <i class="arrow-3 fa-solid fa-chevron-down"></i>
+            </div>
+
+            <!-- 2. 底部向上收合提示 (大舞台時顯示) -->
+            <div class="collapse-hint" id="collapseHint" title="COLLAPSE">
+               <i class="arrow-up-3 fa-solid fa-chevron-up"></i>
+               <i class="arrow-up-2 fa-solid fa-chevron-up"></i>
+               <i class="arrow-up-1 fa-solid fa-chevron-up"></i>
+            </div>
+            <!-- 3D 空間舞台 -->
+            <div class="carousel-3d-scene">
+               <div class="carousel-stage" id="carouselStage">
+                  <a href="whack-a-mole.html" class="carousel-item" target="_blank">
+                     <img src="myimg/Shakyshaking.jpg" alt="Paanz Shaking">
+                     <p class="imgp">Paanz Shaking</p>
+                  </a>
+                  <a href="memory.html" class="carousel-item" target="_blank">
+                     <img src="myimg/Shakymemory.jpg" alt="Paanz Memory">
+                     <p class="imgp">Paanz Memory</p>
+                  </a>
+                  <a href="rocket.html" class="carousel-item" target="_blank">
+                     <img src="myimg/Shakyrocket.jpg" alt="Paanz Rocket">
+                     <p class="imgp">Paanz Rocket</p>
+                  </a>
+                  <a href="puzzle.html" class="carousel-item" target="_blank">
+                     <img src="myimg/Shakypuzzle.jpg" alt="Paanz Puzzle">
+                     <p class="imgp">Paanz Puzzle</p>
+                  </a>
+                  <a href="challenge.html" class="carousel-item" target="_blank">
+                     <img src="myimg/Shakychallenge.jpg" alt="Paanz Challenge">
+                     <p class="imgp">Paanz Challenge</p>
+                  </a>
+                  <a href="wheel.html" class="carousel-item" target="_blank">
+                     <img src="myimg/Shakywheel.jpg" alt="Paanz Wheel">
+                     <p class="imgp">Paanz Wheel</p>
+                  </a>
+                  <a href="wiggle.html" class="carousel-item" target="_blank">
+                     <img src="myimg/Shakywiggle.jpg" alt="Paanz Wiggle">
+                     <p class="imgp">Paanz Wiggle</p>
+                  </a>
+                  <a href="picks.html" class="carousel-item" target="_blank">
+                     <img src="myimg/Shakypicks.jpg" alt="Paanz Picks">
+                     <p class="imgp">Paanz Picks</p>
+                  </a>
+                  <a href="gotcha.html" class="carousel-item" target="_blank">
+                     <img src="myimg/Shakygotcha.jpg" alt="Paanz Gotcha">
+                     <p class="imgp">Paanz Gotcha</p>
+                  </a>
+                  <a href="love.html" class="carousel-item" target="_blank">
+                     <img src="myimg/Shakylove.jpg" alt="Paanz Love">
+                     <p class="imgp">Paanz Love</p>
+                  </a>
+               </div>
+
+               <!-- 左右控制按鈕 -->
+               <div class="carousel-controls">
+                  <button id="prevBtn" type="button"><i class="fas fa-chevron-left"></i></button>
+                  <button id="nextBtn" type="button"><i class="fas fa-chevron-right"></i></button>
+               </div>
+            </div>
+
+         </div>
+         <!-- 內容層結束 -->
+      </div>
+      
+      <!-- 恢復單純的 footer 標籤，讓共用 JS 接手 -->
+      <footer></footer>
+
+      <!-- GSAP 核心與 Observer -->
+      <script src="vendor/gsap/gsap.min.js"></script>
+      <script src="vendor/gsap/Observer.min.js"></script>
+
+      <!-- 專案腳本 -->
+      <script type="text/javascript" src="js/main.js"></script>
+      <script type="text/javascript" src="js/menu.js"></script>
+      <script type="text/javascript" src="js/award-modal.js"></script>
+      <script type="text/javascript" src="js/footer-portal.js"></script>
+      <script type="text/javascript" src="js/legal-modal.js"></script>
+      <script type="text/javascript" src="js/games-gallery-v3.js"></script>
+      <script type="text/javascript" src="js/shaky-interactive.js"></script>
+      
+   <div id="paanz-disclaimer" role="note" style="position:fixed;left:10px;bottom:10px;z-index:2147483000;pointer-events:none;background:rgba(20,12,40,.82);color:#fff;font:600 11px/1.3 Comfortaa,Arial,sans-serif;padding:6px 10px;border-radius:999px;letter-spacing:.2px;box-shadow:0 4px 14px rgba(0,0,0,.25)">PAANZ STYLE · fan-made clone, bukan situs resmi myshaky.com</div>
+</body>
+</html>

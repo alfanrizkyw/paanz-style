@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="google" content="notranslate">
+    <link rel="icon" href="img/metashaky.ico">
+    <title>Paanz Wiggle – Dance Your World  | PAANZ STYLE</title>
+    
+    
+    <link href="css/fonts-selfhost.css" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+    <meta name="description" content="Paanz Wiggle is a playful interactive experience focused on movement, rhythm, and music. Tap and watch the screen wiggle, enjoy the motion, and have fun. Designed for both mobile and desktop.">
+    <meta name="keywords" content="Paanz Wiggle, interactive experience, movement, rhythm, music, playful interaction, web game, creative UI, Paanz, PAANZ STYLE">
+    <!-- Open Graph (for Facebook, LINE, LinkedIn) -->
+    <meta property="og:title" content="Paanz Wiggle – Dance Your World">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://paanz-style.vercel.app/wiggle">
+    <meta property="og:description" content="Move your world with Paanz Wiggle — a playful interactive experience powered by rhythm and motion.">
+    <meta property="og:site_name" content="PAANZ STYLE">
+    <meta property="og:image" content="https://myshaky.com/myimg/Shakywiggle.jpg">
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@PaanzStyle">
+    <meta name="twitter:creator" content="@PaanzStyle">
+    <meta name="twitter:title" content="Paanz Wiggle – Dance Your World">
+    <meta name="twitter:description" content="Move your world with Paanz Wiggle. A playful interactive experience driven by rhythm and motion.">
+    <meta name="twitter:image" content="https://myshaky.com/myimg/Shakywiggle.jpg">
+    <!-- Canonical URL (避免 SEO 權重分散) -->
+    <link rel="canonical" href="https://paanz-style.vercel.app">
+    <!-- JS CSS -->
+
+<!-- 連結外部 CSS -->
+
+<link rel="stylesheet" href="css/menu.css">
+<link rel="stylesheet" href="css/wiggle.css">
+
+<link rel="stylesheet" href="css/lightbox.css">
+<link rel="stylesheet" href="vendor/fontawesome/css/all.min.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src=""></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-7M5GNF1TLQ');
+    </script>
+
+<!-- Google Fonts (如果沒有網路會自動降級使用系統字體) -->
+
+
+</head>
+
+<body>
+<header></header>
+<div id="app">
+  <!-- 舞台燈光特效區 (後層：中間主燈) -->
+  <div id="stage-light-center">
+    <div class="beam beam-5"></div>
+  </div>
+
+  <!-- 舞台燈光特效區 (前層：其他燈光) -->
+  <div id="stage-lights">
+    <div class="beam beam-1"></div>
+    <div class="beam beam-2"></div>
+    <div class="beam beam-3"></div>
+    <div class="beam beam-4"></div>
+    <!-- beam-5 moved to separate container -->
+    <div class="beam beam-6"></div>
+    <div class="beam beam-7"></div>
+    <div class="beam beam-8"></div>
+    <div class="beam beam-9"></div>
+    <div class="floor-spot"></div>
+    <!-- 塵埃由 JS 動態生成 -->
+  </div>
+
+  <canvas id="confetti-canvas"></canvas>
+  
+  <!-- Nice/Amazing 模式專用的掃射燈光 -->
+  <div id="nice-lights">
+    <div class="nice-beam"></div>
+    <div class="nice-beam"></div>
+    <div class="nice-beam"></div>
+    <div class="nice-beam"></div>
+    <div class="nice-beam"></div>
+  </div>
+
+  <!-- 31-60 分數專用的「橫向交叉雷射」 -->
+  <div id="side-lasers">
+    <div class="laser l-left"></div>
+    <div class="laser l-left delay"></div>
+    <div class="laser l-right"></div>
+    <div class="laser l-right delay"></div>
+  </div>
+
+  <!-- Combo 顯示系統 -->
+  <div id="combo-container" class="initial-state">
+    <div id="combo-count">00</div>
+    <div id="combo-label">Ready?</div>
+  </div>
+  
+  <div id="shaky-wrapper">
+    <div id="what-text">Whaaaat?!</div>
+    <!-- 圖片來源由 JS 動態決定 -->
+    <img id="shaky" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Paanz Character" />
+  </div>
+
+  <div id="keyboard-container" class="disabled">
+    <div id="keyboard">
+      <div class="row">
+        <div class="key" data-id="0" style="--bg-color: #FF6EC7; --active-color: #FF6EC7; --glow-color: rgba(255, 110, 199, 0.6)"></div>
+        <div class="key" data-id="1" style="--bg-color: #6EC7FF; --active-color: #6EC7FF; --glow-color: rgba(110, 199, 255, 0.6)"></div>
+      </div>
+      <div class="row">
+        <div class="key" data-id="2" style="--bg-color: #6EFF8C; --active-color: #6EFF8C; --glow-color: rgba(110, 255, 140, 0.6)"></div>
+        <div class="key" data-id="3" style="--bg-color: #FFB96E; --active-color: #FFB96E; --glow-color: rgba(255, 185, 110, 0.6)"></div>
+      </div>
+    </div>
+    
+    <div id="start-overlay">
+      <div id="start-title">Paanz Wiggle</div>
+      <button id="start-btn">START</button>
+    </div>
+
+    <div id="finish-overlay">
+      <button id="next-btn">Next Challenge...</button>
+    </div>
+  </div>
+
+  <footer></footer>
+</div>
+
+<!-- 背景音樂 -->
+<audio id="bgm_0" src="myimg/wiggle/bgm_01.mp3"></audio>
+<audio id="bgm_1" src="myimg/wiggle/bgm_02.mp3"></audio>
+<audio id="bgm_2" src="myimg/wiggle/bgm_03.mp3"></audio>
+<audio id="bgm_3" src="myimg/wiggle/bgm_04.mp3"></audio>
+<audio id="bgm_4" src="myimg/wiggle/bgm_05.mp3"></audio>
+<audio id="bgm_5" src="myimg/wiggle/bgm_06.mp3"></audio>
+<audio id="bgm_6" src="myimg/wiggle/bgm_07.mp3"></audio>
+<audio id="bgm_7" src="myimg/wiggle/bgm_08.mp3"></audio>
+<audio id="bgm_8" src="myimg/wiggle/bgm_09.mp3"></audio>
+<audio id="bgm_9" src="myimg/wiggle/bgm_10.mp3"></audio>
+<audio id="bgm_10" src="myimg/wiggle/bgm_11.mp3"></audio>
+
+<!-- 遊戲效果音效 -->
+<audio id="note_finish" src="myimg/wiggle/ok-111.mp3"></audio>
+<audio id="note_correct" src="myimg/wiggle/correct-156911.mp3"></audio>
+<audio id="note_level1_end" src="myimg/wiggle/palmas-maesaif-14571.mp3"></audio>
+<audio id="note_level2_end" src="myimg/wiggle/short-crowd-cheer-6713.mp3"></audio>
+<audio id="note_level3_end" src="myimg/wiggle/tada-fanfare-356032.mp3"></audio>
+
+<!-- 連結外部 JS -->
+<script src="js/wiggle.js"></script>
+<script type="text/javascript" src="js/menu.js"></script>
+<script type="text/javascript" src="js/lightbox.js"></script>
+<script type="text/javascript" src="js/award-modal.js"></script>
+<script type="text/javascript" src="js/footer.js"></script>
+<script type="text/javascript" src="js/legal-modal.js"></script>
+<div id="paanz-disclaimer" role="note" style="position:fixed;left:10px;bottom:10px;z-index:2147483000;pointer-events:none;background:rgba(20,12,40,.82);color:#fff;font:600 11px/1.3 Comfortaa,Arial,sans-serif;padding:6px 10px;border-radius:999px;letter-spacing:.2px;box-shadow:0 4px 14px rgba(0,0,0,.25)">PAANZ STYLE · fan-made clone, bukan situs resmi myshaky.com</div>
+</body>
+</html>

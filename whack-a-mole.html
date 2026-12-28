@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="google" content="notranslate">
+    <link rel="icon" href="img/metashaky.ico">
+    <title>Paanz Shaking – Tap, Squeak, Score | PAANZ STYLE</title>
+    
+    
+    <link href="css/fonts-selfhost.css" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+    <meta name="description" content="Paanz Shaking is a fast-paced mini game where you tap a shaking Paanz to make them turn, squeak, and score. Every round is different! Paanz shaking, have it now!">
+    <meta name="keywords" content="Paanz Shaking, whack-a-mole style game, reaction game, mini game, tap game, random game, browser game, funny game, creative game, PAANZ STYLE">
+    <!-- Open Graph (for Facebook, LINE, LinkedIn) -->
+    <meta property="og:title" content="Paanz Shaking – A Wiggly Reaction Game">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://paanz-style.vercel.app/whack-a-mole">
+    <meta property="og:description" content="Tap the wiggling Paanz! Every time you catch one, they turn, squeak, and give you a point. Fast, fun, and full of surprises.">
+    <meta property="og:site_name" content="PAANZ STYLE">
+    <meta property="og:image" content="https://myshaky.com/myimg/Shakyshaking.jpg">
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@PaanzStyle">
+    <meta name="twitter:creator" content="@PaanzStyle">
+    <meta name="twitter:title" content="Paanz Shaking – Tap, Score, Squeak!">
+    <meta name="twitter:description" content="Try this whack-a-mole style game with a Paanz twist. Tap, react, and score as Shakies shake and squeak!">
+    <meta name="twitter:image" content="https://myshaky.com/myimg/Shakyshaking.jpg">
+    <!-- Canonical URL (避免 SEO 權重分散) -->
+    <link rel="canonical" href="https://paanz-style.vercel.app">
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/whackamole.css">
+    <link rel="stylesheet" href="css/menu.css">
+
+    <link rel="stylesheet" href="css/lightbox.css">
+    <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css" />
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+      <script async src=""></script>
+      <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-7M5GNF1TLQ');
+      </script>
+
+</head>
+  <body>
+    <header></header>
+
+    <h1 id="title">Paanz Shaking</h1>
+    <div id="myboard">
+      <h2 id="timer">Time left: 30</h2>
+    </div>
+    
+    <button id="startButton" >start</button>
+    <div id="game">
+        <div class="hole" id="hole1"></div>
+        <div class="hole" id="hole2"></div>
+        <div class="hole" id="hole3"></div>
+        <div class="hole" id="hole4"></div>
+        <div class="hole" id="hole5"></div>
+        <div class="hole" id="hole6"></div>
+        <div class="hole" id="hole7"></div>
+        <div class="hole" id="hole8"></div>
+        <div class="hole" id="hole9"></div>
+    </div>
+    <script src="js/whackamole.js"></script>
+    <script src="js/whackamole_2.js"></script>
+    <div id="mouseCursor"></div>
+
+
+<script src="vendor/confetti/confetti-js-0.0.17.min.js"></script>
+<canvas id="confetti-canvas" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none;"></canvas>
+
+
+
+<audio class="background-audio" controls loop>
+  <source src="myimg/whackamole/ok_30bg.mp3" type="audio/mp3">
+  Your browser does not support the audio element.
+</audio>
+<style>
+          /* 1. 讓 Footer 的版權文字與 | 分隔線變成深色 */
+          .global-footer-container {
+              color: #1a1a1a !important; 
+          }
+
+          /* 2. 強制把 Legal 和 AWARDS 兩個按鈕也變成深色 */
+          #legal-btn,
+          .global-footer-container a {
+              color: #1a1a1a !important;
+          }
+
+          /* 3. 把 Hover 時的淡金色魔法加回來（因為上面的 !important 會把 JS 蓋掉） */
+          #legal-btn:hover,
+          .global-footer-container a:hover {
+              color: #dfc28c !important;
+          }
+      </style>
+
+      <footer></footer>
+
+      <script type="text/javascript" src="js/main.js"></script>
+      <script type="text/javascript" src="js/menu.js"></script>
+      <script type="text/javascript" src="js/lightbox.js"></script>
+      <script type="text/javascript" src="js/award-modal.js"></script>
+      <script type="text/javascript" src="js/footer.js"></script>
+      <script type="text/javascript" src="js/legal-modal.js"></script>
+<div id="paanz-disclaimer" role="note" style="position:fixed;left:10px;bottom:10px;z-index:2147483000;pointer-events:none;background:rgba(20,12,40,.82);color:#fff;font:600 11px/1.3 Comfortaa,Arial,sans-serif;padding:6px 10px;border-radius:999px;letter-spacing:.2px;box-shadow:0 4px 14px rgba(0,0,0,.25)">PAANZ STYLE · fan-made clone, bukan situs resmi myshaky.com</div>
+</body>
+</html>

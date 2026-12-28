@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="google" content="notranslate">
+    <link rel="icon" href="img/metashaky.ico">
+    <title>Paanz Puzzle – Slide and Solve | PAANZ STYLE</title>
+    
+    
+    <link href="css/fonts-selfhost.css" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+    <meta name="description" content="Paanz Puzzle is a 3x3 sliding puzzle game with randomly generated animated images. Rearrange the pieces to complete the picture — it’s never the same twice! Paanz shaking, have it now!">
+    <meta name="keywords" content="Paanz Puzzle, sliding puzzle, animated puzzle, 3x3 puzzle, brain game, logic game, picture puzzle, PAANZ STYLE, random puzzle game, fun challenge">
+    <!-- Open Graph (for Facebook, LINE, LinkedIn) -->
+    <meta property="og:title" content="Paanz Puzzle – Slide, Solve, Shake">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://paanz-style.vercel.app/puzzle">
+    <meta property="og:description" content="A 3x3 sliding puzzle game with randomly animated Paanz images. Rearrange the tiles and complete the moving picture!">
+    <meta property="og:site_name" content="PAANZ STYLE">
+    <meta property="og:image" content="https://myshaky.com/myimg/Shakypuzzle.jpg">
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@PaanzStyle">
+    <meta name="twitter:creator" content="@PaanzStyle">
+    <meta name="twitter:title" content="Paanz Puzzle – Slide, Solve, Shake">
+    <meta name="twitter:description" content="Solve the sliding puzzle made from randomly moving Paanz images. No two puzzles are ever the same!">
+    <meta name="twitter:image" content="https://myshaky.com/myimg/Shakypuzzle.jpg">
+    <!-- Canonical URL (避免 SEO 權重分散) -->
+    <link rel="canonical" href="https://paanz-style.vercel.app">
+    <!-- JS CSS -->
+    <link rel="stylesheet" href="css/puzzle.css">
+    <link rel="stylesheet" href="css/menu.css">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src=""></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-7M5GNF1TLQ');
+    </script>
+</head>
+<header></header>
+<body ng-app="SlideTilePuzzle" ng-controller="PuzzleController">
+    <div id="container">
+        <div id="puzzle" ng-class="{'puzzle-solved': solved}">
+            <div id="board">
+                <div class="panel panel-l">Movements: <span>{{movements}}</span></div>
+                <div class="panel panel-r">Time: <span>{{time}}</span></div>
+            </div>
+            <div class="row">
+                <div ng-repeat="row in data">
+                    <div ng-repeat="item in row" class="piece piece-{{item.index + 1}} piece-pos-{{item.row}}-{{item.col}}"
+                        ng-class="{'piece-active': item.active, 'hint': hintPiece && hintPiece.index === item.index}" ng-click="movePiece(item)">
+                    </div>
+                </div>
+            </div>
+            <div id="message" >
+                <p>Paanz Puzzle</p><br>
+                <button id="start-button" class="button-hover"ng-click="startPuzzle()">Start</button>
+            </div>
+            <div id="amazing-message" style="display: none;">
+                Amazing
+            </div>
+       
+        </div>
+    </div>
+    <script src="vendor/angular/angular-1.5.8.min.js"></script>
+    <script src="vendor/confetti/canvas-confetti-1.5.1.min.js"></script>
+    <script src="js/puzzle_2.js"></script>
+    <script src="js/puzzle.js"></script>
+
+    <script type="text/javascript" src="js/menu.js"></script>
+<div id="paanz-disclaimer" role="note" style="position:fixed;left:10px;bottom:10px;z-index:2147483000;pointer-events:none;background:rgba(20,12,40,.82);color:#fff;font:600 11px/1.3 Comfortaa,Arial,sans-serif;padding:6px 10px;border-radius:999px;letter-spacing:.2px;box-shadow:0 4px 14px rgba(0,0,0,.25)">PAANZ STYLE · fan-made clone, bukan situs resmi myshaky.com</div>
+</body>
+</html>

@@ -1,0 +1,31 @@
+.myarticle {
+  max-width: 700px;
+  margin: 20px auto 0px auto;
+  padding: 0px 20px;
+  line-height: 30px;
+  text-align: left;
+}
+
+.myarticle h2 {
+  margin: 30px 0px 0px 0px;
+  color: #dd9335;
+}
+
+.myarticle h3 {
+  margin: 20px 0px;
+  color: #1c9945;
+}
+
+.myarticle p {
+  margin-bottom: 20px;
+  padding: 0 20px;
+}
+
+.myarticle ol {
+  margin-bottom: 20px;
+  padding: 0 35px;
+}
+
+.myarticle a {
+  color: #4ab7d9;
+}

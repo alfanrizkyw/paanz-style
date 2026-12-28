@@ -1,0 +1,181 @@
+html {
+    font-family: "Comfortaa", cursive, "Noto Sans TC", "微軟正黑體", "Microsoft JhengHei", Arial, sans-serif;
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    overflow: hidden;
+    /* 新增：禁止觸控裝置的預設行為 (如捲動、縮放) */
+    touch-action: none; 
+}
+
+.game-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.controls {
+    margin-bottom: 20px;
+}
+
+.start-button {
+    background-color: green;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+.start-button:hover {
+    background-color: darkgreen;
+}
+
+#score, #timer {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+#timer {
+    margin-right: 30px;
+}
+
+#game {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-gap: 10px;
+    margin: 20px;
+}
+
+.hole {
+    width: 100px;
+    height: 100px;
+    border: 1px solid #b5b5b5;
+    background-color: #080a5f;
+    border-radius: 5%;
+    position: relative;
+    overflow: hidden;
+}
+
+.mole {
+    position: absolute;
+    width: 100%; /* 讓圖片變大 100% */
+    height: auto;
+    top: -0%; /* 調整位置使圖片垂直居中 */
+    left: -0%; /* 調整位置使圖片水平居中 */
+    border-radius: 4%;
+    cursor: url('myimg/whackamole/01.jpg'), auto;
+    z-index: 9998;
+    transition: transform 0.3s ease;
+}
+
+.mole:hover {
+    transform: scale(1.0); /* 滑鼠懸停時讓圖片放大至 100% */
+}
+
+#startButton {
+    font-size: 25px;
+    padding: 10px 50px;
+    background-color: #4caf50;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: transform 0.3s ease;
+}
+
+#startButton:hover {
+    background-color: #45a049;
+    transform: scale(1.1);
+}
+
+#start-button:active {
+    transform: scale(0.9);
+}
+
+#timeUpText {
+    font-size: 24px;
+    margin-top: 20px;
+    display: none;
+}
+
+@media only screen and (max-width: 360px) and (max-height: 667px) {
+    #title {
+        font-size: 8vw;
+    }
+
+    #timer, .start-button {
+        font-size: 6vw;
+    }    
+}
+@media only screen and (min-width: 768px) {
+    .hole {
+        width: 190px;
+        height: 190px;
+    }
+} 
+
+.stopText-container {
+    min-height: 50px; /* 使用最小高度 */
+    text-align: center; /* 調整文本對齊方式為居中 */
+    user-select: none; /* 禁用文本選擇效果 */
+}
+
+.background-audio {
+    width: 250px;
+    /* padding-top: 20px; */
+    opacity: 0.7;
+}
+
+h1,h2 {
+    margin: 5px;
+}
+
+#myboard {
+    display: flex;
+}
+
+#mouseCursor {
+    width: 50px; /* 设置鼠标指针图像的宽度 */
+    height: 50px; /* 设置鼠标指针图像的高度 */
+    position: fixed; /* 使鼠标指针图像固定在页面上 */
+    background-image: url('myimg/whackamole/p2-1.png'); /* 设置鼠标指针的背景图像 */
+    background-size: cover; /* 调整背景图像大小以填充容器 */
+    z-index: 9999; /* 设置鼠标指针图像的层级，使其在页面上方 */
+    pointer-events: none; /* 防止鼠标指针图像影响其他元素的事件 */
+}
+
+footer {
+  height: 50px;
+  padding: 0 0 20px;
+  margin-bottom: -80px; 
+}
+
+#endgame-background, #endgame-text {
+    top: 55%;
+}
+
+/* 当屏幕宽度小于1024px时隐藏鼠标图像 */
+@media (max-width: 1024px) {
+    #mouseCursor {
+        display: none;
+    }
+    .hole {
+        width: 100px;
+        height: 100px;
+    }
+    footer {
+        margin-bottom: none; 
+}
+}

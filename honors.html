@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+      <meta charset="UTF-8">
+      <meta name="google" content="notranslate">
+      <link rel="icon" href="img/metashaky.ico">
+      <title>PAANZ STYLE Honors – Awards, Press & Milestones</title>
+
+      <!-- 字型預載 -->
+      
+      
+      <link href="css/fonts-selfhost.css" rel="stylesheet">
+      <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+
+      <!-- SEO 基礎標籤 -->
+      <meta name="description" content="Explore PAANZ STYLE's honors, international design awards, media press features, and creative evolution milestones.">
+      <meta name="keywords" content="PAANZ STYLE, Honors, FWA of the Day, Awwwards, CSS Design Awards, CSS Winner, WD Awards, Creative Development, Timeline">
+
+      <!-- Open Graph (Facebook / LINE / 社群分享) -->
+      <meta property="og:title" content="PAANZ STYLE Honors – Awards, Press & Milestones">
+      <meta property="og:type" content="website">
+      <meta property="og:url" content="https://paanz-style.vercel.app/honors">
+      <meta property="og:description" content="Step into the Paanz Honors vault: dynamic 3D awards vortex, editorial press highlights, and an interactive milestone chronicle.">
+      <meta property="og:site_name" content="PAANZ STYLE">
+      <meta property="og:image" content="https://myshaky.com/img/3061.gif">
+
+      <!-- Twitter Cards -->
+      <meta name="twitter:card" content="summary_large_image">
+      <meta name="twitter:site" content="@PaanzStyle">
+      <meta name="twitter:creator" content="@PaanzStyle">
+      <meta name="twitter:title" content="PAANZ STYLE Honors – Awards, Press & Milestones">
+      <meta name="twitter:description" content="Step into the Paanz Honors vault: dynamic 3D awards vortex, editorial press highlights, and an interactive milestone chronicle.">
+      <meta name="twitter:image" content="https://myshaky.com/img/3061.gif">
+
+      <!-- Canonical URL -->
+      <link rel="canonical" href="https://paanz-style.vercel.app">
+
+      <!-- 全站通用樣式表 -->
+      <link rel="stylesheet" href="css/main.css">
+      <link rel="stylesheet" href="css/menu.css">
+      <link rel="stylesheet" href="css/lightbox.css">
+      <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css" />
+      <link rel="stylesheet" href="css/shaky-interactive.css">
+
+      <!-- HONORS 專屬獨立樣式表 -->
+      <link rel="stylesheet" href="css/honors.css">
+
+      <!-- Google Analytics (GA4) -->
+      <script async src=""></script>
+      <script>
+         window.dataLayer = window.dataLayer || [];
+         function gtag(){dataLayer.push(arguments);}
+         gtag('js', new Date());
+         gtag('config', 'G-7M5GNF1TLQ');
+      </script>
+   </head>
+   <body class="honors-body is-expanded">
+
+      <!-- 1. 給 menu.js 專用，讓它把右上角漢堡按鈕渲染在這裡 -->
+      <header></header>
+
+      <!-- 2. 導覽列改用 div 包裹，menu.js 就絕對不會清空它！ -->
+      <div class="site-top-header" id="mainTopHeader">
+         <nav class="nav-links" id="navLinks">
+            <span class="nav-side-tag is-left">PAANZ STYLE</span>
+            <a class="navlink" href="/">HOME</a>
+            <a class="navlink" href="roadmap.html">ROADMAP</a>
+            <a class="navlink" href="games.html">GAMES</a>
+            <a class="navlink active" href="honors.html">HONORS</a>
+            <span class="nav-side-tag is-right">v2.0</span>
+         </nav>
+      </div>
+
+      <!-- 滿版主滾動容器 -->
+      <main class="honors-scroll-rack" id="honorsScrollRack">
+
+         <!-- 1. 滿版 3D 龍捲風轉場主軌道 (ScrollTrigger 專用行程容器) -->
+         <div class="vortex-scroll-track" id="vortexScrollTrack">
+            <section class="honors-section section-vortex" id="section-vortex">
+               <!-- 🌟 背景巨幕大字：拆解為獨立字母，實現微光流動漣漪 -->
+               <div class="honors-huge-bg-title">
+                  <div class="title-line-1">
+                     <span>S</span><span>H</span><span>A</span><span>K</span><span>Y</span>
+                  </div>
+                  <div class="title-line-2">
+                     <span>H</span><span>O</span><span>N</span><span>O</span><span>R</span><span>S</span>
+                  </div>
+               </div>
+               <div id="honors-vortex-container" class="honors-vortex-canvas-wrap"></div>
+               <div class="vortex-scroll-hint">
+                  <span>SCROLL TO DISCOVER</span>
+                  <i class="fa-solid fa-chevron-down"></i>
+               </div>
+            </section>
+         </div>
+
+         
+
+         <!-- ==========================================================================
+            第 2 區：AWARDS 經典編年史列表 (雙層向外覆蓋縮圖 + 游標高度追蹤)
+            ========================================================================== -->
+         <section class="honors-section section-awards-archive" id="awardsArchiveSection">
+         <div class="honors-archive-layout">
+            
+            <!-- 左側清單區 -->
+            <div class="archive-left-col">
+               <div class="archive-header">
+               <h2 class="archive-main-title">AWARDS</h2>
+                  <!-- AWARDS 表頭 -->
+                  <div class="archive-sub-meta">
+                     <span class="meta-num">NO.</span>
+                     <span class="meta-name">PROJECT / AWARD</span>
+                     <span class="meta-date">DATE</span>
+                     <span class="meta-link">LINK</span>
+                  </div>
+               </div>
+
+               <div class="archive-list-wrap">
+               <!-- 01: SHAKY (Portal) -->
+               <div class="archive-item" data-img="/myimg/award/wdawards_favourite_SHAKY_S.jpg">
+                  <span class="col-num">01</span>
+                  <span class="col-name">WD Awards / WD Favourite <small>— PAANZ</small></span>
+                  <span class="col-date">2026.11.21</span>
+                  <a href="https://wdawards.com/web/shaky" target="_blank" rel="noopener" class="col-arrow-btn" title="View Award">↗</a>
+               </div>
+
+               <!-- 02: SHAKY (Portal) -->
+               <div class="archive-item" data-img="/myimg/award/csswinner_SOTD_SHAKY_S.jpg">
+                  <span class="col-num">02</span>
+                  <span class="col-name">CSS Winner / Site of the Day (SOTD) <small>— PAANZ</small></span>
+                  <span class="col-date">2026.11.19</span>
+                  <a href="https://www.csswinner.com/details/shaky/19544" target="_blank" rel="noopener" class="col-arrow-btn" title="View Award">↗</a>
+               </div>
+
+               <!-- 03: SHAKY (Portal) -->
+               <div class="archive-item" data-img="/myimg/award/awwwards-nominee-SHAKY_S.jpg">
+                  <span class="col-num">03</span>
+                  <span class="col-name">Awwwards / Nominee <small>— PAANZ</small></span>
+                  <span class="col-date">2026.11.18</span>
+                  <a href="https://www.awwwards.com/sites/shaky" target="_blank" rel="noopener" class="col-arrow-btn" title="View Award">↗</a>
+               </div>
+
+               <!-- 04: SHAKY (Portal) -->
+               <div class="archive-item" data-img="/myimg/award/cssda-special-kudos-SHAKY_S.jpg">
+                  <span class="col-num">04</span>
+                  <span class="col-name">CSSDA / Special Kudos (UI · UX · INN) <small>— PAANZ</small></span>
+                  <span class="col-date">2026.11.13</span>
+                  <a href="https://cssdesignawards.com/sites/shaky/50637" target="_blank" rel="noopener" class="col-arrow-btn" title="View Award">↗</a>
+               </div>
+
+               <!-- 05: Shaky Love -->
+               <div class="archive-item" data-img="/myimg/award/wdawards_favourite_Shaky-Love_S.jpg">
+                  <span class="col-num">05</span>
+                  <span class="col-name">WD Awards / WD Favourite <small>— Paanz Love</small></span>
+                  <span class="col-date">2026.09.24</span>
+                  <a href="https://wdawards.com/web/shaky-love" target="_blank" rel="noopener" class="col-arrow-btn" title="View Award">↗</a>
+               </div>
+
+               <!-- 06: Shaky Love -->
+               <div class="archive-item" data-img="/myimg/award/csswinner_SOTD_Shaky-Love_S.jpg">
+                  <span class="col-num">06</span>
+                  <span class="col-name">CSS Winner / Site of the Day (SOTD) <small>— Paanz Love</small></span>
+                  <span class="col-date">2026.09.14</span>
+                  <a href="https://www.csswinner.com/details/shaky-love/19417" target="_blank" rel="noopener" class="col-arrow-btn" title="View Award">↗</a>
+               </div>
+
+               <!-- 07: Shaky Picks -->
+               <div class="archive-item" data-img="/myimg/award/wdawards_WOTD_Shaky-Picks_S.jpg">
+                  <span class="col-num">07</span>
+                  <span class="col-name">WD Awards / WD of the Day (WOTD) <small>— Paanz Picks</small></span>
+                  <span class="col-date">2026.09.09</span>
+                  <a href="https://wdawards.com/web/shaky-picks" target="_blank" rel="noopener" class="col-arrow-btn" title="View Award">↗</a>
+               </div>
+
+               <!-- 08: Shaky Love (CSSDA 大滿貫代表行) -->
+               <div class="archive-item" data-img="/myimg/award/cssda-special-kudos-Shaky-Love_S.jpg">
+                  <span class="col-num">08</span>
+                  <span class="col-name">CSSDA / Special Kudos (UI · UX · INN) <small>— Paanz Love</small></span>
+                  <span class="col-date">2026.09.05</span>
+                  <a href="https://www.cssdesignawards.com/sites/shaky-love/50077" target="_blank" rel="noopener" class="col-arrow-btn" title="View Award">↗</a>
+               </div>
+
+               <!-- 09: Shaky Love -->
+               <div class="archive-item" data-img="/myimg/award/awwwards-hm-Shaky-Love_S.jpg">
+                  <span class="col-num">09</span>
+                  <span class="col-name">Awwwards / Honorable Mention (HM) <small>— Paanz Love</small></span>
+                  <span class="col-date">2026.08.22</span>
+                  <a href="https://www.awwwards.com/sites/shaky-love" target="_blank" rel="noopener" class="col-arrow-btn" title="View Award">↗</a>
+               </div>
+
+               <!-- 10: Shaky Picks -->
+               <div class="archive-item" data-img="/myimg/award/csswinner_SOTD_Shaky-Picks_S.jpg">
+                  <span class="col-num">10</span>
+                  <span class="col-name">CSS Winner / Site of the Day (SOTD) <small>— Paanz Picks</small></span>
+                  <span class="col-date">2026.08.22</span>
+                  <a href="https://www.csswinner.com/details/shaky-picks/19378" target="_blank" rel="noopener" class="col-arrow-btn" title="View Award">↗</a>
+               </div>
+
+               <!-- 11: Shaky Gotcha -->
+               <div class="archive-item" data-img="/myimg/award/wdawards_WOTD_Shaky-Gotcha_S.jpg">
+                  <span class="col-num">11</span>
+                  <span class="col-name">WD Awards / WD of the Day (WOTD) <small>— Paanz Gotcha</small></span>
+                  <span class="col-date">2026.07.31</span>
+                  <a href="https://wdawards.com/web/shaky-gotcha" target="_blank" rel="noopener" class="col-arrow-btn" title="View Award">↗</a>
+               </div>
+
+               <!-- 12: Shaky Picks (CSSDA 大滿貫代表行) -->
+               <div class="archive-item" data-img="/myimg/award/cssda-special-kudos-Shaky-Picks_S.jpg">
+                  <span class="col-num">12</span>
+                  <span class="col-name">CSSDA / Special Kudos (UI · UX · INN) <small>— Paanz Picks</small></span>
+                  <span class="col-date">2026.07.24</span>
+                  <a href="https://www.cssdesignawards.com/sites/shaky-picks/49821" target="_blank" rel="noopener" class="col-arrow-btn" title="View Award">↗</a>
+               </div>
+
+               <!-- 13: Shaky Picks -->
+               <div class="archive-item" data-img="/myimg/award/awwwards-hm-Shaky-Picks_S.jpg">
+                  <span class="col-num">13</span>
+                  <span class="col-name">Awwwards / Honorable Mention (HM) <small>— Paanz Picks</small></span>
+                  <span class="col-date">2026.07.22</span>
+                  <a href="https://www.awwwards.com/sites/shaky-picks" target="_blank" rel="noopener" class="col-arrow-btn" title="View Award">↗</a>
+               </div>
+
+               <!-- 14: Shaky Picks -->
+               <div class="archive-item" data-img="/myimg/award/fwa_FOTD_Shaky-Picks_S.jpg">
+                  <span class="col-num">14</span>
+                  <span class="col-name">The FWA / FWA of the Day (FOTD) <small>— Paanz Picks</small></span>
+                  <span class="col-date">2026.07.19</span>
+                  <a href="https://legacy.thefwa.com/cases/shaky-picks" target="_blank" rel="noopener" class="col-arrow-btn" title="View Award">↗</a>
+               </div>
+
+               <!-- 15: Shaky Gotcha -->
+               <div class="archive-item" data-img="/myimg/award/csswinner_SOTD_Shaky-Gotcha_S.jpg">
+                  <span class="col-num">15</span>
+                  <span class="col-name">CSS Winner / Site of the Day (SOTD) <small>— Paanz Gotcha</small></span>
+                  <span class="col-date">2026.07.17</span>
+                  <a href="https://www.csswinner.com/details/shaky-gotcha/19309" target="_blank" rel="noopener" class="col-arrow-btn" title="View Award">↗</a>
+               </div>
+
+               <!-- 16: Shaky Gotcha -->
+               <div class="archive-item" data-img="/myimg/award/fwa_FOTD_Shaky-Gotcha_S.jpg">
+                  <span class="col-num">16</span>
+                  <span class="col-name">The FWA / FWA of the Day (FOTD) <small>— Paanz Gotcha</small></span>
+                  <span class="col-date">2026.05.31</span>
+                  <a href="https://legacy.thefwa.com/cases/shaky-gotcha" target="_blank" rel="noopener" class="col-arrow-btn" title="View Award">↗</a>
+               </div>
+
+               <!-- 17: Shaky Gotcha (CSSDA 大滿貫代表行) -->
+               <div class="archive-item" data-img="/myimg/award/cssda-special-kudos-Shaky-Gotcha_S.jpg">
+                  <span class="col-num">17</span>
+                  <span class="col-name">CSSDA / Special Kudos (UI · UX · INN) <small>— Paanz Gotcha</small></span>
+                  <span class="col-date">2026.05.31</span>
+                  <a href="https://www.cssdesignawards.com/sites/shaky-gotcha/49467" target="_blank" rel="noopener" class="col-arrow-btn" title="View Award">↗</a>
+               </div>
+
+               <!-- 18: Shaky Gotcha (純展示) -->
+               <div class="archive-item is-static" data-img="/myimg/award/astonishing_STOD-Shaky-Gotcha_S.jpg">
+                  <span class="col-num">18</span>
+                  <span class="col-name">Astonishing Awards / Site of the Day <small>— Paanz Gotcha</small></span>
+                  <span class="col-date">2026.05.31</span>
+                  <span class="col-arrow-btn is-disabled">—</span>
+               </div>
+
+               <!-- 19: Shaky Gotcha -->
+               <div class="archive-item" data-img="/myimg/award/awwwards-nominee-Shaky-Gotcha_S.jpg">
+                  <span class="col-num">19</span>
+                  <span class="col-name">Awwwards / Nominee <small>— Paanz Gotcha</small></span>
+                  <span class="col-date">2026.05.28</span>
+                  <a href="https://www.awwwards.com/sites/shaky-gotcha" target="_blank" rel="noopener" class="col-arrow-btn" title="View Award">↗</a>
+               </div>
+               </div>
+            </div>
+
+            <!-- 右側 3D 浮動展示卡與底層巨型宣言 -->
+            <div class="archive-right-col">
+               <div class="archive-bg-editorial" id="archiveEditorial">
+                  <!-- 🌟 打破單雙交替：加入連續同向但不同速、極速追逐與慢速錨定 -->
+                  <div class="editorial-line" data-speed="2.4">24+ GLOBAL</div>
+                  <div class="editorial-line" data-speed="1.2">HONORS &</div>
+                  <div class="editorial-line" data-speed="-1.8">RECOGNITIONS</div>
+                  <div class="editorial-line highlight" data-speed="-2.8">PAANZ UNIVERSE</div>
+                  <div class="editorial-line" data-speed="0.8">DIGITAL VAULT</div>
+                  <div class="editorial-line" data-speed="-1.4">WEBGL CRAFT</div>
+                  <div class="editorial-line highlight" data-speed="2.6">PURE EXPLORATION</div>
+                  <div class="editorial-line" data-speed="-0.9">INTERACTIVE ART</div>
+                  <div class="editorial-line slogan" data-speed="1.6">PAANZ SHAKING, HAVE IT NOW!</div>
+               </div>
+
+               <!-- 浮動卡片 -->
+               <div class="archive-floating-card" id="archiveCard">
+                  <div class="card-inner-stage">
+                     <img src="" class="stage-layer" id="layerA" alt="" />
+                     <img src="" class="stage-layer" id="layerB" alt="" />
+                  </div>
+               </div>
+            </div>
+
+      </div>
+      </section>
+
+<!-- ==========================================================================
+         第二區與第三區交界：三排跑馬燈（Shaky 小人 + /// 雙斜線 + 〰 震盪波紋）
+         ========================================================================== -->
+      <div class="honors-marquee-wall" id="marqueeWall" aria-hidden="true">
+         <!-- 第 1 排：向左 -->
+         <div class="marquee-row" data-direction="-1">
+            <div class="marquee-track">
+                  <div class="marquee-text-group">
+                     <span>LINKEDIN</span>
+                     <img src="/myimg/award/arrow2-2.gif" class="marquee-gif-icon" alt="Paanz">
+                     <span>YOUTUBE</span>
+                     <span class="icon-sym sym-slash">///</span>
+                     <span>X • TWITTER</span>
+                     <img src="/myimg/award/arrow2-2.gif" class="marquee-gif-icon" alt="Paanz">
+                     <span>LINE STICKERS</span>
+                     <span class="icon-sym sym-wave">〰</span>
+                  </div>
+                  <div class="marquee-text-group">
+                     <span>LINKEDIN</span>
+                     <img src="/myimg/award/arrow2-2.gif" class="marquee-gif-icon" alt="Paanz">
+                     <span>YOUTUBE</span>
+                     <span class="icon-sym sym-slash">///</span>
+                     <span>X • TWITTER</span>
+                     <img src="/myimg/award/arrow2-2.gif" class="marquee-gif-icon" alt="Paanz">
+                     <span>LINE STICKERS</span>
+                     <span class="icon-sym sym-wave">〰</span>
+                  </div>
+                  <div class="marquee-text-group">
+                     <span>LINKEDIN</span>
+                     <img src="/myimg/award/arrow2-2.gif" class="marquee-gif-icon" alt="Paanz">
+                     <span>YOUTUBE</span>
+                     <span class="icon-sym sym-slash">///</span>
+                     <span>X • TWITTER</span>
+                     <img src="/myimg/award/arrow2-2.gif" class="marquee-gif-icon" alt="Paanz">
+                     <span>LINE STICKERS</span>
+                     <span class="icon-sym sym-wave">〰</span>
+                  </div>
+                  <div class="marquee-text-group">
+                     <span>LINKEDIN</span>
+                     <img src="/myimg/award/arrow2-2.gif" class="marquee-gif-icon" alt="Paanz">
+                     <span>YOUTUBE</span>
+                     <span class="icon-sym sym-slash">///</span>
+                     <span>X • TWITTER</span>
+                     <img src="/myimg/award/arrow2-2.gif" class="marquee-gif-icon" alt="Paanz">
+                     <span>LINE STICKERS</span>
+                     <span class="icon-sym sym-wave">〰</span>
+                  </div>
+            </div>
+         </div>
+
+         <!-- 第 2 排：向右 -->
+         <div class="marquee-row row-mid" data-direction="1">
+            <div class="marquee-track">
+                  <div class="marquee-text-group">
+                     <span>X • TWITTER</span>
+                     <span class="icon-sym sym-wave">〰</span>
+                     <span>LINKEDIN</span>
+                     <img src="/myimg/award/arrow2-2.gif" class="marquee-gif-icon" alt="Paanz">
+                     <span>LINE STICKERS</span>
+                     <span class="icon-sym sym-slash">///</span>
+                     <span>YOUTUBE</span>
+                     <img src="/myimg/award/arrow2-2.gif" class="marquee-gif-icon" alt="Paanz">
+                  </div>
+                  <div class="marquee-text-group">
+                     <span>X • TWITTER</span>
+                     <span class="icon-sym sym-wave">〰</span>
+                     <span>LINKEDIN</span>
+                     <img src="/myimg/award/arrow2-2.gif" class="marquee-gif-icon" alt="Paanz">
+                     <span>LINE STICKERS</span>
+                     <span class="icon-sym sym-slash">///</span>
+                     <span>YOUTUBE</span>
+                     <img src="/myimg/award/arrow2-2.gif" class="marquee-gif-icon" alt="Paanz">
+                  </div>
+                  <div class="marquee-text-group">
+                     <span>X • TWITTER</span>
+                     <span class="icon-sym sym-wave">〰</span>
+                     <span>LINKEDIN</span>
+                     <img src="/myimg/award/arrow2-2.gif" class="marquee-gif-icon" alt="Paanz">
+                     <span>LINE STICKERS</span>
+                     <span class="icon-sym sym-slash">///</span>
+                     <span>YOUTUBE</span>
+                     <img src="/myimg/award/arrow2-2.gif" class="marquee-gif-icon" alt="Paanz">
+                  </div>
+                  <div class="marquee-text-group">
+                     <span>X • TWITTER</span>
+                     <span class="icon-sym sym-wave">〰</span>
+                     <span>LINKEDIN</span>
+                     <img src="/myimg/award/arrow2-2.gif" class="marquee-gif-icon" alt="Paanz">
+                     <span>LINE STICKERS</span>
+                     <span class="icon-sym sym-slash">///</span>
+                     <span>YOUTUBE</span>
+                     <img src="/myimg/award/arrow2-2.gif" class="marquee-gif-icon" alt="Paanz">
+                  </div>
+            </div>
+         </div>
+
+         <!-- 第 3 排：向左 -->
+         <div class="marquee-row" data-direction="-1">
+            <div class="marquee-track">
+                  <div class="marquee-text-group">
+                     <span>LINE STICKERS</span>
+                     <img src="/myimg/award/arrow2-2.gif" class="marquee-gif-icon" alt="Paanz">
+                     <span>X • TWITTER</span>
+                     <span class="icon-sym sym-slash">///</span>
+                     <span>LINKEDIN</span>
+                     <img src="/myimg/award/arrow2-2.gif" class="marquee-gif-icon" alt="Paanz">
+                     <span>YOUTUBE</span>
+                     <span class="icon-sym sym-wave">〰</span>
+                  </div>
+                  <div class="marquee-text-group">
+                     <span>LINE STICKERS</span>
+                     <img src="/myimg/award/arrow2-2.gif" class="marquee-gif-icon" alt="Paanz">
+                     <span>X • TWITTER</span>
+                     <span class="icon-sym sym-slash">///</span>
+                     <span>LINKEDIN</span>
+                     <img src="/myimg/award/arrow2-2.gif" class="marquee-gif-icon" alt="Paanz">
+                     <span>YOUTUBE</span>
+                     <span class="icon-sym sym-wave">〰</span>
+                  </div>
+                  <div class="marquee-text-group">
+                     <span>LINE STICKERS</span>
+                     <img src="/myimg/award/arrow2-2.gif" class="marquee-gif-icon" alt="Paanz">
+                     <span>X • TWITTER</span>
+                     <span class="icon-sym sym-slash">///</span>
+                     <span>LINKEDIN</span>
+                     <img src="/myimg/award/arrow2-2.gif" class="marquee-gif-icon" alt="Paanz">
+                     <span>YOUTUBE</span>
+                     <span class="icon-sym sym-wave">〰</span>
+                  </div>
+                  <div class="marquee-text-group">
+                     <span>LINE STICKERS</span>
+                     <img src="/myimg/award/arrow2-2.gif" class="marquee-gif-icon" alt="Paanz">
+                     <span>X • TWITTER</span>
+                     <span class="icon-sym sym-slash">///</span>
+                     <span>LINKEDIN</span>
+                     <img src="/myimg/award/arrow2-2.gif" class="marquee-gif-icon" alt="Paanz">
+                     <span>YOUTUBE</span>
+                     <span class="icon-sym sym-wave">〰</span>
+                  </div>
+            </div>
+         </div>
+      </div>
+
+      <!-- ==========================================================================
+         第 3 區：FEATURED & PRESS (左右鏡像排版)
+         ========================================================================== -->
+      <section id="pressSection" class="section-honors-press">
+         <div class="press-ambient-glow"></div>
+
+         <div class="honors-press-layout">
+            <!-- 🌟 左側欄 (44%)：巨型錯位大字 + 獨立浮空預覽卡片 -->
+            <div class="press-left-col">
+                  <!-- 🌟 換掉 GLOBAL 與重複字，專注在「聚光燈 / 官方特輯」氣場 -->
+                  <div class="press-bg-editorial">
+                     <span class="press-editorial-line" data-speed="0.8">SPOTLIGHT</span>
+                     <span class="press-editorial-line" data-speed="1.3">COVERAGE</span>
+                     <span class="press-editorial-line" data-speed="0.9">FEATURED</span>
+                     <span class="press-editorial-line" data-speed="1.2">CURATED ARCHIVE</span>
+                     <span class="press-editorial-line" data-speed="1.0">CREATIVE PICKS</span>
+                     <span class="press-editorial-line" data-speed="0.7">CREATIVE DISCOVERY</span>
+                  </div>
+                  <!-- 第 3 區獨立 A/B 輪替浮動卡片 -->
+                  <div class="press-floating-card" id="pressCard">
+                     <div class="card-inner-stage">
+                        <img id="pressLayerA" class="stage-layer" src="" alt="Press Preview A">
+                        <img id="pressLayerB" class="stage-layer" src="" alt="Press Preview B">
+                     </div>
+                  </div>
+            </div>
+
+            <!-- 🌟 右側欄 (52%)：標題 + 6 筆媒體報導列表 -->
+            <div class="press-right-col">
+                  <!-- 標題與分類標籤 -->
+                  <div class="press-header">
+                     <h2 class="press-main-title">FEATURED & PRESS</h2>
+                     <!-- FEATURED & PRESS 表頭 -->
+                     <div class="press-sub-meta">
+                        <span class="meta-num">NO.</span>
+                        <span class="meta-name">PROJECT / MEDIA</span>
+                        <span class="meta-date">DATE</span>
+                        <span class="meta-link">LINK</span>
+                     </div>
+                  </div>
+
+                  <!-- 11 筆精選報導清單 -->
+                  <div class="press-list-wrap">
+                  <!-- 01 -->
+                  <div class="press-item" data-img="/myimg/award/Three.js Resources_Showcase_SHAKY.jpg">
+                     <span class="col-num">01</span>
+                     <span class="col-name">PAANZ <small>— Three.js Resources Showcase</small></span>
+                     <span class="col-date">2026.10</span>
+                     <a href="https://threejsresources.com/tool/shaky" target="_blank" rel="noopener noreferrer" class="col-arrow-btn" aria-label="Open Link">↗</a>
+                  </div>
+
+                  <!-- 02 -->
+                  <div class="press-item" data-img="/myimg/award/Three.js Resources_Showcase_Shaky-Love.jpg">
+                     <span class="col-num">02</span>
+                     <span class="col-name">Paanz Love <small>— Three.js Resources Showcase</small></span>
+                     <span class="col-date">2026.09</span>
+                     <a href="https://threejsresources.com/showcase/shaky-love" target="_blank" rel="noopener noreferrer" class="col-arrow-btn" aria-label="Open Link">↗</a>
+                  </div>
+
+                  <!-- 03 -->
+                  <div class="press-item" data-img="/myimg/award/mycodelesswebsite_Shaky-Love.jpg">
+                     <span class="col-num">03</span>
+                     <span class="col-name">Paanz Love <small>— My Codeless Website (Best Animated Websites 2026)</small></span>
+                     <span class="col-date">2026.09</span>
+                     <a href="https://mycodelesswebsite.com/animated-websites/#:~:text=22.%20Shaky%20Love" target="_blank" rel="noopener noreferrer" class="col-arrow-btn" aria-label="Open Link">↗</a>
+                  </div>
+
+                  <!-- 04 -->
+                  <div class="press-item" data-img="/myimg/award/TheFWA_Wire_Shaky.png">
+                     <span class="col-num">04</span>
+                     <span class="col-name">Paanz Universe <small>— FWA Wire</small></span>
+                     <span class="col-date">2026.08</span>
+                     <a href="https://thefwa.net/" target="_blank" rel="noopener noreferrer" class="col-arrow-btn" aria-label="Open Link">↗</a>
+                  </div>
+
+                  <!-- 05 -->
+                  <div class="press-item" data-img="/myimg/award/Muzli_Nominated_Shaky-Gotcha.jpg">
+                     <span class="col-num">05</span>
+                     <span class="col-name">Paanz Gotcha <small>— Muzli Picks Nominee</small></span>
+                     <span class="col-date">2026.08</span>
+                     <a href="https://me.muz.li/shaky/shaky-gotcha-cosmic-strike-gacha-frenzy-meta-shaky-2" target="_blank" rel="noopener noreferrer" class="col-arrow-btn" aria-label="Open Link">↗</a>
+                  </div>
+
+                  <!-- 06 -->
+                  <div class="press-item" data-img="/myimg/award/Webdesignclip_Shaky-Picks.jpg">
+                     <span class="col-num">06</span>
+                     <span class="col-name">Paanz Picks <small>— Webdesignclip Showcase</small></span>
+                     <span class="col-date">2026.07</span>
+                     <a href="https://world.webdesignclip.com/shaky-picks/" target="_blank" rel="noopener noreferrer" class="col-arrow-btn" aria-label="Open Link">↗</a>
+                  </div>
+
+                  <!-- 07 -->
+                  <div class="press-item" data-img="/myimg/award/graphicdesignjunction_Shaky-Picks.jpg">
+                     <span class="col-num">07</span>
+                     <span class="col-name">Paanz Picks <small>— Graphic Design Junction (Award-Winning Websites 2026)</small></span>
+                     <span class="col-date">2026.07</span>
+                     <a href="https://graphicdesignjunction.com/2026/07/award-winning-websites-2026/#:~:text=Shaky%20Picks" target="_blank" rel="noopener noreferrer" class="col-arrow-btn" aria-label="Open Link">↗</a>
+                  </div>
+
+                  <!-- 08 -->
+                  <div class="press-item" data-img="/myimg/award/Peekpaper_Feature Article_Shaky-Picks.jpg">
+                     <span class="col-num">08</span>
+                     <span class="col-name">Paanz Picks <small>— Peekpaper Feature Article</small></span>
+                     <span class="col-date">2026.07</span>
+                     <a href="https://peekpaper.com/2026/07/05/shaky-picks" target="_blank" rel="noopener noreferrer" class="col-arrow-btn" aria-label="Open Link">↗</a>
+                  </div>
+
+                  <!-- 09 -->
+                  <div class="press-item" data-img="/myimg/award/cocotano_Shaky-Picks.jpg">
+                     <span class="col-num">09</span>
+                     <span class="col-name">Paanz Picks <small>— cocotano! Web Design Gallery</small></span>
+                     <span class="col-date">2026.07</span>
+                     <a href="https://cocotano.com/product/index/myshaky-com-19185" target="_blank" rel="noopener noreferrer" class="col-arrow-btn" aria-label="Open Link">↗</a>
+                  </div>
+
+                  <!-- 10 -->
+                  <div class="press-item" data-img="/myimg/award/GSAP_Showcase_Shaky-Gotcha.jpg">
+                     <span class="col-num">10</span>
+                     <span class="col-name">Paanz Gotcha <small>— GSAP Site of the Day</small></span>
+                     <span class="col-date">2026.07</span>
+                     <a href="https://gsap.com/showcase/?tags=Site+of+the+Day%2CText+Animation%2CThree.js%2CScroll+Animation%2CWeb+GL#:~:text=Shaky%20Gotcha" target="_blank" rel="noopener noreferrer" class="col-arrow-btn" aria-label="Open Link">↗</a>
+                  </div>
+
+                  <!-- 11 -->
+                  <div class="press-item" data-img="/myimg/award/Three.js Resources_Showcase_Shaky-Gotcha.jpg">
+                     <span class="col-num">11</span>
+                     <span class="col-name">Paanz Gotcha <small>— Three.js Resources Showcase</small></span>
+                     <span class="col-date">2026.07</span>
+                     <a href="https://threejsresources.com/tool/shaky-gotcha?ref=badge" target="_blank" rel="noopener noreferrer" class="col-arrow-btn" aria-label="Open Link">↗</a>
+                  </div>
+
+                  <!-- 12 -->
+                  <div class="press-item" data-img="/myimg/award/Webcurios_Feature_Shaky.jpg">
+                     <span class="col-num">12</span>
+                     <span class="col-name">Paanz Universe (Hub) <small>— Web Curios Feature Review</small></span>
+                     <span class="col-date">2026.07</span>
+                     <a href="https://webcurios.co.uk/webcurios-31-07-26/#:~:text=My%20Shaky,AT%20ALL" target="_blank" rel="noopener noreferrer" class="col-arrow-btn" aria-label="Open Link">↗</a>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </section>
+
+
+      <!-- ==========================================================================
+         第四區：大事記（碰撞換字標題 + 滿版淡藍底色海報 + 16筆完整歷史里程碑）
+         ========================================================================== -->
+      <section class="section-chronicle" id="sectionChronicle">
+      <!-- 碰撞換字大標題（右上大小雙星 + 左下角星） -->
+         <div class="chronicle-header-wrap">
+            <div class="bounce-title-box" id="bounceTitleBox">
+               <!-- 左下點綴星 -->
+               <span class="title-sparkle sparkle-bl">✦</span>
+               
+               <!-- 主文字 -->
+               <span class="bounce-word" id="bounceWord">PAANZVERSE</span>
+               
+               <!-- 右上主星（鏤空線條） -->
+               <span class="title-sparkle sparkle-tr">✧</span>
+
+               <!-- 🌟 右上附屬小星（實心小顆，位於主星右下方） -->
+               <span class="title-sparkle sparkle-tr-sub">✦</span>
+            </div>
+         </div>
+
+      <!-- 滿版淡藍色海報展覽台 -->
+      <div class="chronicle-poster-stage">
+         <div class="chronicle-timeline-list">
+
+            <!-- 🌟 01: 2026.10 Portal Evolution (最新 2.0 生態系里程碑) -->
+            <div class="chronicle-item color-neon-cyan">
+               <div class="chronicle-title-wrap">
+                  <h2 class="chronicle-game-name">PORTAL v2.0</h2>
+                  <a href="https://myshaky.com/" target="_blank" rel="noopener noreferrer" class="chronicle-date-link">
+                     10, 2026 // THE COMPLETE 2.0 ECOSYSTEM
+                  </a>
+               </div>
+               <div class="chronicle-hover-card">
+                  <img src="/myimg/1778.gif" alt="Portal Evolution">
+               </div>
+            </div>
+
+            <!-- 02: 2026.07 Shaky Love -->
+            <div class="chronicle-item color-neon-pink">
+            <div class="chronicle-title-wrap">
+               <h2 class="chronicle-game-name">PAANZ LOVE</h2>
+               <a href="https://myshaky.com/love" target="_blank" rel="noopener noreferrer" class="chronicle-date-link">
+                  07, 2026 // WEB3D EXPERIENCE // MULTI-AWARD WINNER
+               </a>
+            </div>
+            <div class="chronicle-hover-card">
+               <img src="/myimg/Shakylove.jpg" alt="Paanz Love">
+            </div>
+            </div>
+
+            <!-- 03: 2026.05 Paanz universe -->
+            <div class="chronicle-item color-neon-yellow">
+            <div class="chronicle-title-wrap">
+               <h2 class="chronicle-game-name">PAANZ UNIVERSE</h2>
+               <a href="https://myshaky.com/universe" target="_blank" rel="noopener noreferrer" class="chronicle-date-link">
+                  05, 2026 // OFFICIAL PORTAL ARCHIVE
+               </a>
+            </div>
+            <div class="chronicle-hover-card">
+               <img src="/myimg/ShakyUniverse.jpg" alt="Paanz Universe">
+            </div>
+            </div>
+
+            <!-- 04: 2026.03 Shaky Gotcha -->
+            <div class="chronicle-item color-neon-cyan">
+            <div class="chronicle-title-wrap">
+               <h2 class="chronicle-game-name">PAANZ GOTCHA</h2>
+               <a href="https://myshaky.com/gotcha" target="_blank" rel="noopener noreferrer" class="chronicle-date-link">
+                  03, 2026 // WEB3D GAME // FWA FOTD &amp; MULTI-AWARDS
+               </a>
+            </div>
+            <div class="chronicle-hover-card">
+               <img src="/myimg/Shakygotcha.jpg" alt="Paanz Gotcha">
+            </div>
+            </div>
+
+            <!-- 05: 2026.03 Shaky Picks -->
+            <div class="chronicle-item color-neon-mint">
+            <div class="chronicle-title-wrap">
+               <h2 class="chronicle-game-name">PAANZ PICKS</h2>
+               <a href="https://myshaky.com/picks" target="_blank" rel="noopener noreferrer" class="chronicle-date-link">
+                  03, 2026 // WEB3D CARD PICKER // FWA FOTD &amp; MULTI-AWARDS
+               </a>
+            </div>
+            <div class="chronicle-hover-card">
+               <img src="/myimg/Shakypicks.jpg" alt="Paanz Picks">
+            </div>
+            </div>
+
+            <!-- 06: 2026.01 Shaky Wiggle -->
+            <div class="chronicle-item color-neon-orange">
+            <div class="chronicle-title-wrap">
+               <h2 class="chronicle-game-name">PAANZ WIGGLE</h2>
+               <a href="https://myshaky.com/wiggle" target="_blank" rel="noopener noreferrer" class="chronicle-date-link">
+                  01, 2026 // INTERACTIVE MOTION EXPERIMENT
+               </a>
+            </div>
+            <div class="chronicle-hover-card">
+               <img src="/myimg/Shakywiggle.jpg" alt="Paanz Wiggle">
+            </div>
+            </div>
+
+            <!-- 07: 2025.09 Shaky Wheel -->
+            <div class="chronicle-item color-neon-purple">
+            <div class="chronicle-title-wrap">
+               <h2 class="chronicle-game-name">PAANZ WHEEL</h2>
+               <a href="https://myshaky.com/wheel" target="_blank" rel="noopener noreferrer" class="chronicle-date-link">
+                  09, 2025 // EXPERIMENTAL WEB GAME
+               </a>
+            </div>
+            <div class="chronicle-hover-card">
+               <img src="/myimg/Shakywheel.jpg" alt="Paanz Wheel">
+            </div>
+            </div>
+
+            <!-- 08: 2024.07 LINE Stickers -->
+            <div class="chronicle-item color-neon-green">
+            <div class="chronicle-title-wrap">
+               <h2 class="chronicle-game-name">LINE STICKERS</h2>
+               <a href="https://store.line.me/stickershop/author/4824220/zh-Hant" target="_blank" rel="noopener noreferrer" class="chronicle-date-link">
+                  07, 2024 // OFFICIAL CHARACTER STICKER PACK
+               </a>
+            </div>
+            <div class="chronicle-hover-card card-icon-badge badge-line">
+               <svg viewBox="0 0 24 24" width="70" height="70" fill="#ffffff">
+                  <path d="M24 10.3c0-4.6-4.9-8.3-11-8.3C6.9 2 2 5.7 2 10.3c0 4.1 3.9 7.6 9.3 8.2.4.1.9.3 1 .6.1.4.1 1 0 1.5-.1.5-.4 1.8-.4 2 0 .4.2.7.6.5.4-.2 4.6-2.8 6.4-4.8 3.1-2.1 5.1-4.8 5.1-8zM7.5 12.5H5.8c-.3 0-.5-.2-.5-.5V8.6c0-.3.2-.5.5-.5h.6c.3 0 .5.2.5.5v2.8h.6c.3 0 .5.2.5.5v.1c0 .3-.2.5-.5.5zm2.7-.5c0 .3-.2.5-.5.5h-.6c-.3 0-.5-.2-.5-.5V8.6c0-.3.2-.5.5-.5h.6c.3 0 .5.2.5.5v3.4zm4.4 0c0 .3-.2.5-.5.5h-.6c-.2 0-.3-.1-.4-.2l-1.9-2.6v2.3c0 .3-.2.5-.5.5h-.6c-.3 0-.5-.2-.5-.5V8.6c0-.3.2-.5.5-.5h.6c.2 0 .3.1.4.2l1.9 2.6V8.6c0-.3.2-.5.5-.5h.6c.3 0 .5.2.5.5v3.4zm3.9-2.4c0 .3-.2.5-.5.5h-1.6v.9h1.6c.3 0 .5.2.5.5v.1c0 .3-.2.5-.5.5h-2.7c-.3 0-.5-.2-.5-.5V8.6c0-.3.2-.5.5-.5h2.7c.3 0 .5.2.5.5v.1c0 .3-.2.5-.5.5h-1.6v.9h1.6c.3 0 .5.2.5.5v.1z"/>
+               </svg>
+            </div>
+            </div>
+
+            <!-- 09: 2024.06 Shaky Challenge -->
+            <div class="chronicle-item color-neon-cyan">
+            <div class="chronicle-title-wrap">
+               <h2 class="chronicle-game-name">PAANZ CHALLENGE</h2>
+               <a href="https://myshaky.com/challenge" target="_blank" rel="noopener noreferrer" class="chronicle-date-link">
+                  06, 2024 // ARCADE ACTION MINI-GAME
+               </a>
+            </div>
+            <div class="chronicle-hover-card">
+               <img src="/myimg/Shakychallenge.jpg" alt="Paanz Challenge">
+            </div>
+            </div>
+
+            <!-- 10: 2024.06 Shaky Puzzle -->
+            <div class="chronicle-item color-neon-pink">
+            <div class="chronicle-title-wrap">
+               <h2 class="chronicle-game-name">PAANZ PUZZLE</h2>
+               <a href="https://myshaky.com/puzzle" target="_blank" rel="noopener noreferrer" class="chronicle-date-link">
+                  06, 2024 // BRAIN TEASER WEB ADVENTURE
+               </a>
+            </div>
+            <div class="chronicle-hover-card">
+               <img src="/myimg/Shakypuzzle.jpg" alt="Paanz Puzzle">
+            </div>
+            </div>
+
+            <!-- 11: 2024.06 Shaky Rocket -->
+            <div class="chronicle-item color-neon-yellow">
+            <div class="chronicle-title-wrap">
+               <h2 class="chronicle-game-name">PAANZ ROCKET</h2>
+               <a href="https://myshaky.com/rocket" target="_blank" rel="noopener noreferrer" class="chronicle-date-link">
+                  06, 2024 // PHYSICS LAUNCH EXPERIMENT
+               </a>
+            </div>
+            <div class="chronicle-hover-card">
+               <img src="/myimg/Shakyrocket.jpg" alt="Paanz Rocket">
+            </div>
+            </div>
+
+            <!-- 12: 2024.06 Shaky Memory -->
+            <div class="chronicle-item color-neon-purple">
+            <div class="chronicle-title-wrap">
+               <h2 class="chronicle-game-name">PAANZ MEMORY</h2>
+               <a href="https://myshaky.com/memory" target="_blank" rel="noopener noreferrer" class="chronicle-date-link">
+                  06, 2024 // PATTERN MATCHING LAB
+               </a>
+            </div>
+            <div class="chronicle-hover-card">
+               <img src="/myimg/Shakymemory.jpg" alt="Paanz Memory">
+            </div>
+            </div>
+
+            <!-- 13: 2024.05 Paanz Shaking -->
+            <div class="chronicle-item color-neon-mint">
+            <div class="chronicle-title-wrap">
+               <h2 class="chronicle-game-name">PAANZ SHAKING</h2>
+               <a href="https://myshaky.com/whack-a-mole" target="_blank" rel="noopener noreferrer" class="chronicle-date-link">
+                  05, 2024 // FIRST EXPERIMENTAL PROTOTYPE
+               </a>
+            </div>
+            <div class="chronicle-hover-card">
+               <img src="/myimg/Shakyshaking.jpg" alt="Paanz Shaking">
+            </div>
+            </div>
+
+            <!-- 14: 2022.06 YouTube -->
+            <div class="chronicle-item color-neon-orange">
+            <div class="chronicle-title-wrap">
+               <h2 class="chronicle-game-name">YOUTUBE</h2>
+               <a href="https://www.youtube.com/channel/UCypYoFgMDUvIe3kzvU7If-w/shorts" target="_blank" rel="noopener noreferrer" class="chronicle-date-link">
+                  06, 2022 // SOCIAL COMMUNITY
+               </a>
+            </div>
+            <div class="chronicle-hover-card card-icon-badge badge-yt">
+               <svg viewBox="0 0 24 24" width="70" height="70" fill="#ffffff">
+                  <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+               </svg>
+            </div>
+            </div>
+
+            <!-- 15: 2022.04 X (Twitter) -->
+            <div class="chronicle-item color-neon-purple">
+            <div class="chronicle-title-wrap">
+               <h2 class="chronicle-game-name">X • TWITTER</h2>
+               <a href="https://x.com/metashaky" target="_blank" rel="noopener noreferrer" class="chronicle-date-link">
+                  04, 2022 // SOCIAL COMMUNITY
+               </a>
+            </div>
+            <div class="chronicle-hover-card card-icon-badge badge-x">
+               <svg viewBox="0 0 24 24" width="60" height="60" fill="#ffffff">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+               </svg>
+            </div>
+            </div>
+
+            <!-- 16: 2022.03 Website Genesis -->
+            <div class="chronicle-item color-neon-green">
+            <div class="chronicle-title-wrap">
+               <h2 class="chronicle-game-name">WEBSITE GENESIS</h2>
+               <a href="https://myshaky.com/" target="_blank" rel="noopener noreferrer" class="chronicle-date-link">
+                  03, 2022 // THE VERY FIRST SEED OF PAANZ
+               </a>
+            </div>
+            <div class="chronicle-hover-card">
+               <img src="/myimg/1778.gif" alt="Website Genesis">
+            </div>
+            </div>
+
+         </div>
+      </div>
+      </section>
+
+         <!-- 底部全域 Footer (由 footer.js 統一生成) -->
+         <footer class="site-footer"></footer>
+      </main>
+
+      <!-- 動畫函式庫 -->
+      <script src="vendor/gsap/gsap.min.js"></script>
+      <script src="vendor/gsap/ScrollTrigger.min.js"></script>
+
+      <!-- WebGL 核心 (Three.js) -->
+      <script src="vendor/three/three.r128.min.js"></script>
+
+      <!-- 全域共用邏輯 -->
+      <script type="text/javascript" src="js/menu.js"></script>
+      <script type="text/javascript" src="js/legal-modal.js"></script>
+      <script type="text/javascript" src="js/award-modal.js"></script>
+      <script type="text/javascript" src="js/footer-portal.js"></script>
+
+      <!-- HONORS 專屬獨立腳本 -->
+      <script type="text/javascript" src="js/honors-3d.js"></script>
+
+   <div id="paanz-disclaimer" role="note" style="position:fixed;left:10px;bottom:10px;z-index:2147483000;pointer-events:none;background:rgba(20,12,40,.82);color:#fff;font:600 11px/1.3 Comfortaa,Arial,sans-serif;padding:6px 10px;border-radius:999px;letter-spacing:.2px;box-shadow:0 4px 14px rgba(0,0,0,.25)">PAANZ STYLE · fan-made clone, bukan situs resmi myshaky.com</div>
+</body>
+</html>
