@@ -11,7 +11,6 @@
         link.as = 'document';
         link.href = href;
         document.head.appendChild(link);
-        try { fetch(href, { cache: 'force-cache', credentials: 'same-origin' }).catch(() => {}); } catch (e) {}
     }
 
     function internalUrl(a) {
@@ -35,20 +34,4 @@
     document.addEventListener('pointerover', warmFromEvent, { passive: true });
     document.addEventListener('pointerdown', warmFromEvent, { passive: true });
     document.addEventListener('touchstart', warmFromEvent, { passive: true });
-
-    document.addEventListener('click', (e) => {
-        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-        const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
-        const u = internalUrl(a);
-        if (!u) return;
-        const bodyBg = getComputedStyle(document.body).backgroundColor;
-        if (bodyBg && bodyBg !== 'rgba(0, 0, 0, 0)' && bodyBg !== 'transparent') {
-            document.documentElement.style.backgroundColor = bodyBg;
-        }
-        document.documentElement.classList.add('paanz-leaving');
-    }, true);
-
-    window.addEventListener('pageshow', () => {
-        document.documentElement.classList.remove('paanz-leaving');
-    });
 })();

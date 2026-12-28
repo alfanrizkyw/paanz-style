@@ -60,10 +60,11 @@
       <script type="speculationrules">
       {
         "prefetch": [
-          { "source": "list", "urls": ["/", "/games", "/honors", "/roadmap"], "eagerness": "immediate" },
+          { "source": "list", "urls": ["/", "/games", "/honors", "/roadmap", "/index.html", "/games.html", "/honors.html", "/roadmap.html"], "eagerness": "immediate" },
           { "source": "document", "where": { "href_matches": "/*" }, "eagerness": "moderate" }
         ],
         "prerender": [
+          { "source": "list", "urls": ["/", "/games", "/honors", "/roadmap", "/index.html", "/games.html", "/honors.html", "/roadmap.html"], "eagerness": "immediate" },
           { "source": "document", "where": { "href_matches": "/*" }, "eagerness": "moderate" }
         ]
       }
