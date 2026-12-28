@@ -105,18 +105,16 @@ function applyReflectAndScale(charEl, progress) {
     }
 
     const winW = window.innerWidth;
-    let offset = "0px";
-    let transPercent = "76%";
-    let baseAlpha = 0.22;
+    // sprite punya ruang kosong ~7% di bawah kaki (konten berakhir di 420/450); tempelkan cermin ke kaki
+    let offset = "-37px";
+    let baseAlpha = 0.24;
 
     if (winW <= 480) {
-        offset = "-140px";
-        transPercent = "68%";
-        baseAlpha = 0.25;
+        offset = "-20px";
+        baseAlpha = 0.26;
     } else if (winW <= 768) {
-        offset = "-35px";
-        transPercent = "76%";
-        baseAlpha = 0.25;
+        offset = "-33px";
+        baseAlpha = 0.26;
     }
 
     const linearRatio = Math.max(0, 1 - (progress / FADE_END));
@@ -126,7 +124,10 @@ function applyReflectAndScale(charEl, progress) {
     if (currentAlpha <= 0.008) {
         charEl.style.removeProperty('-webkit-box-reflect');
     } else {
-        const reflectCSS = `below ${offset} linear-gradient(transparent ${transPercent}, rgba(255, 255, 255, ${currentAlpha.toFixed(4)}) 95%, transparent 98%)`;
+        // memudar menjauh dari kaki (bukan sebaliknya) supaya bayangan menyatu tepat di kaki
+        const a1 = currentAlpha.toFixed(4);
+        const a2 = (currentAlpha * 0.55).toFixed(4);
+        const reflectCSS = `below ${offset} linear-gradient(rgba(255,255,255,${a1}) 0%, rgba(255,255,255,${a2}) 26%, transparent 60%)`;
         charEl.style.setProperty('-webkit-box-reflect', reflectCSS);
     }
 }
