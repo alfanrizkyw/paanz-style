@@ -172,6 +172,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     setInterval(() => {
         if (window.isShakyTurning || !charImg) return;
+        if (window.buttPose) {
+            const want = `myimg/about/base-shaky-${currentActiveId}-${window.buttPose}.png`;
+            if (!charImg.src.endsWith(want)) charImg.src = want;
+            return;
+        }
         step = (step + 1) % frameNames.length;
         charImg.src = `myimg/about/base-shaky-${currentActiveId}-${frameNames[step]}.png`;
     }, 120);
