@@ -878,12 +878,7 @@ h1, h2, h3, h4, p, li, .title-main, .manifesto-slogan, .stagger-head, .archive-m
 }
 
 
-/* PAANZ semi-pixel: sudut bertingkat + bayangan keras + tekstur grid halus, teks tetap tajam */
-body::after {
-  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 1;
-  background-image: repeating-conic-gradient(rgba(255,255,255,0.032) 0% 25%, transparent 0% 50%);
-  background-size: 8px 8px;
-}
+/* PAANZ semi-pixel UI: sudut kotak + bayangan keras, gambar & warna tetap bersih */
 :root {
   --px-cut: polygon(6px 0, calc(100% - 6px) 0, calc(100% - 6px) 3px, calc(100% - 3px) 3px, calc(100% - 3px) 6px, 100% 6px, 100% calc(100% - 6px), calc(100% - 3px) calc(100% - 6px), calc(100% - 3px) calc(100% - 3px), calc(100% - 6px) calc(100% - 3px), calc(100% - 6px) 100%, 6px 100%, 6px calc(100% - 3px), 3px calc(100% - 3px), 3px calc(100% - 6px), 0 calc(100% - 6px), 0 6px, 3px 6px, 3px 3px, 6px 3px);
 }
@@ -899,8 +894,6 @@ button:hover, .btn:hover, .navlink:hover, .social-pill:hover, .card:hover, .game
   box-shadow: 6px 6px 0 rgba(8, 6, 20, 0.6) !important;
 }
 button:active, .btn:active, .navlink:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 rgba(8, 6, 20, 0.55) !important; }
-img { image-rendering: pixelated; }
-.recshaky img, .game-card img, .archive-item img, .honors-card img, .toy-card img { border-radius: 0 !important; box-shadow: 4px 4px 0 rgba(8, 6, 20, 0.5) !important; }
 .modal, .lightbox-content, .award-modal, .legal-modal, .about-modal { border-radius: 0 !important; border: 2px solid rgba(255,255,255,0.35) !important; box-shadow: 6px 6px 0 rgba(8,6,20,0.6) !important; }
 footer, .footer { border-radius: 0 !important; border: 2px solid rgba(255,255,255,0.25) !important; box-shadow: 4px 4px 0 rgba(8,6,20,0.5) !important; }
 input, textarea, select { border-radius: 0 !important; border: 2px solid rgba(255,255,255,0.3) !important; box-shadow: inset 3px 3px 0 rgba(8,6,20,0.35) !important; }

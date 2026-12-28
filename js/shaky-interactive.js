@@ -128,10 +128,10 @@
             });
         }
 
-        function reRollShaky() {
+        function reRollShaky(dir) {
             // 🌟 1. 首頁 About 專屬清單
             if (window.aboutPlaylistInstance) {
-                const nextId = window.aboutPlaylistInstance.getNext();
+                const nextId = (dir === -1 && window.aboutPlaylistInstance.getPrev) ? window.aboutPlaylistInstance.getPrev() : window.aboutPlaylistInstance.getNext();
                 nextSrc = 'img/' + nextId + '.gif';
 
                 const preloader = new Image();
@@ -591,7 +591,7 @@
         // geser tanpa klik: sapuan kursor di atas karakter memicu ayun yang sama dengan drag
         let hov = { x: null, y: null, t: 0, dx: 0, dy: 0, cool: 0 };
         window.addEventListener('mousemove', (e) => {
-            if (window.__paanz3dActive || isSmashing || buttDrag || document.body.classList.contains('is-expanded') || !charImg) { hov.x = null; hov.dx = 0; return; }
+            if (window.__paanz3dActive || isSmashing || buttDrag || window.isShakyTurning || document.body.classList.contains('is-expanded') || !charImg) { hov.x = null; hov.dx = 0; return; }
             const r = charImg.getBoundingClientRect();
             const mx = r.width * 0.12, my = r.height * 0.12;
             const now = performance.now();
@@ -606,7 +606,71 @@
                 gsap.to(charImg, { x: dir * 34, rotate: dir * 4, duration: 0.14, ease: 'power2.out', overwrite: 'auto', onComplete: () => { if (!isSmashing && !buttDrag) smashShaky(dir * 300); } });
             }
         }, { passive: true });
-        window.__paanzArcade = { smash: smashShaky, reroll: reRollShaky };
+        // ---- tombol panah + animasi tangan tampar pantat ----
+        let slapHand = null;
+        const HAND_SVG = '<svg viewBox="0 0 100 100" aria-hidden="true">' +
+            '<rect x="62" y="34" width="26" height="40" rx="5" fill="#ff5c9e" stroke="#2b1a3a" stroke-width="5"/>' +
+            '<rect x="34" y="32" width="38" height="44" rx="12" fill="#ffe9f2" stroke="#2b1a3a" stroke-width="5"/>' +
+            '<rect x="8" y="32" width="34" height="11" rx="5" fill="#ffe9f2" stroke="#2b1a3a" stroke-width="5"/>' +
+            '<rect x="5" y="45" width="37" height="11" rx="5" fill="#ffe9f2" stroke="#2b1a3a" stroke-width="5"/>' +
+            '<rect x="8" y="58" width="34" height="11" rx="5" fill="#ffe9f2" stroke="#2b1a3a" stroke-width="5"/>' +
+            '<rect x="15" y="70" width="27" height="10" rx="5" fill="#ffe9f2" stroke="#2b1a3a" stroke-width="5"/>' +
+            '<rect x="20" y="16" width="28" height="12" rx="6" transform="rotate(-28 34 22)" fill="#ffe9f2" stroke="#2b1a3a" stroke-width="5"/>' +
+            '</svg>';
+        function getSlapHand() {
+            if (slapHand) return slapHand;
+            slapHand = document.createElement('div');
+            slapHand.id = 'paanzSlapHand';
+            slapHand.innerHTML = HAND_SVG;
+            document.body.appendChild(slapHand);
+            return slapHand;
+        }
+        function doSlap(dir) {
+            if (!charImg || isSmashing || buttDrag || window.isShakyTurning || window.__paanz3dActive) return;
+            if (returnTween) returnTween.kill();
+            if (buttTween) buttTween.kill();
+            isSmashing = true;
+            const sgn = dir >= 0 ? 1 : -1; // next: tangan dari kanan, prev: dari kiri
+            const r = charImg.getBoundingClientRect();
+            const bx = r.left + r.width * 0.52, by = r.top + r.height * 0.68;
+            const hand = getSlapHand();
+            hand.classList.toggle('from-left', sgn < 0);
+            hand.style.display = 'block';
+            gsap.killTweensOf(hand);
+            const startX = bx + sgn * 300 - 48, startY = by - 58;
+            const hitX = bx + sgn * 24 - 48, hitY = by - 48;
+            gsap.set(hand, { x: startX, y: startY, rotation: sgn * 28, scale: 0.92, opacity: 0 });
+            const tl = gsap.timeline({ onComplete: () => { hand.style.display = 'none'; } });
+            tl.to(hand, { opacity: 1, duration: 0.07 }, 0)
+              .to(hand, { x: hitX, y: hitY, rotation: -sgn * 12, scale: 1.04, duration: 0.2, ease: 'power3.in' }, 0.05)
+              .add(() => {
+                  // karakter terkejut: pose noleh + getar
+                  charImg.src = `myimg/about/base-shaky-${window.aboutPlaylistInstance ? window.aboutPlaylistInstance.getCurrent() : ''}-turn.png`;
+                  const shock = gsap.timeline({ defaults: { overwrite: 'auto' } });
+                  shock.to(charImg, { scaleX: 1.12, scaleY: 0.88, rotate: -sgn * 6, transformOrigin: '50% 86%', duration: 0.07, ease: 'power2.out' })
+                       .to(charImg, { scaleX: 0.94, scaleY: 1.08, rotate: sgn * 5, duration: 0.09, ease: 'power1.inOut' })
+                       .to(charImg, { scaleX: 1.04, scaleY: 0.96, rotate: -sgn * 3, duration: 0.09, ease: 'power1.inOut' })
+                       .to(charImg, { scaleX: 1, scaleY: 1, rotate: 0, duration: 0.32, ease: 'elastic.out(1, 0.5)' });
+                  // setelah terkejut, langsung ganti karakter tanpa perlu geser
+                  gsap.delayedCall(0.52, () => {
+                      if (!charImg) { isSmashing = false; return; }
+                      reRollShaky(dir);
+                      charImg.src = nextSrc;
+                      gsap.set(charImg, { x: 0, y: 0, rotate: 0, scaleX: 1, scaleY: 1, transformOrigin: '50% 50%' });
+                      isSmashing = false;
+                  });
+              }, 0.25)
+              .to(hand, { x: startX + sgn * 40, y: startY - 40, rotation: sgn * 38, opacity: 0, duration: 0.28, ease: 'power2.out' }, 0.29);
+        }
+        const btnPrev = document.getElementById('paanzPrev');
+        const btnNext = document.getElementById('paanzNext');
+        if (btnPrev) btnPrev.addEventListener('click', (e) => { e.preventDefault(); doSlap(-1); });
+        if (btnNext) btnNext.addEventListener('click', (e) => { e.preventDefault(); doSlap(1); });
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') doSlap(-1);
+            else if (e.key === 'ArrowRight') doSlap(1);
+        });
+        window.__paanzArcade = { smash: smashShaky, reroll: reRollShaky, slap: doSlap };
     };
 
     if (document.readyState === 'loading') {

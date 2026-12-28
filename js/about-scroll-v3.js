@@ -43,6 +43,14 @@ class SequentialStepEngine {
             color: this.colors[this.colorIndex]
         };
     }
+    getPrev() {
+        this.idIndex = (this.idIndex - 1 + this.ids.length) % this.ids.length;
+        this.colorIndex = (this.colorIndex - 1 + this.colors.length) % this.colors.length;
+        return {
+            id: this.ids[this.idIndex],
+            color: this.colors[this.colorIndex]
+        };
+    }
 }
 window.shakyEngine = new SequentialStepEngine(TRANSPARENT_SHAKY_IDS, DIVERSE_THEME_COLORS);
 
@@ -69,25 +77,19 @@ updateBackgroundColorSmoothly(upcomingColor, true);
 window.updateBackgroundColorSmoothly = updateBackgroundColorSmoothly;
 
 // 🌟 代理給 shaky-interactive.js 抓取 (避免產生 404 報錯)
+function prepareUpcoming(next) {
+    upcomingId = next.id;
+    upcomingColor = next.color;
+    ['center', 'left', 'right', 'turn'].forEach(f => {
+        const im = new Image();
+        im.src = `myimg/about/base-shaky-${upcomingId}-${f}.png`;
+    });
+    return `../myimg/about/base-shaky-${upcomingId}-center.png?flag=PNG_${upcomingId}&ext=`;
+}
 window.aboutPlaylistInstance = {
     getCurrent: () => currentActiveId,
-    getNext: () => {
-        const next = window.shakyEngine.getNext();
-        upcomingId = next.id;
-        upcomingColor = next.color;
-        
-        // 預先載入新角色的 4 幀
-        ['center', 'left', 'right', 'turn'].forEach(f => {
-            const im = new Image();
-            im.src = `myimg/about/base-shaky-${upcomingId}-${f}.png`;
-        });
-
-        // 👈 關鍵修改：
-        // 讓 shaky-interactive.js 拼出來的完整路徑指向真正存在的檔案
-        // 拼出來會是：myimg/about/base-shaky-[id]-center.png?flag=PNG_[id].gif
-        // 既保證路徑讀得到（不報 404），又同時滿足 includes('PNG_') 的特徵！
-        return `../myimg/about/base-shaky-${upcomingId}-center.png?flag=PNG_${upcomingId}&ext=`;
-    }
+    getPrev: () => prepareUpcoming(window.shakyEngine.getPrev()),
+    getNext: () => prepareUpcoming(window.shakyEngine.getNext())
 };
 
 window.getExactGifColor = function(imgOrSrc, callback) {
