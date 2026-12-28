@@ -119,12 +119,29 @@
         // 3. 從角色正中央 (450px 外圍) 啟動實體圓形向外擴散
         function triggerCenterExpandRipple(newColor) {
             if (!newColor) return;
-            if (typeof window.updateBackgroundColorSmoothly === 'function') { window.updateBackgroundColorSmoothly(newColor); return; }
             window.currentShakyColor = newColor;
-            [document.documentElement, document.body].forEach((el) => {
-                el.style.setProperty('background-image', 'none', 'important');
-                el.style.setProperty('transition', 'background-color 0.7s ease', 'important');
-                el.style.setProperty('background-color', newColor, 'important');
+            let cx = window.innerWidth / 2, cy = window.innerHeight / 2;
+            if (charImg) { const r = charImg.getBoundingClientRect(); cx = r.left + r.width / 2; cy = r.top + r.height / 2; }
+            const maxD = Math.hypot(Math.max(cx, window.innerWidth - cx), Math.max(cy, window.innerHeight - cy));
+            const size = 900;
+            const circle = document.createElement('div');
+            circle.className = 'shaky-ripple-circle';
+            Object.assign(circle.style, {
+                position: 'absolute', left: (cx - size / 2) + 'px', top: (cy - size / 2) + 'px',
+                width: size + 'px', height: size + 'px', borderRadius: '50%',
+                backgroundColor: newColor, transform: 'scale(0)', pointerEvents: 'none', willChange: 'transform'
+            });
+            rippleWrap.appendChild(circle);
+            gsap.to(circle, {
+                scale: (maxD / (size / 2)) * 1.05, duration: 0.85, ease: 'power2.out', force3D: true,
+                onComplete: () => {
+                    if (typeof window.updateBackgroundColorSmoothly === 'function') window.updateBackgroundColorSmoothly(newColor, true);
+                    else [document.documentElement, document.body].forEach((el) => {
+                        el.style.setProperty('background-image', 'none', 'important');
+                        el.style.setProperty('background-color', newColor, 'important');
+                    });
+                    circle.remove();
+                }
             });
         }
 
@@ -575,9 +592,7 @@
             const d = buttDrag; buttDrag = null;
             if (!d.moved || isSmashing) { posX = 0; posY = 0; gsap.to(charImg, { x: 0, y: 0, rotate: 0, scaleX: 1, scaleY: 1, duration: 0.3, ease: "power2.out", overwrite: "auto" }); return; }
             const dx = posX, vx = d.vx;
-            if (d.onButt && (Math.abs(dx) > 46 || Math.abs(vx) > 0.75)) {
-                smashShaky(Math.abs(dx) > 2 ? dx : (vx >= 0 ? 1 : -1));
-            } else if (d.onButt) {
+            if (d.onButt) {
                 const dir = Math.abs(dx) > 2 ? Math.sign(dx) : (vx >= 0 ? 1 : -1);
                 buttBounce(dir * 2, d.lastClientX);
             } else {
@@ -588,34 +603,20 @@
         window.addEventListener('pointercancel', endButtDrag, { passive: true });
         window.addEventListener('blur', () => { if (buttDrag) endButtDrag({ pointerId: buttDrag.id }); });
 
-        // geser tanpa klik: sapuan kursor di atas karakter memicu ayun yang sama dengan drag
-        let hov = { x: null, y: null, t: 0, dx: 0, dy: 0, cool: 0 };
-        window.addEventListener('mousemove', (e) => {
-            if (window.__paanz3dActive || isSmashing || buttDrag || window.isShakyTurning || document.body.classList.contains('is-expanded') || !charImg) { hov.x = null; hov.dx = 0; return; }
-            const r = charImg.getBoundingClientRect();
-            const mx = r.width * 0.12, my = r.height * 0.12;
-            const now = performance.now();
-            if (e.clientX < r.left - mx || e.clientX > r.right + mx || e.clientY < r.top - my || e.clientY > r.bottom + my) { hov.x = null; hov.dx = 0; return; }
-            if (hov.x === null || now - hov.t > 600) { hov.x = e.clientX; hov.y = e.clientY; hov.dx = 0; hov.dy = 0; hov.t = now; }
-            hov.dx += e.clientX - hov.x; hov.dy += e.clientY - hov.y;
-            hov.x = e.clientX; hov.t = now;
-            if (now < hov.cool) return;
-            if (Math.abs(hov.dx) >= 90 && Math.abs(hov.dx) > Math.abs(hov.dy) * 1.4) {
-                const dir = hov.dx > 0 ? 1 : -1;
-                hov.cool = now + 1200; hov.x = null; hov.dx = 0;
-                gsap.to(charImg, { x: dir * 34, rotate: dir * 4, duration: 0.14, ease: 'power2.out', overwrite: 'auto', onComplete: () => { if (!isSmashing && !buttDrag) smashShaky(dir * 300); } });
-            }
-        }, { passive: true });
         // ---- tombol panah + animasi tangan tampar pantat ----
         let slapHand = null;
-        const HAND_SVG = '<svg viewBox="0 0 100 100" aria-hidden="true">' +
-            '<rect x="62" y="34" width="26" height="40" rx="5" fill="#ff5c9e" stroke="#2b1a3a" stroke-width="5"/>' +
-            '<rect x="34" y="32" width="38" height="44" rx="12" fill="#ffe9f2" stroke="#2b1a3a" stroke-width="5"/>' +
-            '<rect x="8" y="32" width="34" height="11" rx="5" fill="#ffe9f2" stroke="#2b1a3a" stroke-width="5"/>' +
-            '<rect x="5" y="45" width="37" height="11" rx="5" fill="#ffe9f2" stroke="#2b1a3a" stroke-width="5"/>' +
-            '<rect x="8" y="58" width="34" height="11" rx="5" fill="#ffe9f2" stroke="#2b1a3a" stroke-width="5"/>' +
-            '<rect x="15" y="70" width="27" height="10" rx="5" fill="#ffe9f2" stroke="#2b1a3a" stroke-width="5"/>' +
-            '<rect x="20" y="16" width="28" height="12" rx="6" transform="rotate(-28 34 22)" fill="#ffe9f2" stroke="#2b1a3a" stroke-width="5"/>' +
+        const fingerLine = (x1, y1, x2, y2) =>
+            '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="#2b1a3a" stroke-width="16" stroke-linecap="round"/>' +
+            '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="#ffe9f2" stroke-width="8" stroke-linecap="round"/>';
+        const HAND_SVG = '<svg viewBox="0 0 120 120" aria-hidden="true">' +
+            '<rect x="98" y="38" width="24" height="48" rx="5" fill="#ff5c9e" stroke="#2b1a3a" stroke-width="6"/>' +
+            fingerLine(74, 44, 22, 14) +
+            fingerLine(72, 52, 8, 36) +
+            fingerLine(72, 64, 10, 64) +
+            fingerLine(74, 74, 24, 92) +
+            fingerLine(72, 82, 34, 108) +
+            '<rect x="62" y="38" width="42" height="50" rx="16" fill="#ffe9f2" stroke="#2b1a3a" stroke-width="6"/>' +
+            '<path d="M70 54 Q80 58 78 66" fill="none" stroke="#2b1a3a" stroke-width="3" stroke-linecap="round"/>' +
             '</svg>';
         function getSlapHand() {
             if (slapHand) return slapHand;
@@ -630,37 +631,44 @@
             if (returnTween) returnTween.kill();
             if (buttTween) buttTween.kill();
             isSmashing = true;
-            const sgn = dir >= 0 ? 1 : -1; // next: tangan dari kanan, prev: dari kiri
+            const sgn = dir >= 0 ? 1 : -1;
             const r = charImg.getBoundingClientRect();
             const bx = r.left + r.width * 0.52, by = r.top + r.height * 0.68;
             const hand = getSlapHand();
             hand.classList.toggle('from-left', sgn < 0);
             hand.style.display = 'block';
             gsap.killTweensOf(hand);
-            const startX = bx + sgn * 300 - 48, startY = by - 58;
-            const hitX = bx + sgn * 24 - 48, hitY = by - 48;
-            gsap.set(hand, { x: startX, y: startY, rotation: sgn * 28, scale: 0.92, opacity: 0 });
+            const startX = bx + sgn * 320 - 66, startY = by - 80;
+            const windX = bx + sgn * 150 - 66, windY = by - 96;
+            const hitX = bx + sgn * 20 - 66, hitY = by - 66;
+            gsap.set(hand, { x: startX, y: startY, rotation: sgn * 40, scale: 0.9, opacity: 0 });
             const tl = gsap.timeline({ onComplete: () => { hand.style.display = 'none'; } });
-            tl.to(hand, { opacity: 1, duration: 0.07 }, 0)
-              .to(hand, { x: hitX, y: hitY, rotation: -sgn * 12, scale: 1.04, duration: 0.2, ease: 'power3.in' }, 0.05)
+            tl.to(hand, { opacity: 1, duration: 0.12, ease: 'power1.out' }, 0)
+              .to(hand, { x: windX, y: windY, rotation: sgn * 34, scale: 1.02, duration: 0.22, ease: 'power2.out' }, 0)
+              .to(hand, { x: hitX, y: hitY, rotation: -sgn * 14, scale: 1.1, duration: 0.22, ease: 'power3.in' }, 0.22)
               .add(() => {
                   // karakter terkejut: pose noleh + getar
+                  window.isShakyTurning = true;
                   charImg.src = `myimg/about/base-shaky-${window.aboutPlaylistInstance ? window.aboutPlaylistInstance.getCurrent() : ''}-turn.png`;
+                  showBubble(sgn < 0);
+                  gsap.delayedCall(2.6, () => startBubbleFadeOut(activeCycleId));
                   const shock = gsap.timeline({ defaults: { overwrite: 'auto' } });
-                  shock.to(charImg, { scaleX: 1.12, scaleY: 0.88, rotate: -sgn * 6, transformOrigin: '50% 86%', duration: 0.07, ease: 'power2.out' })
-                       .to(charImg, { scaleX: 0.94, scaleY: 1.08, rotate: sgn * 5, duration: 0.09, ease: 'power1.inOut' })
-                       .to(charImg, { scaleX: 1.04, scaleY: 0.96, rotate: -sgn * 3, duration: 0.09, ease: 'power1.inOut' })
-                       .to(charImg, { scaleX: 1, scaleY: 1, rotate: 0, duration: 0.32, ease: 'elastic.out(1, 0.5)' });
-                  // setelah terkejut, langsung ganti karakter tanpa perlu geser
-                  gsap.delayedCall(0.52, () => {
+                  shock.to(charImg, { scaleX: 1.12, scaleY: 0.88, rotate: -sgn * 6, transformOrigin: '50% 86%', duration: 0.08, ease: 'power2.out' })
+                       .to(charImg, { scaleX: 0.94, scaleY: 1.08, rotate: sgn * 5, duration: 0.1, ease: 'power1.inOut' })
+                       .to(charImg, { scaleX: 1.04, scaleY: 0.96, rotate: -sgn * 3, duration: 0.1, ease: 'power1.inOut' })
+                       .to(charImg, { scaleX: 1, scaleY: 1, rotate: 0, duration: 0.36, ease: 'elastic.out(1, 0.5)' });
+                  // setelah terkejut, ganti karakter + ripple warna latar seperti web asli
+                  gsap.delayedCall(0.66, () => {
                       if (!charImg) { isSmashing = false; return; }
                       reRollShaky(dir);
+                      if (nextColor) triggerCenterExpandRipple(nextColor);
                       charImg.src = nextSrc;
                       gsap.set(charImg, { x: 0, y: 0, rotate: 0, scaleX: 1, scaleY: 1, transformOrigin: '50% 50%' });
                       isSmashing = false;
                   });
-              }, 0.25)
-              .to(hand, { x: startX + sgn * 40, y: startY - 40, rotation: sgn * 38, opacity: 0, duration: 0.28, ease: 'power2.out' }, 0.29);
+              }, 0.44)
+              .to(hand, { x: hitX - sgn * 12, y: hitY + 4, rotation: -sgn * 10, scale: 1.08, duration: 0.36, ease: 'none' }, 0.44)
+              .to(hand, { x: startX + sgn * 30, y: startY - 20, rotation: sgn * 30, opacity: 0, duration: 0.38, ease: 'power2.in' }, 0.8);
         }
         const btnPrev = document.getElementById('paanzPrev');
         const btnNext = document.getElementById('paanzNext');
