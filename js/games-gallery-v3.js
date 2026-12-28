@@ -39,6 +39,11 @@ window.gamesPlaylistInstance = {
         currentGamesPoolIndex = (currentGamesPoolIndex + 1) % GAMES_CURATED_POOL.length;
         currentGamesPick = GAMES_CURATED_POOL[currentGamesPoolIndex];
         return currentGamesPick;
+    },
+    getPrev: () => {
+        currentGamesPoolIndex = (currentGamesPoolIndex - 1 + GAMES_CURATED_POOL.length) % GAMES_CURATED_POOL.length;
+        currentGamesPick = GAMES_CURATED_POOL[currentGamesPoolIndex];
+        return currentGamesPick;
     }
 };
 
@@ -1275,7 +1280,6 @@ document.addEventListener('DOMContentLoaded', () => {
             selectedIndex++;
             updateLayout(true);
             startAutoPlay();
-            if (window.__paanzSlapFx) window.__paanzSlapFx(1);
             setTimeout(() => { isAnimating = false; }, 650);
         },
         onRight: () => {
@@ -1284,7 +1288,6 @@ document.addEventListener('DOMContentLoaded', () => {
             selectedIndex--;
             updateLayout(true);
             startAutoPlay();
-            if (window.__paanzSlapFx) window.__paanzSlapFx(-1);
             setTimeout(() => { isAnimating = false; }, 650);
         }
     });
@@ -1338,7 +1341,6 @@ document.addEventListener('DOMContentLoaded', () => {
         selectedIndex++;
         updateLayout(true);
         startAutoPlay();
-        if (window.__paanzSlapFx) window.__paanzSlapFx(1);
     });
 
     prevBtn.addEventListener('click', () => {
@@ -1346,7 +1348,6 @@ document.addEventListener('DOMContentLoaded', () => {
         selectedIndex--;
         updateLayout(true);
         startAutoPlay();
-        if (window.__paanzSlapFx) window.__paanzSlapFx(-1);
     });
 
     function spawnCometText(title) {

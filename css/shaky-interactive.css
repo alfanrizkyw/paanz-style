@@ -122,3 +122,50 @@ body.is-expanded .nav-side-tag.is-left {
   will-change: transform, opacity;
 }
 .paanz-slap-burst svg { width: 100%; height: 100%; display: block; }
+
+/* PAANZ: tombol switch bersama (home & games) */
+.paanz-nav-btn {
+  width: 64px; height: 64px;
+  display: flex; align-items: center; justify-content: center;
+  padding: 0; margin: 0;
+  background: #FFE600 !important;
+  color: #2b1a3a !important;
+  border: 3px solid #2b1a3a !important;
+  border-radius: 0 !important;
+  box-shadow: 5px 5px 0 #2b1a3a !important;
+  cursor: pointer;
+  animation: paanzBtnPulse 1.8s ease-in-out infinite;
+  transition: opacity .34s ease, filter .34s ease, transform .24s ease, background-color .2s ease !important;
+}
+.paanz-nav-btn svg { width: 30px; height: 30px; }
+.paanz-nav-btn:hover { background: #ff5c9e !important; color: #ffffff !important; }
+.paanz-slap-burst { width: 60px !important; height: 60px !important; }
+/* Tombol panah karakter atas games: di samping kaki, ikut wrapper karakter */
+.shaky-character-wrapper .paanz-nav-btn {
+  position: absolute !important;
+  top: auto !important;
+  bottom: 34px !important;
+  left: auto !important;
+  transform: none !important;
+  width: 56px !important; height: 56px !important;
+  z-index: 20 !important;
+  pointer-events: auto !important;
+  opacity: 0;
+  animation: paanzBtnPulse 1.8s ease-in-out infinite, paanzGameBtnIn .5s ease .6s forwards;
+}
+.shaky-character-wrapper .paanz-nav-btn svg { width: 26px; height: 26px; }
+.shaky-character-wrapper .paanz-game-prev { left: calc(50% - 190px) !important; }
+.shaky-character-wrapper .paanz-game-next { left: calc(50% + 134px) !important; }
+.shaky-character-wrapper .paanz-nav-btn:hover { transform: translate(-2px, -2px) scale(1.05) !important; }
+.shaky-character-wrapper .paanz-nav-btn:active { transform: translate(2px, 2px) scale(0.95) !important; }
+@keyframes paanzGameBtnIn { to { opacity: 1; } }
+@media (max-width: 768px) {
+  .shaky-character-wrapper .paanz-nav-btn { width: 44px !important; height: 44px !important; bottom: 14px !important; }
+  .shaky-character-wrapper .paanz-nav-btn svg { width: 21px; height: 21px; }
+  .shaky-character-wrapper .paanz-game-prev { left: calc(50% - 108px) !important; }
+  .shaky-character-wrapper .paanz-game-next { left: calc(50% + 64px) !important; }
+}
+@keyframes paanzBtnPulse {
+  0%, 100% { box-shadow: 5px 5px 0 #2b1a3a, 0 0 0 0 rgba(255, 230, 0, 0.55) !important; }
+  50% { box-shadow: 5px 5px 0 #2b1a3a, 0 0 0 12px rgba(255, 230, 0, 0) !important; }
+}

@@ -163,7 +163,9 @@
 
             // 🌟 2. GAMES 頁面專屬清單
             if (window.gamesPlaylistInstance) {
-                const nextPick = window.gamesPlaylistInstance.getNext();
+                const nextPick = (dir === -1 && window.gamesPlaylistInstance.getPrev)
+                    ? window.gamesPlaylistInstance.getPrev()
+                    : window.gamesPlaylistInstance.getNext();
                 nextSrc = 'img/' + nextPick.id + '.gif';
                 nextColor = nextPick.color;
 
@@ -617,25 +619,17 @@
             document.body.appendChild(slapHand);
             return slapHand;
         }
-        function spawnSlapBurst(x, y, sgn) {
+        function spawnSlapBurst(x, y) {
             const b = document.createElement('div');
             b.className = 'paanz-slap-burst';
-            b.innerHTML = '<svg viewBox="0 0 120 120" aria-hidden="true">' +
-                '<g fill="#FFE600" stroke="#2b1a3a" stroke-width="4">' +
-                '<rect x="54" y="4" width="12" height="26"/>' +
-                '<rect x="54" y="90" width="12" height="26"/>' +
-                '<rect x="4" y="54" width="26" height="12"/>' +
-                '<rect x="90" y="54" width="26" height="12"/>' +
-                '<rect x="20" y="16" width="11" height="24" transform="rotate(-45 25 28)"/>' +
-                '<rect x="89" y="16" width="11" height="24" transform="rotate(45 95 28)"/>' +
-                '<rect x="20" y="80" width="11" height="24" transform="rotate(45 25 92)"/>' +
-                '<rect x="89" y="80" width="11" height="24" transform="rotate(-45 95 92)"/>' +
-                '</g><circle cx="60" cy="60" r="15" fill="#ff5c9e" stroke="#2b1a3a" stroke-width="5"/>' +
-                '<circle cx="60" cy="60" r="5" fill="#ffffff"/></svg>';
-            b.style.left = (x - 60) + 'px';
-            b.style.top = (y - 60) + 'px';
+            b.innerHTML = '<svg viewBox="0 0 60 60" aria-hidden="true">' +
+                '<g stroke="#FFE600" stroke-width="5" stroke-linecap="round" fill="none">' +
+                '<path d="M30 7v10M30 43v10M7 30h10M43 30h10"/></g>' +
+                '<circle cx="30" cy="30" r="4" fill="#ffffff"/></svg>';
+            b.style.left = (x - 30) + 'px';
+            b.style.top = (y - 30) + 'px';
             document.body.appendChild(b);
-            gsap.fromTo(b, { scale: 0.7, opacity: 1 }, { scale: 1.15, opacity: 0, duration: 0.24, ease: 'power1.out', onComplete: () => b.remove() });
+            gsap.fromTo(b, { scale: 0.7, opacity: 1 }, { scale: 1.2, opacity: 0, duration: 0.22, ease: 'power1.out', onComplete: () => b.remove() });
         }
         function playHandSlap(dir, bx, by, onHit, opts) {
             opts = opts || {};
@@ -644,27 +638,19 @@
             hand.classList.toggle('from-left', sgn < 0);
             hand.style.display = 'block';
             gsap.killTweensOf(hand);
-            const hitX = bx + sgn * 14 - 54, hitY = by - 54;
-            const startX = bx + sgn * 250 - 54, startY = by - 70;
-            gsap.set(hand, { x: startX, y: startY, rotation: -sgn * 35, scale: 1, opacity: 0 });
+            const startX = bx + sgn * 260 - 54, startY = by - 72;
+            const hitX = bx + sgn * 18 - 54, hitY = by - 54;
+            gsap.set(hand, { x: startX, y: startY, rotation: -sgn * 62, scale: opts.scale || 0.98, opacity: 0 });
             const tl = gsap.timeline({ onComplete: () => { hand.style.display = 'none'; } });
-            tl.to(hand, { opacity: 1, x: startX - sgn * 70, y: startY - 4, rotation: -sgn * 55, duration: 0.07, ease: 'power1.out' }, 0)
-              .to(hand, { x: hitX, y: hitY, rotation: -sgn * 80, scale: opts.scale || 1.02, duration: 0.09, ease: 'power3.in' }, 0.07)
+            tl.to(hand, { opacity: 1, duration: 0.16, ease: 'power1.out' }, 0)
+              .to(hand, { x: hitX, y: hitY, rotation: -sgn * 82, duration: 0.28, ease: 'power2.inOut' }, 0)
               .add(() => {
-                  spawnSlapBurst(bx + sgn * 6, by, sgn);
+                  spawnSlapBurst(bx + sgn * 6, by);
                   if (onHit) onHit();
-              }, 0.16)
-              .to(hand, { x: hitX - sgn * 10, duration: 0.03, ease: 'none' }, 0.16)
-              .to(hand, { opacity: 0, x: hitX + sgn * 44, y: hitY - 8, rotation: -sgn * 55, duration: 0.14, ease: 'power2.out' }, 0.19);
+              }, 0.28)
+              .to(hand, { x: startX, y: startY, rotation: -sgn * 55, opacity: 0, duration: 0.28, ease: 'power2.inOut' }, 0.34);
             return tl;
         }
-        window.__paanzSlapFx = function(dir) {
-            const img = document.querySelector('#shakyimg');
-            const item = (img && img.getBoundingClientRect().width > 2) ? img : document.querySelector('#shakyChar');
-            let bx = window.innerWidth / 2, by = window.innerHeight * 0.3;
-            if (item) { const r = item.getBoundingClientRect(); if (r.width > 2 && r.height > 2) { bx = r.left + r.width * 0.52; by = r.top + r.height * 0.64; } }
-            playHandSlap(dir, bx, by, null, { scale: 1 });
-        };
         function doSlap(dir) {
             if (!charImg || isSmashing || buttDrag || window.isShakyTurning || window.__paanz3dActive) return;
             if (returnTween) returnTween.kill();
@@ -674,19 +660,23 @@
             const r = charImg.getBoundingClientRect();
             const bx = r.left + r.width * 0.52, by = r.top + r.height * 0.68;
             playHandSlap(dir, bx, by, () => {
-                window.isShakyTurning = true;
-                charImg.src = `myimg/about/base-shaky-${window.aboutPlaylistInstance ? window.aboutPlaylistInstance.getCurrent() : ''}-turn.png`;
+                window.isSmashingShaky = true;
+                const isAbout = !!window.aboutPlaylistInstance;
+                if (isAbout) {
+                    window.isShakyTurning = true;
+                    charImg.src = `myimg/about/base-shaky-${window.aboutPlaylistInstance.getCurrent()}-turn.png`;
+                }
                 showBubble(sgn < 0);
                 gsap.delayedCall(2.6, () => startBubbleFadeOut(activeCycleId));
-                const shock = gsap.timeline({ defaults: { overwrite: 'auto' } });
-                shock.to(charImg, { scaleX: 1.09, scaleY: 0.91, rotate: -sgn * 4, transformOrigin: '50% 86%', duration: 0.07, ease: 'power2.out' })
-                     .to(charImg, { scaleX: 1, scaleY: 1, rotate: 0, duration: 0.18, ease: 'power2.out' });
+                gsap.fromTo(charImg, { scaleY: 0.95, scaleX: 1.03 }, { scaleY: 1, scaleX: 1, duration: 0.24, ease: 'power2.out', overwrite: 'auto' });
                 gsap.delayedCall(0.26, () => {
                     if (!charImg) { isSmashing = false; return; }
                     reRollShaky(dir);
                     if (nextColor) triggerCenterExpandRipple(nextColor);
-                    charImg.src = nextSrc;
+                    if (nextSrc) charImg.src = nextSrc;
                     gsap.set(charImg, { x: 0, y: 0, rotate: 0, scaleX: 1, scaleY: 1, transformOrigin: '50% 50%' });
+                    window.isSmashingShaky = false;
+                    window.isShakyTurning = false;
                     isSmashing = false;
                 });
             });
@@ -695,6 +685,10 @@
         const btnNext = document.getElementById('paanzNext');
         if (btnPrev) btnPrev.addEventListener('click', (e) => { e.preventDefault(); doSlap(-1); });
         if (btnNext) btnNext.addEventListener('click', (e) => { e.preventDefault(); doSlap(1); });
+        const btnGamePrev = document.getElementById('paanzGamePrev');
+        const btnGameNext = document.getElementById('paanzGameNext');
+        if (btnGamePrev) btnGamePrev.addEventListener('click', (e) => { e.preventDefault(); doSlap(-1); });
+        if (btnGameNext) btnGameNext.addEventListener('click', (e) => { e.preventDefault(); doSlap(1); });
         window.addEventListener('keydown', (e) => {
             if (e.key === 'ArrowLeft') doSlap(-1);
             else if (e.key === 'ArrowRight') doSlap(1);
